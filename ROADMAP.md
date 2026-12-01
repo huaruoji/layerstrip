@@ -4,9 +4,9 @@ Deadline: **2026-12-03, 23:59** (Canvas). Presentation the same day, 10 minutes 
 
 | # | Task | Owner | Due | Status |
 |---|---|---|---|---|
-| 1 | Choose excerpts and timestamps (S / A / B) | Yunuo | 12-01 | open |
-| 2 | Audio fetch + manifest, local only | Yunuo | 12-01 | open |
-| 3 | `strip.py` timing layer (onsets, breath gaps) | Yunuo | 12-01 | open |
+| 1 | Choose excerpts and timestamps (S / A / B) | Yunuo | 12-01 | **needs a human ear** |
+| 2 | Audio fetch + manifest, local only | Yunuo | 12-01 | **done** (3 takes, see docs/audio-sources.md) |
+| 3 | `strip.py` timing layer (onsets, breath gaps) | Yunuo | 12-01 | **done**, needs vocal stems |
 | 4 | `compare.py` alignment + F0 correlation | Yunuo | 12-02 | open |
 | 5 | Timbre layer (envelope, HNR, 4–8 kHz) | Yunuo | 12-02 | open |
 | 6 | Record own voice, one phrase (L0 sample) | Yunuo | 12-01 | open |
