@@ -27,28 +27,58 @@
 <h1>Who is singing?</h1>
 <p class="sub">Compare one phrase from <i>Fa Ru Xue</i> or answer two questions for each of three randomized excerpts.</p>
 <div id="app"></div>
+<script type="application/json" id="classroom-clips">
+[
+  {
+    "id": "S",
+    "src": "../audio/clips/S_59_73.wav",
+    "highpass": "../audio/listening/S_highpass.wav",
+    "start": 0,
+    "gain": 0.617,
+    "truth": "Jay Chou source vocal"
+  },
+  {
+    "id": "B",
+    "src": "../audio/clips/B_58_72.wav",
+    "highpass": "../audio/listening/B_highpass.wav",
+    "start": -0.34023,
+    "gain": 0.524,
+    "truth": "Bilibili AI Sun Yanzi cover"
+  },
+  {
+    "id": "Y",
+    "src": "../audio/clips/Y_59_73.wav",
+    "highpass": "../audio/listening/Y_highpass.wav",
+    "start": 0,
+    "gain": 1,
+    "truth": "Project vocalist timbre (So-VITS-SVC)"
+  }
+]
+</script>
 <script>
-// FFmpeg EBU R128 levels for S, B and Y are −20.02, −18.60 and −24.22 LUFS.
-// Match to the quietest clip by attenuation, keeping the analysis WAVs intact.
-var CLIPS = [
-  {id:"S", src:"../audio/clips/S_59_73.wav", truth:"Jay Chou source vocal", gain:0.617},
-  {id:"B", src:"../audio/clips/B_58_72.wav", truth:"Bilibili AI Sun Yanzi cover", gain:0.524},
-  {id:"Y", src:"../audio/clips/Y_59_73.wav", truth:"Project vocalist timbre (So-VITS-SVC)", gain:1}
-];
+var CLIPS = JSON.parse(document.getElementById("classroom-clips").textContent);
 var app = document.getElementById("app");
-var state = {order:[], idx:0, answers:[]};
+var state = {order:[], idx:0, answers:[], sessionId:null};
 
 function shuffle(a){
   for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
   return a;
 }
-function start(){ state.order = shuffle(CLIPS.slice()); state.idx = 0; state.answers = []; render(); }
+function start(){
+  state.order = shuffle(CLIPS.slice());
+  state.idx = 0;
+  state.answers = [];
+  state.sessionId = Array.from(crypto.getRandomValues(new Uint32Array(4)), function(value){
+    return value.toString(16).padStart(8, "0");
+  }).join("");
+  render();
+}
 
 function showHome(){
   app.querySelector("audio")?.pause();
   app.innerHTML = '<div class="card"><div class="row">' +
     '<button class="primary" id="go">Start blind test</button>' +
-    '<button id="compare">Compare source and conversion</button></div></div>';
+    '<button id="compare">Compare the three takes</button></div></div>';
   document.getElementById("go").onclick = start;
   document.getElementById("compare").onclick = showCompare;
 }
@@ -64,45 +94,61 @@ function play(audio){
 function showCompare(){
   app.innerHTML = '<div class="card"><div class="row">' +
     '<button id="source" aria-pressed="true" class="sel">S · Source vocal</button>' +
+    '<button id="field" aria-pressed="false">B · Bilibili cover</button>' +
     '<button id="converted" aria-pressed="false">Y · Voice conversion</button></div>' +
-    '<audio id="aud" controls preload="auto" aria-label="Source or converted vocal"></audio>' +
+    '<audio id="aud" controls preload="auto" aria-label="Selected vocal excerpt"></audio>' +
     '<p id="audio-status" class="status" role="status"></p>' +
-    '<details><summary>Pitch and waveform comparison</summary>' +
-    '<img src="../figures/s_vs_y_aligned.png" alt="Pitch contours and vocal waveforms for the source and converted excerpts"></details>' +
+    '<div class="row"><label><input type="checkbox" id="highpass"> 4 kHz high-pass</label></div>' +
+    '<details><summary>Pitch contour</summary>' +
+    '<img src="../figures/layer_pitch.svg" alt="Fundamental frequency over time for the aligned clips. B is shown two semitones lower."></details>' +
+    '<details><summary>Unvoiced gap</summary>' +
+    '<img src="../figures/layer_timing.svg" alt="Aligned waveforms with shaded candidate unvoiced runs."></details>' +
+    '<details><summary>Voiced-frame spectrum</summary>' +
+    '<img src="../figures/layer_timbre.svg" alt="Distributions of high-band energy share, spectral flatness and harmonicity."></details>' +
     '<div class="row"><button id="home">Back</button></div></div>';
+
   var audio = document.getElementById("aud");
-  var source = document.getElementById("source");
-  var converted = document.getElementById("converted");
+  var status = document.getElementById("audio-status");
+  var filter = document.getElementById("highpass");
+  var buttons = ["source", "field", "converted"].map(function(id){
+    return document.getElementById(id);
+  });
   var selected;
+  var useHighpass;
   var position = 0;
   var resume = false;
-  function select(clip){
-    if(clip === selected) return;
-    if(audio.readyState >= HTMLMediaElement.HAVE_METADATA){
-      position = audio.currentTime;
+
+  function select(index){
+    var clip = CLIPS[index];
+    if(index === selected && filter.checked === useHighpass) return;
+    if(selected !== undefined && audio.readyState >= HTMLMediaElement.HAVE_METADATA){
+      position = audio.currentTime + CLIPS[selected].start;
       resume = !audio.paused && !audio.ended;
     }
-    selected = clip;
-    for(var button of [source, converted]){
-      var active = button === (clip.id === "S" ? source : converted);
-      button.classList.toggle("sel", active);
-      button.setAttribute("aria-pressed", active);
-    }
-    document.getElementById("audio-status").textContent = "";
+    selected = index;
+    useHighpass = filter.checked;
+    buttons.forEach(function(button, i){
+      button.classList.toggle("sel", i === index);
+      button.setAttribute("aria-pressed", i === index);
+    });
+    status.textContent = "";
     audio.onloadedmetadata = function(){
-      audio.currentTime = Math.min(position, audio.duration);
+      audio.currentTime = Math.max(0, Math.min(position - clip.start, audio.duration));
       if(resume && audio.isConnected) play(audio);
     };
     audio.volume = clip.gain;
-    audio.src = clip.src;
+    audio.src = useHighpass ? clip.highpass : clip.src;
   }
+
   audio.onerror = function(){
-    document.getElementById("audio-status").textContent = "Missing excerpt. Keep the audio folder beside the web folder.";
+    status.textContent = "Missing excerpt. Keep the audio folder beside the web folder.";
   };
-  source.onclick = function(){ select(CLIPS[0]); };
-  converted.onclick = function(){ select(CLIPS[2]); };
+  buttons.forEach(function(button, index){
+    button.onclick = function(){ select(index); };
+  });
+  filter.onchange = function(){ select(selected); };
   document.getElementById("home").onclick = showHome;
-  select(CLIPS[0]);
+  select(0);
 }
 
 function render(){
@@ -169,13 +215,14 @@ function finish(){
     '<div class="row" style="margin-top:14px"><button class="primary" id="export">Export CSV</button>' +
     '<button id="again">Run again</button><button id="home">Back</button></div></div>';
   document.getElementById("export").onclick = function(){
-    var csv = "order,clip,who,cue,truth\n";
+    var csv = "order,clip,who,cue,truth,session_id\n";
     for(var i=0;i<state.order.length;i++){
       var a = state.answers[i] || {};
-      csv += (i+1) + "," + state.order[i].id + "," + (a.who||"") + "," + (a.cue||"") + "," + state.order[i].truth + "\n";
+      csv += (i+1) + "," + state.order[i].id + "," + (a.who||"") + "," + (a.cue||"") + "," + state.order[i].truth + "," + state.sessionId + "\n";
     }
     var url = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
     var a2 = document.createElement("a"); a2.href = url; a2.download = "blind-test.csv"; a2.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
   };
   document.getElementById("again").onclick = start;
   document.getElementById("home").onclick = showHome;

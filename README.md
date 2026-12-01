@@ -7,14 +7,11 @@ Final Project, 25% of the grade. Presentation: 3 December 2026.
 
 **When "AI Sun Yanzi" sings Jay Chou's *Fa Ru Xue*, whose breath is in the phrase?**
 
-An AI cover built with voice conversion is not an ordinary cover. A human cover replaces
-the *performer* (new words, new phrasing, new body) and keeps the composition. Voice
-conversion keeps the *source performance* (pitch curve, timing, breath positions) and
-replaces only the *timbre*. So the breath in the AI cover does not belong to the singer
-whose voice you hear — and it does not belong to the uploader either.
-
-We test this with three layers of measurement (timing / pitch / timbre) plus a blind
-listening test on the audience.
+Human covers can make a new recording of a shared composition. Voice conversion can
+reuse the phrasing and pitch trajectory of a specific recording while changing how
+the voice sounds. We test how closely the timing and pitch survive on one Bilibili
+cover and a controlled conversion with a known source. The blind test asks which
+identity and cue the listener reports.
 
 ## Why it is a course project, not a music-tech demo
 
@@ -30,38 +27,37 @@ listening test on the audience.
 
 ## Method
 
-Four arms, three measurement layers, in two settings: a **wild field** (Bilibili, real
-circulation) and a **controlled lab** (same phrase, one variable at a time).
+The classroom set uses three 14-second vocal excerpts, with B representing online
+circulation and Y a controlled conversion of the same S excerpt.
 
 | Arm | Object | Body time (breaths, timing) | Timbre | Role |
 |---|---|---|---|---|
 | S | Jay Chou, *Fa Ru Xue* | Jay Chou | Jay Chou | baseline |
-| B | AI Sun Yanzi (Bilibili BV1yv4y1H7wz, 3.85M views) | **Jay Chou** | Sun Yanzi model | wild field |
+| B | AI Sun Yanzi (Bilibili BV1yv4y1H7wz) | Studio match in two windows | Labeled AI Sun Yanzi | wild field |
 | Y | So-VITS-SVC conversion of the same 14-second S vocal | **Jay Chou** (source conditioning) | Model fine-tuned on the lead's recordings | controlled arm |
-| C | Suno re-render of the same phrase | Suno | Suno | end-to-end generation |
 
-The wild field already aligns: F0 correlation peaks sharply at **r = 0.70** for a 12 s window
-(B 59.5–71.5 s against S 60–72 s), with B about **+2.1 semitones** above the source. The
-controlled lab (arm Y) asks the causal question — if the body time is Jay's and the timbre is
-the lead's, who is the singer the listener hears?
+The two longer Bilibili windows align to different parts of the studio recording. The
+fixed-axis pYIN correlations are **0.888** and **0.791** on MIDI pitch. On the classroom
+excerpt, the median B–S pitch shift is **+2.01 semitones**, while Y differs from S by a
+median absolute **3.0 cents**. [Long windows](results/source_windows.json) ·
+[Classroom metrics](results/classroom_layers.json)
 
 The 1989 Cantonese/Mandarin covers of *Yuuyake no Uta* remain as the **historical chapter**
 (W07), not as a measured arm: a different song cannot be compared acoustically (r = 0.017).
 
-| Layer | Measured with | Expected |
-|---|---|---|
-| Timing | onset alignment, breath-gap positions and durations | A diverges from S; B matches S |
-| Pitch | F0 contour correlation after octave normalisation, vibrato rate/depth | A low; B high |
-| Timbre | spectral envelope, HNR, 4–8 kHz energy, spectral flatness | B shifts here and only here |
-
-All measurements run on short excerpts (8–20 s) and are reported with timestamps.
+| Layer | Classroom figure |
+|---|---|
+| Timing | [Waveforms and candidate unvoiced gaps on the source clock](figures/layer_timing.svg) |
+| Pitch | [Fixed-axis F0 contours](figures/layer_pitch.svg) |
+| Timbre | [4–8 kHz power share, spectral flatness and harmonicity](figures/layer_timbre.svg) |
 
 ## Listen and compare
 
-Open [web/index.html](web/index.html) from a local checkout. The page switches between S
-and Y at the same playback position and shows their aligned pitch and waveform plot.
-The blind test randomizes the three S, B and Y excerpts, reveals their identities at the
-end and exports responses to CSV. Keep the `audio/`, `figures/` and `web/` folders together.
+Open [web/index.html](web/index.html) from a local checkout. Switch S/B/Y on the
+same source clock, toggle the 4 kHz high-pass, or open the three figures. The separate
+blind mode shuffles the three original excerpts, reveals their labels after the final
+answer and exports an anonymous session CSV. Keep the audio, figures and web folders
+together. [Classroom runbook](docs/classroom-runbook.md)
 
 The [Y arm notes](docs/own-voice-svc.md) record the source excerpt, model settings and
 how to regenerate the S/Y plot and metrics from the WAVs in this repository.
@@ -79,14 +75,23 @@ audio/        private team reference takes and classroom excerpts
 scripts/      helper scripts (audio fetch, export)
 ```
 
-## How to run
+## Reproduce and prepare the submission
 
-```
+```sh
 uv venv -p 3.11 .venv
+. .venv/bin/activate
 uv pip install -r requirements.txt
-python analysis/strip.py --input audio/raw/example.wav --out out/example.json
-python analysis/compare.py --a audio/raw/s.wav --b audio/raw/b.wav --out figures/s_vs_b.png
+python analysis/classroom_report.py
+# After collecting complete listening sessions
+python scripts/summarize_listening.py out/listening/*.csv --out out/listening-summary.json
+# With Pandoc and Google Chrome installed
+bash scripts/build_report.sh
 ```
+
+[report.ipynb](report.ipynb) reruns the classroom analysis from the packaged WAVs.
+The [PDF draft](docs/report-draft.pdf) and [its Markdown source](docs/report-draft.md)
+include the three figures and references. The authors' submission details, signed
+declaration and actual listening counts are still pending.
 
 ## Data policy
 

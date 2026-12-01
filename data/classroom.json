@@ -1,0 +1,30 @@
+{
+  "clips": {
+    "S": {
+      "path": "audio/clips/S_59_73.wav",
+      "start_s": 59.08036281179138,
+      "gain": 0.617,
+      "truth": "Jay Chou source vocal"
+    },
+    "B": {
+      "path": "audio/clips/B_58_72.wav",
+      "start_s": 58,
+      "gain": 0.524,
+      "truth": "Bilibili AI Sun Yanzi cover"
+    },
+    "Y": {
+      "path": "audio/clips/Y_59_73.wav",
+      "gain": 1,
+      "truth": "Project vocalist timbre (So-VITS-SVC)"
+    }
+  },
+  "b_to_album_clock": {
+    "slope": 1.000055702068576,
+    "offset_s": 0.7369024021838544,
+    "evidence": "source-identification/measurements/zjl_frx_original_25_70.json, mix-chroma affine fit for B 25–70 s"
+  },
+  "timing_zoom_s": [
+    4.2,
+    5.6
+  ]
+}
