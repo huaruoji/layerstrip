@@ -1,0 +1,11 @@
+audio/
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.aac
+.venv/
+out/
+__pycache__/
+.DS_Store
+.ipynb_checkpoints/

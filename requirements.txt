@@ -1,0 +1,8 @@
+numpy
+scipy
+librosa
+soundfile
+praat-parselmouth
+matplotlib
+imageio-ffmpeg
+yt-dlp

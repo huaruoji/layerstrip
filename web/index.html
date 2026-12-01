@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>layerstrip — blind comparator</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{color-scheme:dark}
+  body{font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#0e0f12;color:#e8e8ea}
+  main{max-width:720px;margin:0 auto;padding:32px 20px 80px}
+  h1{font-size:19px;font-weight:600;margin:0 0 6px}
+  p.sub{color:#9a9aa2;margin:0 0 26px;font-size:13.5px}
+  .card{border:1px solid #26272d;border-radius:12px;padding:18px;background:#15161a}
+  .row{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}
+  button{background:#2a2c33;color:#e8e8ea;border:1px solid #3a3c45;border-radius:8px;padding:8px 13px;cursor:pointer;font:inherit;font-size:13.5px}
+  button:hover{background:#343741}
+  button.primary{background:#3b5bdb;border-color:#3b5bdb}
+  button.sel{outline:2px solid #7c93ff}
+  .opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  small{color:#8b8b93;font-size:12.5px;display:block;margin-bottom:6px}
+  table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}
+  td,th{border-bottom:1px solid #26272d;padding:6px 4px;text-align:left}
+  code{background:#1e2027;padding:1px 5px;border-radius:4px;font-size:12.5px}
+</style></head><body><main>
+<h1>Who is singing?</h1>
+<p class="sub">Six 8-second excerpts, random order. Answer both questions per clip, then reveal the mapping.
+Nothing leaves this browser until you export.</p>
+<div id="app"></div>
+<script>
+var CLIPS = [
+  {id:"S1", src:"../audio/clips/s1.wav", truth:"source"},
+  {id:"S2", src:"../audio/clips/s2.wav", truth:"source"},
+  {id:"A1", src:"../audio/clips/a1.wav", truth:"human cover"},
+  {id:"A2", src:"../audio/clips/a2.wav", truth:"human cover"},
+  {id:"B1", src:"../audio/clips/b1.wav", truth:"AI cover"},
+  {id:"B2", src:"../audio/clips/b2.wav", truth:"AI cover"}
+];
+var state = {order:[], idx:0, answers:[]};
+
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
+  return a;
+}
+function start(){ state.order = shuffle(CLIPS.slice()); state.idx = 0; state.answers = []; render(); }
+
+function render(){
+  var app = document.getElementById("app");
+  if(state.idx >= state.order.length){ return finish(); }
+  var c = state.order[state.idx];
+  var prev = state.answers[state.idx] || {};
+  var h = "";
+  h += '<div class="card">';
+  h += '<div class="row"><strong>Clip ' + (state.idx+1) + ' / ' + state.order.length + '</strong>';
+  h += '<code>' + c.id + '</code>';
+  h += '<button id="play">Play 8 s</button>';
+  h += '<audio id="aud" src="' + c.src + '" preload="auto"></audio>';
+  h += '</div>';
+  h += '<div class="opts"><small>Who do you hear?</small>';
+  h += '<button data-k="who" data-v="sun">Sun Yanzi</button>';
+  h += '<button data-k="who" data-v="jay">Jay Chou</button>';
+  h += '<button data-k="who" data-v="other">Someone else</button>';
+  h += '<button data-k="who" data-v="machine">Not a person</button>';
+  h += '</div>';
+  h += '<div class="opts"><small>What did you go by?</small>';
+  h += '<button data-k="cue" data-v="timbre">Timbre</button>';
+  h += '<button data-k="cue" data-v="breath">Breath / phrasing</button>';
+  h += '<button data-k="cue" data-v="pitch">Pitch</button>';
+  h += '<button data-k="cue" data-v="guess">Guess</button>';
+  h += '</div>';
+  h += '<div class="row" style="justify-content:flex-end"><button class="primary" id="next">Next</button></div>';
+  h += '</div>';
+  app.innerHTML = h;
+  document.getElementById("play").onclick = function(){ var a = document.getElementById("aud"); a.currentTime = 0; a.play(); };
+  var btns = app.querySelectorAll("[data-k]");
+  for(var i=0;i<btns.length;i++){
+    (function(b){
+      b.onclick = function(){
+        vary(state.idx, b.getAttribute("data-k"), b.getAttribute("data-v"));
+        var same = app.querySelectorAll('[data-k="'+b.getAttribute("data-k")+'"]');
+        for(var j=0;j<same.length;j++){ same[j].className = same[j].getAttribute("data-v")===b.getAttribute("data-v") ? "sel" : ""; }
+      };
+    })(btns[i]);
+  }
+  if(prev.who || prev.cue){
+    var all = app.querySelectorAll("[data-k]");
+    for(var k=0;k<all.length;k++){
+      var key = all[k].getAttribute("data-k");
+      if(prev[key] === all[k].getAttribute("data-v")) all[k].className = "sel";
+    }
+  }
+  document.getElementById("next").onclick = function(){ state.idx++; render(); };
+}
+
+function vary(i,k,v){ state.answers[i] = state.answers[i] || {}; state.answers[i][k] = v; }
+
+function finish(){
+  var rows = "";
+  for(var i=0;i<state.order.length;i++){
+    var c = state.order[i], a = state.answers[i] || {};
+    rows += "<tr><td>" + (i+1) + "</td><td><code>" + c.id + "</code></td><td>" + (a.who||"—") +
+            "</td><td>" + (a.cue||"—") + "</td><td>" + c.truth + "</td></tr>";
+  }
+  var app = document.getElementById("app");
+  app.innerHTML = '<div class="card"><strong>Done — this is what you did</strong>' +
+    '<table><tr><th>#</th><th>clip</th><th>who</th><th>cue</th><th>truth</th></tr>' + rows + '</table>' +
+    '<div class="row" style="margin-top:14px"><button class="primary" id="export">Export CSV</button>' +
+    '<button id="again">Run again</button></div></div>';
+  document.getElementById("export").onclick = function(){
+    var csv = "order,clip,who,cue,truth\n";
+    for(var i=0;i<state.order.length;i++){
+      var a = state.answers[i] || {};
+      csv += (i+1) + "," + state.order[i].id + "," + (a.who||"") + "," + (a.cue||"") + "," + state.order[i].truth + "\n";
+    }
+    var url = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
+    var a2 = document.createElement("a"); a2.href = url; a2.download = "blind-test.csv"; a2.click();
+  };
+  document.getElementById("again").onclick = start;
+}
+
+document.getElementById("app").innerHTML = '<div class="card"><button class="primary" id="go">Start</button></div>';
+document.getElementById("go").onclick = start;
+</script>
+</main></body></html>

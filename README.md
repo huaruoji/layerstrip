@@ -1,0 +1,91 @@
+# layerstrip — Who breathes in an AI cover?
+
+Course project for **UCUG2603 East Asian Popular Music** (HKUST(GZ), 2026-27 Fall).
+Final Project, 25% of the grade. Presentation: 3 December 2026.
+
+## The question
+
+**When "AI Sun Yanzi" sings Jay Chou's *Fa Ru Xue*, whose breath is in the phrase?**
+
+An AI cover built with voice conversion is not an ordinary cover. A human cover replaces
+the *performer* (new words, new phrasing, new body) and keeps the composition. Voice
+conversion keeps the *source performance* (pitch curve, timing, breath positions) and
+replaces only the *timbre*. So the breath in the AI cover does not belong to the singer
+whose voice you hear — and it does not belong to the uploader either.
+
+We test this with three layers of measurement (timing / pitch / timbre) plus a blind
+listening test on the audience.
+
+## Why it is a course project, not a music-tech demo
+
+- **W07** — in East Asian pop the cover is not a copy; it is how songs travelled and often
+  where authorship happened. This project studies the newest cover format.
+- **W04** — generation loss: each cassette dub loses a layer. A voice model does the
+  opposite: it converges to the average and *adds* a body that never breathed.
+- **W10** — nobody performed Asianness; a clock did, and the audience supplied the rest.
+  Same mechanism, one layer down: nobody sings here; a timbre does.
+- **W04 discussion prompt** — *A song can be banned. Can a sound be?* Since 2023 the
+  answer has been institutionalised: synthetic sound is labelled, and a voice is a
+  personality right (Beijing Internet Court, 23 April 2024).
+
+## Method
+
+Four objects, three measurement layers.
+
+| Arm | Object | What it copies |
+|---|---|---|
+| S | source performance (Jay Chou, *Fa Ru Xue*) | — |
+| A | human cover (1989 Cantonese/Mandarin versions of *Yuuyake no Uta*) | the work |
+| B | AI cover (Bilibili, BV1yv4y1H7wz) | one performance, with a new timbre |
+| C | generative (Suno, optional) | nothing — an average of a style |
+
+| Layer | Measured with | Expected |
+|---|---|---|
+| Timing | onset alignment, breath-gap positions and durations | A diverges from S; B matches S |
+| Pitch | F0 contour correlation after octave normalisation, vibrato rate/depth | A low; B high |
+| Timbre | spectral envelope, HNR, 4–8 kHz energy, spectral flatness | B shifts here and only here |
+
+All measurements run on short excerpts (8–20 s) and are reported with timestamps.
+
+## Repository map
+
+```
+analysis/     feature extraction and comparison
+  strip.py    one audio file -> timing / pitch / timbre features (JSON)
+  compare.py  two files -> alignment, F0 correlation, figure
+web/          single-file listening comparator and blind-test form
+docs/         proposal, method notes, division of labour, AI tool log
+figures/      generated figures (committed)
+audio/        local only, never committed
+scripts/      helper scripts (audio fetch, export)
+```
+
+## How to run
+
+```
+uv venv -p 3.11 .venv
+uv pip install -r requirements.txt
+python analysis/strip.py --input audio/raw/example.wav --out out/example.json
+python analysis/compare.py --a audio/raw/s.wav --b audio/raw/b.wav --out figures/s_vs_b.png
+```
+
+## Data policy
+
+**No copyrighted audio is committed to this repository.** The repo ships a manifest
+(track, version, timestamps, source URL) and scripts to obtain audio locally. Short
+excerpts are used for analysis and classroom demonstration only, with timestamps cited
+in the submitted report. AI-generated audio used in the project is declared.
+
+## AI use
+
+Generative tools are used as instruments and as analysis helpers. Every use is recorded
+in ```docs/ai-tool-log.md```. Submitted text is written by the team.
+
+## Team
+
+- Yunuo Wang (lead) — measurement pipeline, web comparator, analysis
+- (teammates to be added)
+
+## Status
+
+See ```ROADMAP.md```. Work in progress; figures and results appear as they land.
