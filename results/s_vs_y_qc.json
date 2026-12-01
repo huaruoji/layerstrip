@@ -1,0 +1,16 @@
+[
+  {
+    "file": "Y_59_73.wav",
+    "duration_s": 14.0,
+    "sample_rate": 44100,
+    "peak": 0.2972,
+    "envelope_lag_ms": 0,
+    "envelope_r": 0.931,
+    "source_voiced_frac": 0.784,
+    "result_voiced_frac": 0.786,
+    "joint_voiced_frames": 1063,
+    "median_signed_f0_error_cents": -0.4,
+    "median_abs_f0_error_cents": 3.1,
+    "pct_f0_within_50_cents": 93.4
+  }
+]

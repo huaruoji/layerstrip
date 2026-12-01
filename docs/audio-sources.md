@@ -1,7 +1,8 @@
 # Audio sources and pitfalls (local notes)
 
-Audio files are **not** committed. This file records where each take came from and what
-went wrong while obtaining it, so the numbers in the report can be reproduced.
+The private repository includes the team reference takes and classroom excerpts. This
+file records where each take came from and what went wrong while obtaining it, so the
+numbers in the report can be reproduced.
 
 ## Takes
 
@@ -12,6 +13,9 @@ went wrong while obtaining it, so the numbers in the report can be reproduced.
 | b_ai_sunyanzi | https://www.bilibili.com/video/BV1yv4y1H7wz | 201.1 s | AI Sun Yanzi, *Fa Ru Xue* cover, 205 kbps |
 
 All three decode to 16 kHz mono for analysis; the report cites excerpts with timestamps.
+
+The controlled Y excerpt is a 14-second voice conversion of `audio/clips/S_59_73.wav`.
+See the [Y arm notes](own-voice-svc.md) for its target recordings, method and checks.
 
 ## Pitfalls found on 2026-12-01
 

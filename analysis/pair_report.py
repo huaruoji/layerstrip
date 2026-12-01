@@ -38,6 +38,8 @@ def main():
     ap.add_argument("--dur", type=float, default=12.0)
     ap.add_argument("--semitone", type=float, default=0.0)
     ap.add_argument("--tag", default="pair")
+    ap.add_argument("--a-label")
+    ap.add_argument("--b-label")
     a = ap.parse_args()
 
     xa, _ = decode_window(a.a, a.a_start, a.dur, SR)
@@ -69,13 +71,15 @@ def main():
     import matplotlib.pyplot as plt
     t = np.arange(n) * 0.01
     fig, ax = plt.subplots(2, 1, figsize=(10, 5.2), dpi=170, sharex=True)
-    ax[0].plot(t, np.where(fa[:n] > 0, fa[:n], np.nan), lw=1.1, label="S (source)")
-    ax[0].plot(t, np.where(fb[:n] > 0, fb[:n], np.nan), lw=1.1, label="B (AI, shifted %+.1f st)" % a.semitone)
+    ax[0].plot(t, np.where(fa[:n] > 0, fa[:n], np.nan), lw=1.1, label=a.a_label or "S (source)")
+    pitch_label = (f"B (AI, shifted {a.semitone:+.1f} st)" if a.b_label is None
+                   else f"{a.b_label} ({a.semitone:+.1f} st)" if a.semitone else a.b_label)
+    ax[0].plot(t, np.where(fb[:n] > 0, fb[:n], np.nan), lw=1.1, label=pitch_label)
     ax[0].set_ylabel("F0 (Hz)"); ax[0].legend(frameon=False, fontsize=8)
     ta = np.arange(len(xa)) / SR
     tb = np.arange(len(xb)) / SR
-    ax[1].plot(ta, np.abs(xa), lw=0.5, alpha=0.85, label="S vocal")
-    ax[1].plot(tb, np.abs(xb), lw=0.5, alpha=0.55, label="B vocal")
+    ax[1].plot(ta, np.abs(xa), lw=0.5, alpha=0.85, label=a.a_label or "S vocal")
+    ax[1].plot(tb, np.abs(xb), lw=0.5, alpha=0.55, label=a.b_label or "B vocal")
     ax[1].set_ylabel("|waveform|"); ax[1].set_xlabel("time (s)"); ax[1].legend(frameon=False, fontsize=8)
     for x in br_a: ax[1].axvline(x, color="tab:blue", lw=0.4, alpha=0.25)
     for x in br_b: ax[1].axvline(x, color="tab:orange", lw=0.4, alpha=0.25)

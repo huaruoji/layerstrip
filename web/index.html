@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<title>layerstrip — blind comparator</title>
+<title>Layerstrip — Fa Ru Xue listening test</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
   :root{color-scheme:dark}
@@ -14,25 +14,28 @@
   button:hover{background:#343741}
   button.primary{background:#3b5bdb;border-color:#3b5bdb}
   button.sel{outline:2px solid #7c93ff}
+  button:disabled{opacity:.55;cursor:default}
   .opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-  small{color:#8b8b93;font-size:12.5px;display:block;margin-bottom:6px}
+  small{color:#a3a3aa;font-size:12.5px;display:block;width:100%;margin-bottom:2px}
+  audio{width:100%;margin:10px 0}
+  img{width:100%;height:auto;display:block;margin-top:8px}
+  .status{color:#f2ad96;margin:0}
   table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}
   td,th{border-bottom:1px solid #26272d;padding:6px 4px;text-align:left}
   code{background:#1e2027;padding:1px 5px;border-radius:4px;font-size:12.5px}
 </style></head><body><main>
 <h1>Who is singing?</h1>
-<p class="sub">Six 8-second excerpts, random order. Answer both questions per clip, then reveal the mapping.
-Nothing leaves this browser until you export.</p>
+<p class="sub">Compare one phrase from <i>Fa Ru Xue</i> or answer two questions for each of three randomized excerpts.</p>
 <div id="app"></div>
 <script>
+// FFmpeg EBU R128 levels for S, B and Y are −20.02, −18.60 and −24.22 LUFS.
+// Match to the quietest clip by attenuation, keeping the analysis WAVs intact.
 var CLIPS = [
-  {id:"S1", src:"../audio/clips/s1.wav", truth:"source"},
-  {id:"S2", src:"../audio/clips/s2.wav", truth:"source"},
-  {id:"A1", src:"../audio/clips/a1.wav", truth:"human cover"},
-  {id:"A2", src:"../audio/clips/a2.wav", truth:"human cover"},
-  {id:"B1", src:"../audio/clips/b1.wav", truth:"AI cover"},
-  {id:"B2", src:"../audio/clips/b2.wav", truth:"AI cover"}
+  {id:"S", src:"../audio/clips/S_59_73.wav", truth:"Jay Chou source vocal", gain:0.617},
+  {id:"B", src:"../audio/clips/B_58_72.wav", truth:"Bilibili AI Sun Yanzi cover", gain:0.524},
+  {id:"Y", src:"../audio/clips/Y_59_73.wav", truth:"Project vocalist timbre (So-VITS-SVC)", gain:1}
 ];
+var app = document.getElementById("app");
 var state = {order:[], idx:0, answers:[]};
 
 function shuffle(a){
@@ -41,21 +44,82 @@ function shuffle(a){
 }
 function start(){ state.order = shuffle(CLIPS.slice()); state.idx = 0; state.answers = []; render(); }
 
+function showHome(){
+  app.querySelector("audio")?.pause();
+  app.innerHTML = '<div class="card"><div class="row">' +
+    '<button class="primary" id="go">Start blind test</button>' +
+    '<button id="compare">Compare source and conversion</button></div></div>';
+  document.getElementById("go").onclick = start;
+  document.getElementById("compare").onclick = showCompare;
+}
+
+function play(audio){
+  audio.play().catch(function(error){
+    if(error.name !== "AbortError" && audio.isConnected){
+      document.getElementById("audio-status").textContent = "Could not play this excerpt. Check that the audio folder is beside the web folder.";
+    }
+  });
+}
+
+function showCompare(){
+  app.innerHTML = '<div class="card"><div class="row">' +
+    '<button id="source" aria-pressed="true" class="sel">S · Source vocal</button>' +
+    '<button id="converted" aria-pressed="false">Y · Voice conversion</button></div>' +
+    '<audio id="aud" controls preload="auto" aria-label="Source or converted vocal"></audio>' +
+    '<p id="audio-status" class="status" role="status"></p>' +
+    '<details><summary>Pitch and waveform comparison</summary>' +
+    '<img src="../figures/s_vs_y_aligned.png" alt="Pitch contours and vocal waveforms for the source and converted excerpts"></details>' +
+    '<div class="row"><button id="home">Back</button></div></div>';
+  var audio = document.getElementById("aud");
+  var source = document.getElementById("source");
+  var converted = document.getElementById("converted");
+  var selected;
+  var position = 0;
+  var resume = false;
+  function select(clip){
+    if(clip === selected) return;
+    if(audio.readyState >= HTMLMediaElement.HAVE_METADATA){
+      position = audio.currentTime;
+      resume = !audio.paused && !audio.ended;
+    }
+    selected = clip;
+    for(var button of [source, converted]){
+      var active = button === (clip.id === "S" ? source : converted);
+      button.classList.toggle("sel", active);
+      button.setAttribute("aria-pressed", active);
+    }
+    document.getElementById("audio-status").textContent = "";
+    audio.onloadedmetadata = function(){
+      audio.currentTime = Math.min(position, audio.duration);
+      if(resume && audio.isConnected) play(audio);
+    };
+    audio.volume = clip.gain;
+    audio.src = clip.src;
+  }
+  audio.onerror = function(){
+    document.getElementById("audio-status").textContent = "Missing excerpt. Keep the audio folder beside the web folder.";
+  };
+  source.onclick = function(){ select(CLIPS[0]); };
+  converted.onclick = function(){ select(CLIPS[2]); };
+  document.getElementById("home").onclick = showHome;
+  select(CLIPS[0]);
+}
+
 function render(){
-  var app = document.getElementById("app");
+  app.querySelector("audio")?.pause();
   if(state.idx >= state.order.length){ return finish(); }
   var c = state.order[state.idx];
-  var prev = state.answers[state.idx] || {};
   var h = "";
   h += '<div class="card">';
   h += '<div class="row"><strong>Clip ' + (state.idx+1) + ' / ' + state.order.length + '</strong>';
-  h += '<code>' + c.id + '</code>';
-  h += '<button id="play">Play 8 s</button>';
+  h += '<button id="play">Play 14 s</button>';
   h += '<audio id="aud" src="' + c.src + '" preload="auto"></audio>';
   h += '</div>';
+  h += '<p id="audio-status" class="status" role="status"></p>';
   h += '<div class="opts"><small>Who do you hear?</small>';
   h += '<button data-k="who" data-v="sun">Sun Yanzi</button>';
   h += '<button data-k="who" data-v="jay">Jay Chou</button>';
+  h += '<button data-k="who" data-v="project-vocalist">Project vocalist</button>';
   h += '<button data-k="who" data-v="other">Someone else</button>';
   h += '<button data-k="who" data-v="machine">Not a person</button>';
   h += '</div>';
@@ -65,28 +129,30 @@ function render(){
   h += '<button data-k="cue" data-v="pitch">Pitch</button>';
   h += '<button data-k="cue" data-v="guess">Guess</button>';
   h += '</div>';
-  h += '<div class="row" style="justify-content:flex-end"><button class="primary" id="next">Next</button></div>';
+  h += '<div class="row" style="justify-content:flex-end"><button class="primary" id="next" disabled>Next</button></div>';
   h += '</div>';
   app.innerHTML = h;
-  document.getElementById("play").onclick = function(){ var a = document.getElementById("aud"); a.currentTime = 0; a.play(); };
+  var audio = document.getElementById("aud");
+  audio.volume = c.gain;
+  document.getElementById("play").onclick = function(){ audio.currentTime = 0; play(audio); };
+  var next = document.getElementById("next");
   var btns = app.querySelectorAll("[data-k]");
   for(var i=0;i<btns.length;i++){
     (function(b){
       b.onclick = function(){
         vary(state.idx, b.getAttribute("data-k"), b.getAttribute("data-v"));
         var same = app.querySelectorAll('[data-k="'+b.getAttribute("data-k")+'"]');
-        for(var j=0;j<same.length;j++){ same[j].className = same[j].getAttribute("data-v")===b.getAttribute("data-v") ? "sel" : ""; }
+        for(var j=0;j<same.length;j++){
+          var selected = same[j] === b;
+          same[j].classList.toggle("sel", selected);
+          same[j].setAttribute("aria-pressed", selected);
+        }
+        var answer = state.answers[state.idx];
+        next.disabled = !(answer.who && answer.cue);
       };
     })(btns[i]);
   }
-  if(prev.who || prev.cue){
-    var all = app.querySelectorAll("[data-k]");
-    for(var k=0;k<all.length;k++){
-      var key = all[k].getAttribute("data-k");
-      if(prev[key] === all[k].getAttribute("data-v")) all[k].className = "sel";
-    }
-  }
-  document.getElementById("next").onclick = function(){ state.idx++; render(); };
+  next.onclick = function(){ state.idx++; render(); };
 }
 
 function vary(i,k,v){ state.answers[i] = state.answers[i] || {}; state.answers[i][k] = v; }
@@ -98,11 +164,10 @@ function finish(){
     rows += "<tr><td>" + (i+1) + "</td><td><code>" + c.id + "</code></td><td>" + (a.who||"—") +
             "</td><td>" + (a.cue||"—") + "</td><td>" + c.truth + "</td></tr>";
   }
-  var app = document.getElementById("app");
   app.innerHTML = '<div class="card"><strong>Done — this is what you did</strong>' +
     '<table><tr><th>#</th><th>clip</th><th>who</th><th>cue</th><th>truth</th></tr>' + rows + '</table>' +
     '<div class="row" style="margin-top:14px"><button class="primary" id="export">Export CSV</button>' +
-    '<button id="again">Run again</button></div></div>';
+    '<button id="again">Run again</button><button id="home">Back</button></div></div>';
   document.getElementById("export").onclick = function(){
     var csv = "order,clip,who,cue,truth\n";
     for(var i=0;i<state.order.length;i++){
@@ -113,9 +178,9 @@ function finish(){
     var a2 = document.createElement("a"); a2.href = url; a2.download = "blind-test.csv"; a2.click();
   };
   document.getElementById("again").onclick = start;
+  document.getElementById("home").onclick = showHome;
 }
 
-document.getElementById("app").innerHTML = '<div class="card"><button class="primary" id="go">Start</button></div>';
-document.getElementById("go").onclick = start;
+showHome();
 </script>
 </main></body></html>

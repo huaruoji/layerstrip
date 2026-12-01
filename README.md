@@ -37,7 +37,7 @@ circulation) and a **controlled lab** (same phrase, one variable at a time).
 |---|---|---|---|---|
 | S | Jay Chou, *Fa Ru Xue* | Jay Chou | Jay Chou | baseline |
 | B | AI Sun Yanzi (Bilibili BV1yv4y1H7wz, 3.85M views) | **Jay Chou** | Sun Yanzi model | wild field |
-| Y | zero-shot conversion of S's vocal to the lead's voice | **Jay Chou** | **the lead** | controlled, key arm |
+| Y | So-VITS-SVC conversion of the same 14-second S vocal | **Jay Chou** (source conditioning) | Model fine-tuned on the lead's recordings | controlled arm |
 | C | Suno re-render of the same phrase | Suno | Suno | end-to-end generation |
 
 The wild field already aligns: F0 correlation peaks sharply at **r = 0.70** for a 12 s window
@@ -56,6 +56,16 @@ The 1989 Cantonese/Mandarin covers of *Yuuyake no Uta* remain as the **historica
 
 All measurements run on short excerpts (8–20 s) and are reported with timestamps.
 
+## Listen and compare
+
+Open [web/index.html](web/index.html) from a local checkout. The page switches between S
+and Y at the same playback position and shows their aligned pitch and waveform plot.
+The blind test randomizes the three S, B and Y excerpts, reveals their identities at the
+end and exports responses to CSV. Keep the `audio/`, `figures/` and `web/` folders together.
+
+The [Y arm notes](docs/own-voice-svc.md) record the source excerpt, model settings and
+how to regenerate the S/Y plot and metrics from the WAVs in this repository.
+
 ## Repository map
 
 ```
@@ -65,7 +75,7 @@ analysis/     feature extraction and comparison
 web/          single-file listening comparator and blind-test form
 docs/         proposal, method notes, division of labour, AI tool log
 figures/      generated figures (committed)
-audio/        local only, never committed
+audio/        private team reference takes and classroom excerpts
 scripts/      helper scripts (audio fetch, export)
 ```
 
@@ -84,7 +94,7 @@ This repository is **private** and holds both code and audio. Audio is included 
 can work from the same files:
 
 - `audio/raw/` — the three full takes (source, human reference, AI cover), as fetched
-- `audio/clips/` — the 14-second excerpts used for every figure
+- `audio/clips/` — the 14-second S, B and Y classroom excerpts, including the S/Y control
 - `work/` — regenerable derived audio (demucs stems, ~140 MB), **not** committed
 
 `data/manifest.json` records track, version, timestamps and source URL for each take.
