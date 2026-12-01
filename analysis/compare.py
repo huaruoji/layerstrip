@@ -3,10 +3,14 @@ import argparse, json, os
 import numpy as np
 
 
-def f0_contour(path, sr=16000, floor=75, ceiling=600, step=0.01):
-    import parselmouth, librosa
+def f0_contour(path, sr=16000, floor=75, ceiling=600, step=0.01, window=None):
+    import parselmouth
     from parselmouth.praat import call
-    y, _ = librosa.load(path, sr=sr, mono=True)
+    from audio_io import decode, decode_window
+    if window:
+        y, _ = decode_window(path, window[0], window[1], sr)
+    else:
+        y, _ = decode(path, sr)
     snd = parselmouth.Sound(y.astype("float64"), sampling_frequency=sr)
     p = call(snd, "To Pitch", step, floor, ceiling)
     return p.selected_array["frequency"]
@@ -22,8 +26,9 @@ def normalise_octaves(f0, target=200.0):
 
 def alignment(path_a, path_b):
     import librosa
-    ya, sr = librosa.load(path_a, sr=16000, mono=True)
-    yb, _ = librosa.load(path_b, sr=16000, mono=True)
+    from audio_io import decode
+    ya, sr = decode(path_a, 16000)
+    yb, _ = decode(path_b, 16000)
     ea = librosa.onset.onset_strength(y=ya, sr=sr)
     eb = librosa.onset.onset_strength(y=yb, sr=sr)
     n = min(len(ea), len(eb))
