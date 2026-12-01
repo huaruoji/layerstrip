@@ -71,7 +71,10 @@ python analysis/compare.py --a audio/raw/s.wav --b audio/raw/b.wav --out figures
 
 ## Data policy
 
-**No copyrighted audio is committed to this repository.** The repo ships a manifest
+**No copyrighted audio is committed to this repository.** Audio (including the original
+*Fa Ru Xue* and the AI cover) lives in a **private companion repo**,
+`huaruoji/layerstrip-audio`, together with the 14-second excerpts used for the figures.
+Teammates get an invite; the submitted PDF links both repos. The repo ships a manifest
 (track, version, timestamps, source URL) and scripts to obtain audio locally. Short
 excerpts are used for analysis and classroom demonstration only, with timestamps cited
 in the submitted report. AI-generated audio used in the project is declared.
