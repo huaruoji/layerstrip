@@ -1,0 +1,26 @@
+{
+  "tag": "s60_b10",
+  "dur_s": 12.0,
+  "semitone_applied": -2.5,
+  "f0_r": 0.929,
+  "f0_frames": 63,
+  "a": {
+    "median_f0": 273.4,
+    "n_onsets": 41,
+    "breaths_s": [
+      0.72,
+      3.61,
+      6.08,
+      9.36,
+      10.18,
+      11.08
+    ]
+  },
+  "b": {
+    "median_f0": 271.0,
+    "n_onsets": 11,
+    "breaths_s": []
+  },
+  "onset_lag_ms": -11072.0,
+  "onset_env_r": 0.302
+}

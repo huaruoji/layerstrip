@@ -38,9 +38,9 @@ def onsets_of(x, sr):
 
 
 def analyse(path, sr=16000):
-    x, _ = decode_window(path, 0, 1e6, sr) if False else (None, None)
-    import soundfile as sf
-    x, _ = sf.read(path, dtype="float32")
+    # demucs writes stereo 44.1 kHz; downmix and resample through the bundled ffmpeg
+    from audio_io import decode
+    x, _ = decode(path, sr)
     f0 = f0_of(x, sr)
     on, env = onsets_of(x, sr)
     v = f0 > 0

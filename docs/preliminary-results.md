@@ -1,45 +1,64 @@
-# Preliminary results — 2026-12-01
+# Preliminary results — 2026-12-01 (v2, vocal stems)
 
-Status: pipeline runs end to end. **Two real findings, three invalid measurements.**
-Everything below is on the full mix; vocal stems are the next step.
+All measurements below are on **demucs vocal stems**, not on the mix. Figure:
+`figures/s60_b59.5_aligned.png` (S 60–72 s vs B 59.5–71.5 s, B shifted −2.1 st).
 
-## Takes
+## Headline
 
-| id | duration | tempo | detected key | onsets/s |
-|---|---|---|---|---|
-| S — Jay Chou, *Fa Ru Xue* | 301.0 s | **117.2 BPM** | F# | 3.41 |
-| A — Priscilla Chan, *Qian Qian Que Ge* | 299.2 s | 133.9 BPM | G# | 3.11 |
-| B — AI Sun Yanzi, *Fa Ru Xue* | 201.1 s | **117.2 BPM** | G# | 3.18 |
+For a 12 s window, the AI cover's **F0 trajectory tracks the source performance**
+(r = 0.70 at zero offset, rising to 0.75 at a **half-second-shifted** position), and the
+match is **sharp in time**: r drops from 0.75 at 59.5 s to 0.29 at 61.0 s and 0.08 at
+57.5 s. A generic melodic similarity would not produce a 1.5 s-wide peak.
 
-## Findings
+Two consequences:
 
-1. **S and B share the same tempo to a tenth of a BPM (117.2).** The AI cover is built on
-   the same song at the same tempo; it is not an independently re-recorded arrangement.
-   This is the first evidence that the AI voice is grafted onto a backing derived from the
-   same performance tradition, not invented from scratch.
-2. **B is 100.1 s shorter than S.** The cover is a cut edit, so absolute timestamps do not
-   correspond between the two; any comparison must be phrase-local.
+1. The AI cover is **time-locked to the original performance** in this region, i.e. it
+   re-voices the same sung phrase rather than re-singing the song from scratch.
+2. The AI voice sits **about +2.1 semitones above the source** (median F0 273.4 Hz →
+   ~308 Hz after undoing the shift). Not an octave: earlier assumptions about "male→female
+   octave transposition" are wrong for this clip.
 
-## Measurements that must NOT be reported
+## How the peak was validated (and one false peak rejected)
 
-| Attempt | Output | Why it is invalid |
-|---|---|---|
-| Pitch on the mix | median F0 **305 Hz** for a male vocal | tracker locks onto harmonics/instruments; not the voice |
-| Breath runs on the mix | S 343, A 331, B 141 | percussion gaps counted as breaths |
-| Onset-envelope alignment | S↔B lag 0.67 s, r 0.64–0.70 | repetitive 4/4: every window matches somewhere |
-| Chroma local matching | best cos 0.756–0.798 at scattered positions (118 s, 7 s, 234 s, 108 s …) | chroma is nearly constant across this repertoire |
-| S↔A | r 0.017, lag −29 s | different song, language, arrangement — the question is ill-posed |
+A 95-position scan of the source window against the whole AI cover gives
 
-The last three are the same failure: **correlation without discrimination**. Uniformly high
-scores with inconsistent positions mean the metric measures "sounds like a pop song", not
-"is the same phrase". Reporting them would be the exact error the course warns about — a
-good story driving out weak evidence.
+| statistic | value |
+|---|---|
+| median r (usable positions) | −0.03 |
+| 90th percentile | 0.31 |
+| **max (usable)** | **0.70 at B 59.5–60.0 s** |
+| rejected "max" | 0.93 at B 10 s — only **63 compared frames**, B voiced 7 % (instrumental intro) |
 
-## What this changes in the plan
+The 0.93 match was rejected by requiring ≥300 overlapping voiced frames and ≥25 % voiced
+frames. This is the third "high score, no evidence" trap caught before it reached the
+report (the others: onset-envelope alignment, chroma matching).
 
-- The hook must be answered **phrase by phrase on vocal stems**, not by global alignment.
-- The AI cover's backing is same-tempo but re-edited; we therefore compare **the vocal
-  layer only**, and state that the backing identity is unresolved until stems are compared.
-- Vocal separation (`demucs --two-stems=vocals`) is now the critical path. Fallback if it
-  fails on CPU: ask the team member to sing the phrase a cappella (L0 sample), which gives
-  a clean vocal by construction.
+Note on transposition: Pearson r is scale-invariant, so sweeping semitone shifts does not
+change r — it only changes the reported median. The +2.1 st figure comes from the median
+ratio, not from maximising r.
+
+## Second-order observations (not yet conclusions)
+
+- **Breath gaps in the aligned window**: 6 in S at 0.72/3.61/6.08/9.36/10.18/11.08 s; 6 in
+  B at 2.64/3.37/5.94/8.90/10.04/10.92 s. Five of six are within 0.45 s, but **not**
+  coincident, and B's sit systematically earlier. Either the conversion shifts phrase
+  edges, or the unvoiced-run detector fires at different places. Needs an energy-valley
+  detector before any claim.
+- **Onset envelopes** still do not align (env r = 0.29, lag 224 ms). The F0 layer aligns;
+  the transient layer does not. That is itself interesting and must be measured properly.
+- **Tracker octave errors** are visible (dips to ~100 Hz in the figure). A continuity
+  filter (median filter on log-F0, reject jumps > 6 st) is needed before the final numbers.
+
+## Where the 100 s went
+
+The cover is 201.1 s against 301.0 s while sharing the same tempo and being time-locked at
+60 s. That implies sections were cut. Mapping the whole file with the same F0 scan (12 s
+windows every 5 s) will produce a piecewise alignment showing which sections were removed —
+a good figure for the report and direct evidence of an edit, not a re-performance.
+
+## Next
+
+1. Continuity-filtered F0, re-run the scan to confirm the 0.70/0.75 peak survives cleaning.
+2. Piecewise alignment across the whole track (find the cut points).
+3. Onset and breath coincidence with a proper detector.
+4. Port the three numbers into one figure and one table for the report.

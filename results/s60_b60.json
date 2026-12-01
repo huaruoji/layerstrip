@@ -1,0 +1,23 @@
+{
+  "tag": "s60_b60",
+  "dur_s": 12.0,
+  "a": {
+    "file": "audio/raw/s_source.m4a",
+    "start_s": 60.0,
+    "median_f0_hz": 272.68398830834525,
+    "voiced_ratio": 0.8011695906432749,
+    "n_onsets": 68
+  },
+  "b": {
+    "file": "audio/raw/b_ai_sunyanzi.m4a",
+    "start_s": 60.0,
+    "median_f0_hz": 310.0319693953918,
+    "voiced_ratio": 0.8095238095238095,
+    "n_onsets": 58
+  },
+  "f0": {
+    "n": 762,
+    "r": 0.7216468135078756,
+    "mae_hz": 47.484698175993685
+  }
+}
