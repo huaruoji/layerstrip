@@ -49,6 +49,20 @@ ratio, not from maximising r.
 - **Tracker octave errors** are visible (dips to ~100 Hz in the figure). A continuity
   filter (median filter on log-F0, reject jumps > 6 st) is needed before the final numbers.
 
+## Cross-check: ASR
+
+faster-whisper (small, int8, CPU) on the two vocal stems, same 14 s window:
+
+| take | transcription |
+|---|---|
+| S (original) | 我自己已表爱了解 / 自恋你花生的蝶 / 你发入谁情没 |
+| B (AI cover) | 我只许一条暗了解 / 只能你画手那点 / 你翻水清杯 |
+
+Both correspond to the same lyric (「我只取一瓢爱了解 / 只恋你化身的蝶 / 你发如雪 凄美了离别」,
+album timing [01:00]–[01:12]), i.e. **same words, same moment**. This confirms the alignment but
+does not by itself prove copying — a human cover would sing the same words too. The copying
+evidence remains the F0 trajectory and the timing lock.
+
 ## Where the 100 s went
 
 The cover is 201.1 s against 301.0 s while sharing the same tempo and being time-locked at
