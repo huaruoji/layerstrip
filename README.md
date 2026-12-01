@@ -30,14 +30,23 @@ listening test on the audience.
 
 ## Method
 
-Four objects, three measurement layers.
+Four arms, three measurement layers, in two settings: a **wild field** (Bilibili, real
+circulation) and a **controlled lab** (same phrase, one variable at a time).
 
-| Arm | Object | What it copies |
-|---|---|---|
-| S | source performance (Jay Chou, *Fa Ru Xue*) | — |
-| A | human cover (1989 Cantonese/Mandarin versions of *Yuuyake no Uta*) | the work |
-| B | AI cover (Bilibili, BV1yv4y1H7wz) | one performance, with a new timbre |
-| C | generative (Suno, optional) | nothing — an average of a style |
+| Arm | Object | Body time (breaths, timing) | Timbre | Role |
+|---|---|---|---|---|
+| S | Jay Chou, *Fa Ru Xue* | Jay Chou | Jay Chou | baseline |
+| B | AI Sun Yanzi (Bilibili BV1yv4y1H7wz, 3.85M views) | **Jay Chou** | Sun Yanzi model | wild field |
+| Y | zero-shot conversion of S's vocal to the lead's voice | **Jay Chou** | **the lead** | controlled, key arm |
+| C | Suno re-render of the same phrase | Suno | Suno | end-to-end generation |
+
+The wild field already aligns: F0 correlation peaks sharply at **r = 0.70** for a 12 s window
+(B 59.5–71.5 s against S 60–72 s), with B about **+2.1 semitones** above the source. The
+controlled lab (arm Y) asks the causal question — if the body time is Jay's and the timbre is
+the lead's, who is the singer the listener hears?
+
+The 1989 Cantonese/Mandarin covers of *Yuuyake no Uta* remain as the **historical chapter**
+(W07), not as a measured arm: a different song cannot be compared acoustically (r = 0.017).
 
 | Layer | Measured with | Expected |
 |---|---|---|

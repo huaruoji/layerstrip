@@ -1,0 +1,74 @@
+{
+ "subject": "Yunuo Wang",
+ "consent": "recorded by the subject for this project",
+ "total_duration_s": 378,
+ "files": [
+  {
+   "file": "2026-10-04_0146.m4a",
+   "dur_s": 59.9,
+   "rms": 0.037,
+   "silent_frac": 0.09
+  },
+  {
+   "file": "2026-10-18_2333.m4a",
+   "dur_s": 77.7,
+   "rms": 0.044,
+   "silent_frac": 0.07
+  },
+  {
+   "file": "2026-10-27_1401.m4a",
+   "dur_s": 18.8,
+   "rms": 0.048,
+   "silent_frac": 0.21
+  },
+  {
+   "file": "2026-11-09_0022.m4a",
+   "dur_s": 15.7,
+   "rms": 0.026,
+   "silent_frac": 0.26
+  },
+  {
+   "file": "2026-11-16_1433.m4a",
+   "dur_s": 14.6,
+   "rms": 0.042,
+   "silent_frac": 0.15
+  },
+  {
+   "file": "2026-11-25_2324.m4a",
+   "dur_s": 65.3,
+   "rms": 0.032,
+   "silent_frac": 0.11
+  },
+  {
+   "file": "2026-11-28_0142.m4a",
+   "dur_s": 30.7,
+   "rms": 0.034,
+   "silent_frac": 0.13
+  },
+  {
+   "file": "2026-11-28_1643.m4a",
+   "dur_s": 21.4,
+   "rms": 0.056,
+   "silent_frac": 0.15
+  },
+  {
+   "file": "2026-12-01_2237.m4a",
+   "dur_s": 34.8,
+   "rms": 0.05,
+   "silent_frac": 0.13
+  },
+  {
+   "file": "2026-12-01_2246.m4a",
+   "dur_s": 39.1,
+   "rms": 0.067,
+   "silent_frac": 0.09
+  }
+ ],
+ "suitable_for": [
+  "zero-shot voice conversion (10-30 s reference)"
+ ],
+ "not_suitable_for": [
+  "RVC training",
+  "so-vits-svc training (needs >=10 min, ideally 30+)"
+ ]
+}
