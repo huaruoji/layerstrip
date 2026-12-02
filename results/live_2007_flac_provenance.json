@@ -1,0 +1,105 @@
+{
+  "live_flac": {
+    "sha256": "190bb1156cb4fb11e5511785aa0210542bb5c5c940b63f2e8eb6343744d4fd92",
+    "duration_s": 366.25333333333333,
+    "sample_rate_hz": 44100,
+    "channels": 2,
+    "release": "周杰伦2007世界巡回演唱会",
+    "performer": "周杰伦",
+    "label": "JVR",
+    "disc": 2,
+    "track": 6,
+    "embedded_date": "2008-01-29"
+  },
+  "waveform_method": "Normalized cross-correlation of 4-second mono windows at 11025 Hz against the whole FLAC; reference lag at maximum correlation, without time stretching.",
+  "apple_music_preview_to_flac": {
+    "url": "https://music.apple.com/us/song/1721458557",
+    "windows": [
+      {
+        "query_start_s": 1,
+        "flac_start_s": 83.98766439909296,
+        "r": 0.9480235248702157
+      },
+      {
+        "query_start_s": 6,
+        "flac_start_s": 88.98766439909296,
+        "r": 0.9540578414244617
+      },
+      {
+        "query_start_s": 11,
+        "flac_start_s": 93.98775510204082,
+        "r": 0.960211736154983
+      },
+      {
+        "query_start_s": 16,
+        "flac_start_s": 98.98775510204082,
+        "r": 0.967234253364251
+      },
+      {
+        "query_start_s": 21,
+        "flac_start_s": 103.98766439909296,
+        "r": 0.9801835207531919
+      }
+    ]
+  },
+  "bilibili_transfer_to_flac": {
+    "url": "https://www.bilibili.com/video/BV1Jr4y1U7xA/",
+    "windows": [
+      {
+        "query_start_s": 5,
+        "flac_start_s": 4.92390022675737,
+        "r": 0.9824512323336922
+      },
+      {
+        "query_start_s": 35,
+        "flac_start_s": 34.92390022675737,
+        "r": 0.9668617071838546
+      },
+      {
+        "query_start_s": 70,
+        "flac_start_s": 69.92390022675737,
+        "r": 0.9715936046606783
+      },
+      {
+        "query_start_s": 102,
+        "flac_start_s": 101.92390022675737,
+        "r": 0.9808742574696963
+      },
+      {
+        "query_start_s": 145,
+        "flac_start_s": 144.92390022675738,
+        "r": 0.9841478292165001
+      },
+      {
+        "query_start_s": 185,
+        "flac_start_s": 184.92390022675738,
+        "r": 0.9830172101867191
+      },
+      {
+        "query_start_s": 224,
+        "flac_start_s": 223.92390022675738,
+        "r": 0.9926173411052731
+      },
+      {
+        "query_start_s": 245,
+        "flac_start_s": 244.92390022675738,
+        "r": 0.4765968727175842
+      },
+      {
+        "query_start_s": 275,
+        "flac_start_s": 274.9239002267574,
+        "r": 0.8615209668423932
+      },
+      {
+        "query_start_s": 320,
+        "flac_start_s": 319.9239002267574,
+        "r": 0.9910794869625724
+      },
+      {
+        "query_start_s": 350,
+        "flac_start_s": 349.9239002267574,
+        "r": 0.9882094800812987
+      }
+    ]
+  }
+}

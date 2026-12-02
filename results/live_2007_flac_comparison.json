@@ -1,0 +1,446 @@
+{
+  "method": "Re-run the verified 2007 live candidate from the supplied FLAC, using both full-track mix-chroma and full-track Demucs-stem chroma. For each analysis the prior full-track studio mapping is applied unchanged. MIDI F0 is recomputed on B/studio/FLAC common voiced frames.",
+  "provenance": "live_2007_flac_provenance.json",
+  "checks": [
+    {
+      "b_window_s": [
+        25,
+        70
+      ],
+      "alignment_input": "mix",
+      "candidates": {
+        "studio_2005": {
+          "window_s": [
+            25.738294953898258,
+            70.74080154698419
+          ],
+          "alignment": {
+            "method": "one affine fit to mix-chroma DTW anchors, applied unchanged to vocal features",
+            "slope": 1.000055702068576,
+            "source_offset_s": 0.7369024021838544,
+            "chroma_ai_shift_semitones": -2,
+            "chroma_cost": 0.025292957478360106,
+            "chroma_runner_up_cost": 0.14443522150845714,
+            "chroma_frame_ms": 46.439909297052154,
+            "source_search_range_s": null,
+            "central_path_rms_ms": 36.06589871133753,
+            "central_path_anchor_count": 959,
+            "central_path_total": 959
+          },
+          "voiced_onsets": {
+            "ai_count": 60,
+            "source_count": 58,
+            "pairs": 42,
+            "ai_match_fraction": 0.7,
+            "source_match_fraction": 0.7241379310344828,
+            "match_window_ai_clock_ms": 100.0,
+            "within_20ms_pairs": 16,
+            "within_20ms_ai_fraction": 0.26666666666666666,
+            "within_50ms_pairs": 30,
+            "within_50ms_ai_fraction": 0.5,
+            "start_error": {
+              "median_signed_ms": 14.854082597456122,
+              "median_abs_ms": 28.600708272637622,
+              "p95_abs_ms": 64.93679343540222
+            },
+            "shifted_time_control_match_counts": {
+              "-2.25": 11,
+              "-1.75": 14,
+              "-1.25": 14,
+              "-0.75": 20,
+              "-0.25": 14,
+              "0.25": 18,
+              "0.75": 26,
+              "1.25": 13,
+              "1.75": 14,
+              "2.25": 10
+            }
+          },
+          "common_voiced_pearson_r_midi": 0.8797054524162712,
+          "common_voiced_median_abs_error_cents": 29.999999999999716
+        },
+        "live_2007_flac": {
+          "window_s": [
+            194.4210668294864,
+            239.4275231774058
+          ],
+          "alignment": {
+            "method": "one affine fit to mix-chroma DTW anchors, applied unchanged to vocal features",
+            "slope": 1.0001434743982087,
+            "source_offset_s": 169.41747996953117,
+            "chroma_ai_shift_semitones": -1,
+            "chroma_cost": 0.0708562136911873,
+            "chroma_runner_up_cost": 0.14015770510408865,
+            "chroma_frame_ms": 46.439909297052154,
+            "source_search_range_s": null,
+            "central_path_rms_ms": 110.0467872925526,
+            "central_path_anchor_count": 951,
+            "central_path_total": 1058
+          },
+          "voiced_onsets": {
+            "ai_count": 60,
+            "source_count": 53,
+            "pairs": 30,
+            "ai_match_fraction": 0.5,
+            "source_match_fraction": 0.5660377358490566,
+            "match_window_ai_clock_ms": 100.0,
+            "within_20ms_pairs": 10,
+            "within_20ms_ai_fraction": 0.16666666666666666,
+            "within_50ms_pairs": 23,
+            "within_50ms_ai_fraction": 0.38333333333333336,
+            "start_error": {
+              "median_signed_ms": -14.925030608649067,
+              "median_abs_ms": 34.03204514258455,
+              "p95_abs_ms": 80.89238126239044
+            },
+            "shifted_time_control_match_counts": {
+              "-2.25": 15,
+              "-1.75": 15,
+              "-1.25": 15,
+              "-0.75": 13,
+              "-0.25": 17,
+              "0.25": 17,
+              "0.75": 18,
+              "1.25": 15,
+              "1.75": 13,
+              "2.25": 16
+            }
+          },
+          "common_voiced_pearson_r_midi": 0.6340369583403956,
+          "common_voiced_median_abs_error_cents": 49.99999999999858
+        }
+      },
+      "common_voiced_frames": 2643
+    },
+    {
+      "b_window_s": [
+        105,
+        180
+      ],
+      "alignment_input": "mix",
+      "candidates": {
+        "studio_2005": {
+          "window_s": [
+            205.04757524761635,
+            280.0282419650098
+          ],
+          "alignment": {
+            "method": "one affine fit to mix-chroma DTW anchors, applied unchanged to vocal features",
+            "slope": 0.9997422228985798,
+            "source_offset_s": 100.07464184326545,
+            "chroma_ai_shift_semitones": -2,
+            "chroma_cost": 0.025191690397956084,
+            "chroma_runner_up_cost": 0.15901224850888543,
+            "chroma_frame_ms": 46.439909297052154,
+            "source_search_range_s": null,
+            "central_path_rms_ms": 44.87620128365655,
+            "central_path_anchor_count": 1663,
+            "central_path_total": 1671
+          },
+          "voiced_onsets": {
+            "ai_count": 86,
+            "source_count": 98,
+            "pairs": 62,
+            "ai_match_fraction": 0.7209302325581395,
+            "source_match_fraction": 0.6326530612244898,
+            "match_window_ai_clock_ms": 100.0,
+            "within_20ms_pairs": 27,
+            "within_20ms_ai_fraction": 0.313953488372093,
+            "within_50ms_pairs": 54,
+            "within_50ms_ai_fraction": 0.627906976744186,
+            "start_error": {
+              "median_signed_ms": 9.09644831408273,
+              "median_abs_ms": 21.41632127241978,
+              "p95_abs_ms": 67.02760953637453
+            },
+            "shifted_time_control_match_counts": {
+              "-2.25": 19,
+              "-1.75": 25,
+              "-1.25": 26,
+              "-0.75": 29,
+              "-0.25": 23,
+              "0.25": 25,
+              "0.75": 28,
+              "1.25": 33,
+              "1.75": 23,
+              "2.25": 23
+            }
+          },
+          "common_voiced_pearson_r_midi": 0.7737508440171624,
+          "common_voiced_median_abs_error_cents": 20.000000000001705
+        },
+        "live_2007_flac": {
+          "window_s": [
+            274.46596248889307,
+            349.4449814495471
+          ],
+          "alignment": {
+            "method": "one affine fit to mix-chroma DTW anchors, applied unchanged to vocal features",
+            "slope": 0.99972025280872,
+            "source_offset_s": 169.49533594397747,
+            "chroma_ai_shift_semitones": -1,
+            "chroma_cost": 0.0816858756185576,
+            "chroma_runner_up_cost": 0.13965890352281513,
+            "chroma_frame_ms": 46.439909297052154,
+            "source_search_range_s": null,
+            "central_path_rms_ms": 167.04247543485118,
+            "central_path_anchor_count": 1673,
+            "central_path_total": 1892
+          },
+          "voiced_onsets": {
+            "ai_count": 86,
+            "source_count": 84,
+            "pairs": 32,
+            "ai_match_fraction": 0.37209302325581395,
+            "source_match_fraction": 0.38095238095238093,
+            "match_window_ai_clock_ms": 100.0,
+            "within_20ms_pairs": 6,
+            "within_20ms_ai_fraction": 0.06976744186046512,
+            "within_50ms_pairs": 20,
+            "within_50ms_ai_fraction": 0.23255813953488372,
+            "start_error": {
+              "median_signed_ms": -9.739686365000482,
+              "median_abs_ms": 46.49722238562508,
+              "p95_abs_ms": 80.99423339406103
+            },
+            "shifted_time_control_match_counts": {
+              "-2.25": 20,
+              "-1.75": 17,
+              "-1.25": 19,
+              "-0.75": 20,
+              "-0.25": 16,
+              "0.25": 23,
+              "0.75": 24,
+              "1.25": 22,
+              "1.75": 24,
+              "2.25": 14
+            }
+          },
+          "common_voiced_pearson_r_midi": 0.4363423690670748,
+          "common_voiced_median_abs_error_cents": 50.0
+        }
+      },
+      "common_voiced_frames": 4112
+    },
+    {
+      "b_window_s": [
+        25,
+        70
+      ],
+      "alignment_input": "vocal",
+      "candidates": {
+        "studio_2005": {
+          "window_s": [
+            25.700924798156883,
+            70.73310836185742
+          ],
+          "alignment": {
+            "method": "one affine fit to vocal-stem chroma DTW anchors, applied unchanged to vocal features",
+            "slope": 1.0007151903044562,
+            "source_offset_s": 0.6830450405454801,
+            "chroma_ai_shift_semitones": -2,
+            "chroma_cost": 0.09182116345893089,
+            "chroma_runner_up_cost": 0.19255719036380783,
+            "chroma_frame_ms": 46.439909297052154,
+            "source_search_range_s": null,
+            "central_path_rms_ms": 107.96616053892467,
+            "central_path_anchor_count": 989,
+            "central_path_total": 1095
+          },
+          "voiced_onsets": {
+            "ai_count": 60,
+            "source_count": 58,
+            "pairs": 42,
+            "ai_match_fraction": 0.7,
+            "source_match_fraction": 0.7241379310344828,
+            "match_window_ai_clock_ms": 100.0,
+            "within_20ms_pairs": 12,
+            "within_20ms_ai_fraction": 0.2,
+            "within_50ms_pairs": 24,
+            "within_50ms_ai_fraction": 0.4,
+            "start_error": {
+              "median_signed_ms": 25.808644181850305,
+              "median_abs_ms": 41.11456099106814,
+              "p95_abs_ms": 93.83165158284017
+            },
+            "shifted_time_control_match_counts": {
+              "-2.25": 8,
+              "-1.75": 12,
+              "-1.25": 10,
+              "-0.75": 16,
+              "-0.25": 15,
+              "0.25": 18,
+              "0.75": 25,
+              "1.25": 16,
+              "1.75": 13,
+              "2.25": 11
+            }
+          },
+          "common_voiced_pearson_r_midi": 0.8852950780050202,
+          "common_voiced_median_abs_error_cents": 29.999999999999716
+        },
+        "live_2007_flac": {
+          "window_s": [
+            194.46132415770845,
+            239.43683354295126
+          ],
+          "alignment": {
+            "method": "one affine fit to vocal-stem chroma DTW anchors, applied unchanged to vocal features",
+            "slope": 0.9994557641165076,
+            "source_offset_s": 169.47493005479575,
+            "chroma_ai_shift_semitones": -1,
+            "chroma_cost": 0.13049252420200172,
+            "chroma_runner_up_cost": 0.20883291296570747,
+            "chroma_frame_ms": 46.439909297052154,
+            "source_search_range_s": null,
+            "central_path_rms_ms": 233.6740109147664,
+            "central_path_anchor_count": 1166,
+            "central_path_total": 1185
+          },
+          "voiced_onsets": {
+            "ai_count": 60,
+            "source_count": 53,
+            "pairs": 30,
+            "ai_match_fraction": 0.5,
+            "source_match_fraction": 0.5660377358490566,
+            "match_window_ai_clock_ms": 100.0,
+            "within_20ms_pairs": 8,
+            "within_20ms_ai_fraction": 0.13333333333333333,
+            "within_50ms_pairs": 14,
+            "within_50ms_ai_fraction": 0.23333333333333334,
+            "start_error": {
+              "median_signed_ms": -44.856501127765846,
+              "median_abs_ms": 51.101627501621095,
+              "p95_abs_ms": 84.92476820178145
+            },
+            "shifted_time_control_match_counts": {
+              "-2.25": 14,
+              "-1.75": 14,
+              "-1.25": 16,
+              "-0.75": 12,
+              "-0.25": 18,
+              "0.25": 15,
+              "0.75": 17,
+              "1.25": 16,
+              "1.75": 15,
+              "2.25": 14
+            }
+          },
+          "common_voiced_pearson_r_midi": 0.6284860340083466,
+          "common_voiced_median_abs_error_cents": 50.0
+        }
+      },
+      "common_voiced_frames": 2605
+    },
+    {
+      "b_window_s": [
+        105,
+        180
+      ],
+      "alignment_input": "vocal",
+      "candidates": {
+        "studio_2005": {
+          "window_s": [
+            205.02521711482083,
+            280.03683271297655
+          ],
+          "alignment": {
+            "method": "one affine fit to vocal-stem chroma DTW anchors, applied unchanged to vocal features",
+            "slope": 1.0001548746420765,
+            "source_offset_s": 100.00895527740279,
+            "chroma_ai_shift_semitones": -2,
+            "chroma_cost": 0.07253756580540592,
+            "chroma_runner_up_cost": 0.22024230174963355,
+            "chroma_frame_ms": 46.439909297052154,
+            "source_search_range_s": null,
+            "central_path_rms_ms": 80.32614942703556,
+            "central_path_anchor_count": 1746,
+            "central_path_total": 1854
+          },
+          "voiced_onsets": {
+            "ai_count": 86,
+            "source_count": 99,
+            "pairs": 62,
+            "ai_match_fraction": 0.7209302325581395,
+            "source_match_fraction": 0.6262626262626263,
+            "match_window_ai_clock_ms": 100.0,
+            "within_20ms_pairs": 22,
+            "within_20ms_ai_fraction": 0.2558139534883721,
+            "within_50ms_pairs": 53,
+            "within_50ms_ai_fraction": 0.6162790697674418,
+            "start_error": {
+              "median_signed_ms": 18.978557357509736,
+              "median_abs_ms": 28.13338970654905,
+              "p95_abs_ms": 67.7106146731838
+            },
+            "shifted_time_control_match_counts": {
+              "-2.25": 17,
+              "-1.75": 25,
+              "-1.25": 25,
+              "-0.75": 28,
+              "-0.25": 24,
+              "0.25": 26,
+              "0.75": 30,
+              "1.25": 33,
+              "1.75": 24,
+              "2.25": 23
+            }
+          },
+          "common_voiced_pearson_r_midi": 0.7720115524994529,
+          "common_voiced_median_abs_error_cents": 20.000000000001705
+        },
+        "live_2007_flac": {
+          "window_s": [
+            274.4767877966849,
+            349.3810704019711
+          ],
+          "alignment": {
+            "method": "one affine fit to vocal-stem chroma DTW anchors, applied unchanged to vocal features",
+            "slope": 0.9987237680704822,
+            "source_offset_s": 169.61079214928426,
+            "chroma_ai_shift_semitones": -1,
+            "chroma_cost": 0.15090895364016008,
+            "chroma_runner_up_cost": 0.23541798751012855,
+            "chroma_frame_ms": 46.439909297052154,
+            "source_search_range_s": null,
+            "central_path_rms_ms": 187.09651861472202,
+            "central_path_anchor_count": 1530,
+            "central_path_total": 1923
+          },
+          "voiced_onsets": {
+            "ai_count": 86,
+            "source_count": 84,
+            "pairs": 32,
+            "ai_match_fraction": 0.37209302325581395,
+            "source_match_fraction": 0.38095238095238093,
+            "match_window_ai_clock_ms": 100.0,
+            "within_20ms_pairs": 8,
+            "within_20ms_ai_fraction": 0.09302325581395349,
+            "within_50ms_pairs": 21,
+            "within_50ms_ai_fraction": 0.2441860465116279,
+            "start_error": {
+              "median_signed_ms": -11.830414718587617,
+              "median_abs_ms": 34.99620388682599,
+              "p95_abs_ms": 88.42051749327275
+            },
+            "shifted_time_control_match_counts": {
+              "-2.25": 18,
+              "-1.75": 14,
+              "-1.25": 25,
+              "-0.75": 18,
+              "-0.25": 16,
+              "0.25": 22,
+              "0.75": 21,
+              "1.25": 25,
+              "1.75": 26,
+              "2.25": 10
+            }
+          },
+          "common_voiced_pearson_r_midi": 0.4424126749502698,
+          "common_voiced_median_abs_error_cents": 50.0
+        }
+      },
+      "common_voiced_frames": 4114
+    }
+  ]
+}
