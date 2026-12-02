@@ -15,7 +15,11 @@
     "Y": {
       "path": "audio/clips/Y_59_73.wav",
       "gain": 1,
-      "truth": "Project vocalist timbre (So-VITS-SVC)"
+      "truth": "Project vocalist timbre (So-VITS-SVC)",
+      "pitch_preview": {
+        "semitones": -7,
+        "path": "audio/clips/Y_59_73_minus7.wav"
+      }
     }
   },
   "b_to_album_clock": {

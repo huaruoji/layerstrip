@@ -162,16 +162,33 @@ def plot_spectrum(path, grid, tracks, f0):
     return int(common.sum()), summary
 
 
+def export_highpass(name, audio, sr):
+    cut = sosfiltfilt(butter(4, 4000, btype="highpass", fs=sr, output="sos"), audio)
+    target = Path("audio/listening") / f"{name}_highpass.wav"
+    sf.write(ROOT / target, cut, sr, subtype="PCM_16")
+    return f"../{target}"
+
+
 def playback(tracks, clips):
     public = []
     for arm, clip in clips.items():
         track = tracks[arm]
         sr = track["sr"]
-        cut = sosfiltfilt(butter(4, 4000, btype="highpass", fs=sr, output="sos"), track["audio"])
-        target = Path("audio/listening") / f"{arm}_highpass.wav"
-        sf.write(ROOT / target, cut, sr, subtype="PCM_16")
-        public.append({"id": arm, "src": f"../{clip['path']}", "highpass": f"../{target}",
-                       "start": round(track["offset"], 6), "gain": clip["gain"], "truth": clip["truth"]})
+        entry = {
+            "id": arm, "src": f"../{clip['path']}",
+            "highpass": export_highpass(arm, track["audio"], sr),
+            "start": round(track["offset"], 6), "gain": clip["gain"], "truth": clip["truth"],
+        }
+        if preview := clip.get("pitch_preview"):
+            path = preview["path"]
+            audio, rate = sf.read(ROOT / path, dtype="float64")
+            if rate != sr or audio.shape != track["audio"].shape or not np.isfinite(audio).all():
+                raise ValueError(f"Pitch preview must match the original clip's format and length: {path}")
+            entry["pitchPreview"] = {
+                "semitones": preview["semitones"], "src": f"../{path}",
+                "highpass": export_highpass(f"{arm}_preview", audio, rate),
+            }
+        public.append(entry)
     page = ROOT / "web/index.html"
     opening = '<script type="application/json" id="classroom-clips">'
     before, rest = page.read_text(encoding="utf-8").split(opening, 1)

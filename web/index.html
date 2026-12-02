@@ -10,6 +10,8 @@
   p.sub{color:#9a9aa2;margin:0 0 26px;font-size:13.5px}
   .card{border:1px solid #26272d;border-radius:12px;padding:18px;background:#15161a}
   .row{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}
+  .row[hidden]{display:none}
+  select{font:inherit;font-size:13.5px;padding:6px 8px;border-radius:6px}
   button{background:#2a2c33;color:#e8e8ea;border:1px solid #3a3c45;border-radius:8px;padding:8px 13px;cursor:pointer;font:inherit;font-size:13.5px}
   button:hover{background:#343741}
   button.primary{background:#3b5bdb;border-color:#3b5bdb}
@@ -51,7 +53,12 @@
     "highpass": "../audio/listening/Y_highpass.wav",
     "start": 0,
     "gain": 1,
-    "truth": "Project vocalist timbre (So-VITS-SVC)"
+    "truth": "Project vocalist timbre (So-VITS-SVC)",
+    "pitchPreview": {
+      "semitones": -7,
+      "src": "../audio/clips/Y_59_73_minus7.wav",
+      "highpass": "../audio/listening/Y_preview_highpass.wav"
+    }
   }
 ]
 </script>
@@ -99,6 +106,9 @@ function showCompare(){
     '<audio id="aud" controls preload="auto" aria-label="Selected vocal excerpt"></audio>' +
     '<p id="audio-status" class="status" role="status"></p>' +
     '<div class="row"><label><input type="checkbox" id="highpass"> 4 kHz high-pass</label></div>' +
+    '<div class="row" id="pitch-row" hidden><label for="pitch">Y pitch</label>' +
+    '<select id="pitch"><option value="original">Original</option><option value="preview"></option></select>' +
+    '<small>Figures and blind test use Y at its original pitch.</small></div>' +
     '<details><summary>Pitch contour</summary>' +
     '<img src="../figures/layer_pitch.svg" alt="Fundamental frequency over time for the aligned clips. B is shown two semitones lower."></details>' +
     '<details><summary>Unvoiced gap</summary>' +
@@ -110,23 +120,32 @@ function showCompare(){
   var audio = document.getElementById("aud");
   var status = document.getElementById("audio-status");
   var filter = document.getElementById("highpass");
+  var pitch = document.getElementById("pitch");
+  var pitchRow = document.getElementById("pitch-row");
   var buttons = ["source", "field", "converted"].map(function(id){
     return document.getElementById(id);
   });
   var selected;
-  var useHighpass;
+  var selectedPath;
   var position = 0;
   var resume = false;
 
   function select(index){
     var clip = CLIPS[index];
-    if(index === selected && filter.checked === useHighpass) return;
+    var preview = clip.pitchPreview;
+    var version = preview && pitch.value === "preview" ? preview : clip;
+    var path = filter.checked ? version.highpass : version.src;
+    if(index === selected && path === selectedPath) return;
     if(selected !== undefined && audio.readyState >= HTMLMediaElement.HAVE_METADATA){
       position = audio.currentTime + CLIPS[selected].start;
       resume = !audio.paused && !audio.ended;
     }
     selected = index;
-    useHighpass = filter.checked;
+    selectedPath = path;
+    pitchRow.hidden = !preview;
+    if(preview){
+      pitch.options[1].textContent = new Intl.NumberFormat("en", {signDisplay:"always"}).format(preview.semitones) + " semitones";
+    }
     buttons.forEach(function(button, i){
       button.classList.toggle("sel", i === index);
       button.setAttribute("aria-pressed", i === index);
@@ -137,7 +156,7 @@ function showCompare(){
       if(resume && audio.isConnected) play(audio);
     };
     audio.volume = clip.gain;
-    audio.src = useHighpass ? clip.highpass : clip.src;
+    audio.src = path;
   }
 
   audio.onerror = function(){
@@ -146,7 +165,7 @@ function showCompare(){
   buttons.forEach(function(button, index){
     button.onclick = function(){ select(index); };
   });
-  filter.onchange = function(){ select(selected); };
+  filter.onchange = pitch.onchange = function(){ select(selected); };
   document.getElementById("home").onclick = showHome;
   select(0);
 }

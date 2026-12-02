@@ -12,6 +12,18 @@ Y is a local So-VITS-SVC 4.1 conversion of the exact 14-second [S vocal](../audi
 
 The full conversion, trained checkpoints, derived training data and detailed run logs are on the lead's workstation. The local generator and its paired `config.json` are under `svc-setup/so-vits-svc/logs/own-voice/` in the project workspace.
 
+## Pitch preview
+
+Select **Y · Voice conversion → Y pitch** in the [offline comparator](../web/index.html) to hear the original pitch or the 7-semitone-lower render at the same position in the phrase. The classroom figures and blind test use the original-pitch Y.
+
+During inference, So-VITS-SVC multiplies the source F0 by `2 ** (semitones / 12)`. On the workstation, from `svc-setup/`, use the same checkpoint and change the signed integer passed to `--semitones`.
+
+```sh
+ROCR_VISIBLE_DEVICES=1 .venv/bin/python render_self_voice.py --step 300 --semitones=-7
+```
+
+The lower render uses the same 14-second input and checkpoint. Across 1,093 jointly voiced frames with the original Y, it is 699.4 cents lower in the median. The best energy-envelope lag is 0 ms on a 10 ms grid. The backing in the mixed preview is also shifted down seven semitones. [Dry WAV](../audio/clips/Y_59_73_minus7.wav) · [Mixed MP3](../audio/listening/Y_minus7_mix.mp3) · [Quality check](../results/y_pitch_minus7.json)
+
 ## Reproduce the S/Y measurement
 
 Run from this repository's root after installing `requirements.txt`.
