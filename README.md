@@ -40,7 +40,7 @@ The two longer Bilibili windows align to different parts of the studio recording
 fixed-axis pYIN correlations are **0.888** and **0.791** on MIDI pitch. On the classroom
 excerpt, the median B–S pitch shift is **+2.01 semitones**, while Y differs from S by a
 median absolute **3.0 cents**. [Long windows](results/source_windows.json) ·
-[Classroom metrics](results/classroom_layers.json)
+[Classroom metrics](results/classroom_layers.json) · [2007 live candidate comparison](docs/live-2007.md)
 
 The 1989 Cantonese/Mandarin covers of *Yuuyake no Uta* remain as the **historical chapter**
 (W07), not as a measured arm: a different song cannot be compared acoustically (r = 0.017).

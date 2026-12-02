@@ -1,0 +1,834 @@
+{
+  "reference_url": "https://www.bilibili.com/video/BV1yv4y1H7wz",
+  "official_live_track": "https://music.apple.com/us/song/1721458557",
+  "method": "Mix-chroma DTW locates the passage and chooses transposition. Fit one affine mapping per window; stem-level pYIN F0 and events are evaluated on the fixed clock, with no vocal warp. The 58–72 s classroom comparison reuses the early-window fit.",
+  "sources": {
+    "studio_2005": {
+      "url": "https://music.apple.com/us/song/1721454114",
+      "mix_duration_s": 299.2405442176871,
+      "windows": [
+        {
+          "ai_window_s": [
+            25,
+            70
+          ],
+          "alignment": {
+            "method": "one affine fit to mix-chroma DTW anchors, applied unchanged to vocal features",
+            "slope": 1.000055702068576,
+            "source_offset_s": 0.7369024021838544,
+            "chroma_ai_shift_semitones": -2,
+            "chroma_cost": 0.02529328122689049,
+            "chroma_runner_up_cost": 0.15517462914297483,
+            "chroma_frame_ms": 46.439909297052154,
+            "source_search_range_s": [
+              15.0,
+              85.0
+            ],
+            "central_path_rms_ms": 36.06589871133753,
+            "central_path_anchor_count": 959,
+            "central_path_total": 959
+          },
+          "candidate_window_s": [
+            25.738294953898258,
+            70.74080154698419
+          ],
+          "f0": {
+            "frame_ms": 11.609977324263038,
+            "total_frames": 3876,
+            "jointly_voiced": 2828,
+            "ai_voiced_frames": 3231,
+            "source_voiced_frames": 3076,
+            "expected_ai_minus_source_semitones": 2,
+            "median_ai_minus_source_semitones": 2.099999999999987,
+            "pearson_r": 0.8875190134941187,
+            "median_abs_after_expected_shift_cents": 29.999999999999716,
+            "within_50_cents_of_expected_fraction": 0.6524045261669024
+          },
+          "events": {
+            "voiced_onsets": {
+              "ai_count": 60,
+              "source_count": 58,
+              "pairs": 42,
+              "ai_match_fraction": 0.7,
+              "source_match_fraction": 0.7241379310344828,
+              "match_window_ai_clock_ms": 100.0,
+              "within_20ms_pairs": 16,
+              "within_20ms_ai_fraction": 0.26666666666666666,
+              "within_50ms_pairs": 30,
+              "within_50ms_ai_fraction": 0.5,
+              "start_error": {
+                "median_signed_ms": 14.854082597456122,
+                "median_abs_ms": 28.600708272637622,
+                "p95_abs_ms": 64.93679343540222
+              },
+              "shifted_time_control_match_counts": {
+                "-2.25": 11,
+                "-1.75": 14,
+                "-1.25": 14,
+                "-0.75": 20,
+                "-0.25": 14,
+                "0.25": 18,
+                "0.75": 26,
+                "1.25": 13,
+                "1.75": 14,
+                "2.25": 10
+              }
+            },
+            "unvoiced_gaps": {
+              "ai_count": 30,
+              "source_count": 23,
+              "pairs": 9,
+              "ai_match_fraction": 0.3,
+              "source_match_fraction": 0.391304347826087,
+              "match_window_ai_clock_ms": 150.0,
+              "within_20ms_pairs": 0,
+              "within_20ms_ai_fraction": 0.0,
+              "within_50ms_pairs": 3,
+              "within_50ms_ai_fraction": 0.1,
+              "start_error": {
+                "median_signed_ms": -8.588983465879664,
+                "median_abs_ms": 50.95865978357178,
+                "p95_abs_ms": 99.43755624217505
+              },
+              "shifted_time_control_match_counts": {
+                "-2.25": 0,
+                "-1.75": 2,
+                "-1.25": 2,
+                "-0.75": 1,
+                "-0.25": 3,
+                "0.25": 1,
+                "0.75": 3,
+                "1.25": 0,
+                "1.75": 0,
+                "2.25": 3
+              },
+              "end_error": {
+                "median_signed_ms": 37.84445883364946,
+                "median_abs_ms": 39.34156876202429,
+                "p95_abs_ms": 104.2601781350333
+              },
+              "duration_error": {
+                "median_signed_ms": 46.43150220025993,
+                "median_abs_ms": 46.43344229952912,
+                "p95_abs_ms": 118.40870537247692
+              }
+            }
+          }
+        },
+        {
+          "ai_window_s": [
+            105,
+            180
+          ],
+          "alignment": {
+            "method": "one affine fit to mix-chroma DTW anchors, applied unchanged to vocal features",
+            "slope": 0.9997422228985798,
+            "source_offset_s": 100.07464184326545,
+            "chroma_ai_shift_semitones": -2,
+            "chroma_cost": 0.025191822997656946,
+            "chroma_runner_up_cost": 0.17010206296279098,
+            "chroma_frame_ms": 46.439909297052154,
+            "source_search_range_s": [
+              195.0,
+              295.0
+            ],
+            "central_path_rms_ms": 44.87620128365655,
+            "central_path_anchor_count": 1663,
+            "central_path_total": 1671
+          },
+          "candidate_window_s": [
+            205.04757524761635,
+            280.0282419650098
+          ],
+          "f0": {
+            "frame_ms": 11.609977324263038,
+            "total_frames": 6460,
+            "jointly_voiced": 5048,
+            "ai_voiced_frames": 5661,
+            "source_voiced_frames": 5325,
+            "expected_ai_minus_source_semitones": 2,
+            "median_ai_minus_source_semitones": 2.099999999999987,
+            "pearson_r": 0.7914933521959086,
+            "median_abs_after_expected_shift_cents": 20.000000000000284,
+            "within_50_cents_of_expected_fraction": 0.723851030110935
+          },
+          "events": {
+            "voiced_onsets": {
+              "ai_count": 86,
+              "source_count": 98,
+              "pairs": 62,
+              "ai_match_fraction": 0.7209302325581395,
+              "source_match_fraction": 0.6326530612244898,
+              "match_window_ai_clock_ms": 100.0,
+              "within_20ms_pairs": 27,
+              "within_20ms_ai_fraction": 0.313953488372093,
+              "within_50ms_pairs": 54,
+              "within_50ms_ai_fraction": 0.627906976744186,
+              "start_error": {
+                "median_signed_ms": 9.09644831408273,
+                "median_abs_ms": 21.41632127241978,
+                "p95_abs_ms": 67.02760953637453
+              },
+              "shifted_time_control_match_counts": {
+                "-2.25": 19,
+                "-1.75": 25,
+                "-1.25": 26,
+                "-0.75": 29,
+                "-0.25": 23,
+                "0.25": 25,
+                "0.75": 28,
+                "1.25": 33,
+                "1.75": 23,
+                "2.25": 23
+              }
+            },
+            "unvoiced_gaps": {
+              "ai_count": 34,
+              "source_count": 38,
+              "pairs": 21,
+              "ai_match_fraction": 0.6176470588235294,
+              "source_match_fraction": 0.5526315789473685,
+              "match_window_ai_clock_ms": 150.0,
+              "within_20ms_pairs": 7,
+              "within_20ms_ai_fraction": 0.20588235294117646,
+              "within_50ms_pairs": 11,
+              "within_50ms_ai_fraction": 0.3235294117647059,
+              "start_error": {
+                "median_signed_ms": -18.788723044469734,
+                "median_abs_ms": 26.297623876673853,
+                "p95_abs_ms": 127.08833592553343
+              },
+              "shifted_time_control_match_counts": {
+                "-2.25": 7,
+                "-1.75": 3,
+                "-1.25": 4,
+                "-0.75": 2,
+                "-0.25": 1,
+                "0.25": 1,
+                "0.75": 4,
+                "1.25": 3,
+                "1.75": 6,
+                "2.25": 5
+              },
+              "end_error": {
+                "median_signed_ms": 10.067607469138819,
+                "median_abs_ms": 24.338171816071643,
+                "p95_abs_ms": 67.34738875276412
+              },
+              "duration_error": {
+                "median_signed_ms": 11.642897973577925,
+                "median_abs_ms": 46.36209685316206,
+                "p95_abs_ms": 116.23145583994206
+              }
+            }
+          }
+        }
+      ],
+      "classroom_excerpt": {
+        "ai_window_s": [
+          58,
+          72
+        ],
+        "candidate_window_s": [
+          58.74013312216126,
+          72.74091295112133
+        ],
+        "f0": {
+          "frame_ms": 11.609977324263038,
+          "total_frames": 1206,
+          "jointly_voiced": 944,
+          "ai_voiced_frames": 1078,
+          "source_voiced_frames": 985,
+          "expected_ai_minus_source_semitones": 2,
+          "median_ai_minus_source_semitones": 2.099999999999987,
+          "pearson_r": 0.9463415733711773,
+          "median_abs_after_expected_shift_cents": 29.999999999999716,
+          "within_50_cents_of_expected_fraction": 0.6864406779661016
+        },
+        "events": {
+          "voiced_onsets": {
+            "ai_count": 17,
+            "source_count": 18,
+            "pairs": 14,
+            "ai_match_fraction": 0.8235294117647058,
+            "source_match_fraction": 0.7777777777777778,
+            "match_window_ai_clock_ms": 100.0,
+            "within_20ms_pairs": 5,
+            "within_20ms_ai_fraction": 0.29411764705882354,
+            "within_50ms_pairs": 11,
+            "within_50ms_ai_fraction": 0.6470588235294118,
+            "start_error": {
+              "median_signed_ms": 19.794110339837736,
+              "median_abs_ms": 25.542189423695376,
+              "p95_abs_ms": 60.47381493265848
+            },
+            "shifted_time_control_match_counts": {
+              "-2.25": 2,
+              "-1.75": 3,
+              "-1.25": 3,
+              "-0.75": 3,
+              "-0.25": 6,
+              "0.25": 4,
+              "0.75": 8,
+              "1.25": 4,
+              "1.75": 3,
+              "2.25": 3
+            }
+          },
+          "unvoiced_gaps": {
+            "ai_count": 9,
+            "source_count": 8,
+            "pairs": 3,
+            "ai_match_fraction": 0.3333333333333333,
+            "source_match_fraction": 0.375,
+            "match_window_ai_clock_ms": 150.0,
+            "within_20ms_pairs": 0,
+            "within_20ms_ai_fraction": 0.0,
+            "within_50ms_pairs": 1,
+            "within_50ms_ai_fraction": 0.1111111111111111,
+            "start_error": {
+              "median_signed_ms": -20.731194686941823,
+              "median_abs_ms": 20.731194686941823,
+              "p95_abs_ms": 83.63343889839139
+            },
+            "shifted_time_control_match_counts": {
+              "-2.25": 0,
+              "-1.75": 0,
+              "-1.25": 1,
+              "-0.75": 1,
+              "-0.25": 1,
+              "0.25": 1,
+              "0.75": 1,
+              "1.25": 0,
+              "1.75": 0,
+              "2.25": 1
+            },
+            "end_error": {
+              "median_signed_ms": 25.7003075133181,
+              "median_abs_ms": 25.7003075133181,
+              "p95_abs_ms": 56.79988363327988
+            },
+            "duration_error": {
+              "median_signed_ms": 46.43344229952912,
+              "median_abs_ms": 46.43344229952912,
+              "p95_abs_ms": 77.77979904525424
+            }
+          }
+        }
+      }
+    },
+    "live_2007_dvd_transfer": {
+      "url": "https://www.bilibili.com/video/BV1Jr4y1U7xA/",
+      "mix_duration_s": 366.314693877551,
+      "windows": [
+        {
+          "ai_window_s": [
+            25,
+            70
+          ],
+          "alignment": {
+            "method": "one affine fit to mix-chroma DTW anchors, applied unchanged to vocal features",
+            "slope": 1.0010753821806129,
+            "source_offset_s": 169.46832578277133,
+            "chroma_ai_shift_semitones": -1,
+            "chroma_cost": 0.06965925059203391,
+            "chroma_runner_up_cost": 0.143214191432692,
+            "chroma_frame_ms": 46.439909297052154,
+            "source_search_range_s": null,
+            "central_path_rms_ms": 149.92401487649778,
+            "central_path_anchor_count": 1020,
+            "central_path_total": 1085
+          },
+          "candidate_window_s": [
+            194.49521033728666,
+            239.54360253541424
+          ],
+          "f0": {
+            "frame_ms": 11.609977324263038,
+            "total_frames": 3876,
+            "jointly_voiced": 2961,
+            "ai_voiced_frames": 3231,
+            "source_voiced_frames": 3407,
+            "expected_ai_minus_source_semitones": 1,
+            "median_ai_minus_source_semitones": 1.1000000000000014,
+            "pearson_r": 0.6196432713726987,
+            "median_abs_after_expected_shift_cents": 50.0,
+            "within_50_cents_of_expected_fraction": 0.5167173252279635
+          },
+          "events": {
+            "voiced_onsets": {
+              "ai_count": 60,
+              "source_count": 55,
+              "pairs": 31,
+              "ai_match_fraction": 0.5166666666666667,
+              "source_match_fraction": 0.5636363636363636,
+              "match_window_ai_clock_ms": 100.0,
+              "within_20ms_pairs": 10,
+              "within_20ms_ai_fraction": 0.16666666666666666,
+              "within_50ms_pairs": 18,
+              "within_50ms_ai_fraction": 0.3,
+              "start_error": {
+                "median_signed_ms": -28.516081941380204,
+                "median_abs_ms": 44.45602217714641,
+                "p95_abs_ms": 87.12978914792782
+              },
+              "shifted_time_control_match_counts": {
+                "-2.25": 16,
+                "-1.75": 17,
+                "-1.25": 20,
+                "-0.75": 13,
+                "-0.25": 18,
+                "0.25": 18,
+                "0.75": 19,
+                "1.25": 16,
+                "1.75": 12,
+                "2.25": 13
+              }
+            },
+            "unvoiced_gaps": {
+              "ai_count": 30,
+              "source_count": 18,
+              "pairs": 7,
+              "ai_match_fraction": 0.23333333333333334,
+              "source_match_fraction": 0.3888888888888889,
+              "match_window_ai_clock_ms": 150.0,
+              "within_20ms_pairs": 1,
+              "within_20ms_ai_fraction": 0.03333333333333333,
+              "within_50ms_pairs": 2,
+              "within_50ms_ai_fraction": 0.06666666666666667,
+              "start_error": {
+                "median_signed_ms": -60.16107340121292,
+                "median_abs_ms": 60.16107340121292,
+                "p95_abs_ms": 100.87004820110513
+              },
+              "shifted_time_control_match_counts": {
+                "-2.25": 4,
+                "-1.75": 2,
+                "-1.25": 1,
+                "-0.75": 1,
+                "-0.25": 1,
+                "0.25": 2,
+                "0.75": 4,
+                "1.25": 2,
+                "1.75": 3,
+                "2.25": 1
+              },
+              "end_error": {
+                "median_signed_ms": -47.43869257749113,
+                "median_abs_ms": 47.43869257749113,
+                "p95_abs_ms": 68.94514429280117
+              },
+              "duration_error": {
+                "median_signed_ms": -0.1747922782437874,
+                "median_abs_ms": 23.369776601302377,
+                "p95_abs_ms": 98.50751794545045
+              }
+            }
+          }
+        },
+        {
+          "ai_window_s": [
+            105,
+            180
+          ],
+          "alignment": {
+            "method": "one affine fit to mix-chroma DTW anchors, applied unchanged to vocal features",
+            "slope": 0.9998682317646272,
+            "source_offset_s": 169.54625155432674,
+            "chroma_ai_shift_semitones": -1,
+            "chroma_cost": 0.08140826065971722,
+            "chroma_runner_up_cost": 0.1400405820125118,
+            "chroma_frame_ms": 46.439909297052154,
+            "source_search_range_s": null,
+            "central_path_rms_ms": 155.25422202627203,
+            "central_path_anchor_count": 1648,
+            "central_path_total": 1877
+          },
+          "candidate_window_s": [
+            274.5324158896126,
+            349.5225332719597
+          ],
+          "f0": {
+            "frame_ms": 11.609977324263038,
+            "total_frames": 6460,
+            "jointly_voiced": 4539,
+            "ai_voiced_frames": 5661,
+            "source_voiced_frames": 5041,
+            "expected_ai_minus_source_semitones": 1,
+            "median_ai_minus_source_semitones": 1.000000000000007,
+            "pearson_r": 0.44043934978660254,
+            "median_abs_after_expected_shift_cents": 59.99999999999943,
+            "within_50_cents_of_expected_fraction": 0.48667107292355144
+          },
+          "events": {
+            "voiced_onsets": {
+              "ai_count": 86,
+              "source_count": 84,
+              "pairs": 32,
+              "ai_match_fraction": 0.37209302325581395,
+              "source_match_fraction": 0.38095238095238093,
+              "match_window_ai_clock_ms": 100.0,
+              "within_20ms_pairs": 5,
+              "within_20ms_ai_fraction": 0.05813953488372093,
+              "within_50ms_pairs": 17,
+              "within_50ms_ai_fraction": 0.19767441860465115,
+              "start_error": {
+                "median_signed_ms": -15.8674494602967,
+                "median_abs_ms": 47.31583211050624,
+                "p95_abs_ms": 82.0617766235256
+              },
+              "shifted_time_control_match_counts": {
+                "-2.25": 20,
+                "-1.75": 16,
+                "-1.25": 20,
+                "-0.75": 19,
+                "-0.25": 16,
+                "0.25": 20,
+                "0.75": 22,
+                "1.25": 21,
+                "1.75": 22,
+                "2.25": 17
+              }
+            },
+            "unvoiced_gaps": {
+              "ai_count": 34,
+              "source_count": 38,
+              "pairs": 4,
+              "ai_match_fraction": 0.11764705882352941,
+              "source_match_fraction": 0.10526315789473684,
+              "match_window_ai_clock_ms": 150.0,
+              "within_20ms_pairs": 1,
+              "within_20ms_ai_fraction": 0.029411764705882353,
+              "within_50ms_pairs": 2,
+              "within_50ms_ai_fraction": 0.058823529411764705,
+              "start_error": {
+                "median_signed_ms": -7.393615896755319,
+                "median_abs_ms": 14.801194829053683,
+                "p95_abs_ms": 52.61036921528849
+              },
+              "shifted_time_control_match_counts": {
+                "-2.25": 3,
+                "-1.75": 3,
+                "-1.25": 5,
+                "-0.75": 3,
+                "-0.25": 3,
+                "0.25": 2,
+                "0.75": 6,
+                "1.25": 3,
+                "1.75": 3,
+                "2.25": 2
+              },
+              "end_error": {
+                "median_signed_ms": 18.9808404271969,
+                "median_abs_ms": 28.683027149423676,
+                "p95_abs_ms": 123.85343669840664
+              },
+              "duration_error": {
+                "median_signed_ms": 52.26402078701811,
+                "median_abs_ms": 52.26402078701811,
+                "p95_abs_ms": 127.14393803246001
+              }
+            }
+          }
+        }
+      ],
+      "classroom_excerpt": {
+        "ai_window_s": [
+          58,
+          72
+        ],
+        "candidate_window_s": [
+          227.53069794924687,
+          241.54575329977547
+        ],
+        "f0": {
+          "frame_ms": 11.609977324263038,
+          "total_frames": 1206,
+          "jointly_voiced": 974,
+          "ai_voiced_frames": 1078,
+          "source_voiced_frames": 1053,
+          "expected_ai_minus_source_semitones": 1,
+          "median_ai_minus_source_semitones": 1.1000000000000014,
+          "pearson_r": 0.8794723420067819,
+          "median_abs_after_expected_shift_cents": 30.000000000001137,
+          "within_50_cents_of_expected_fraction": 0.6560574948665298
+        },
+        "events": {
+          "voiced_onsets": {
+            "ai_count": 17,
+            "source_count": 17,
+            "pairs": 10,
+            "ai_match_fraction": 0.5882352941176471,
+            "source_match_fraction": 0.5882352941176471,
+            "match_window_ai_clock_ms": 100.0,
+            "within_20ms_pairs": 3,
+            "within_20ms_ai_fraction": 0.17647058823529413,
+            "within_50ms_pairs": 6,
+            "within_50ms_ai_fraction": 0.35294117647058826,
+            "start_error": {
+              "median_signed_ms": -38.4592900409393,
+              "median_abs_ms": 45.78443825362394,
+              "p95_abs_ms": 71.6354887591133
+            },
+            "shifted_time_control_match_counts": {
+              "-2.25": 5,
+              "-1.75": 4,
+              "-1.25": 5,
+              "-0.75": 5,
+              "-0.25": 5,
+              "0.25": 8,
+              "0.75": 5,
+              "1.25": 4,
+              "1.75": 2,
+              "2.25": 2
+            }
+          },
+          "unvoiced_gaps": {
+            "ai_count": 9,
+            "source_count": 4,
+            "pairs": 1,
+            "ai_match_fraction": 0.1111111111111111,
+            "source_match_fraction": 0.25,
+            "match_window_ai_clock_ms": 150.0,
+            "within_20ms_pairs": 0,
+            "within_20ms_ai_fraction": 0.0,
+            "within_50ms_pairs": 0,
+            "within_50ms_ai_fraction": 0.0,
+            "start_error": {
+              "median_signed_ms": -61.07371429697669,
+              "median_abs_ms": 61.07371429697669,
+              "p95_abs_ms": 61.07371429697669
+            },
+            "shifted_time_control_match_counts": {
+              "-2.25": 0,
+              "-1.75": 0,
+              "-1.25": 1,
+              "-0.75": 0,
+              "-0.25": 1,
+              "0.25": 0,
+              "0.75": 1,
+              "1.25": 0,
+              "1.75": 0,
+              "2.25": 0
+            },
+            "end_error": {
+              "median_signed_ms": -61.1860807615635,
+              "median_abs_ms": 61.1860807615635,
+              "p95_abs_ms": 61.1860807615635
+            },
+            "duration_error": {
+              "median_signed_ms": -0.1123664645868161,
+              "median_abs_ms": 0.1123664645868161,
+              "p95_abs_ms": 0.1123664645868161
+            }
+          }
+        }
+      },
+      "raw_m4a_sha256": "ea09ecc147945c38008620d7c3b2e0770e5564a2c7c6fbde686aaf33ef77f56c"
+    }
+  },
+  "edition_check": {
+    "track_id": 1721458557,
+    "official_preview_s": 29.975510204081633,
+    "candidates": {
+      "dvd": {
+        "duration_s": 366.3146485260771,
+        "official_preview_windows": [
+          {
+            "preview_start_s": 1,
+            "match_s": 84.0637641723356,
+            "r": 0.9933099126215303
+          },
+          {
+            "preview_start_s": 6,
+            "match_s": 89.0637641723356,
+            "r": 0.994372722318523
+          },
+          {
+            "preview_start_s": 11,
+            "match_s": 94.0637641723356,
+            "r": 0.9950444742934261
+          },
+          {
+            "preview_start_s": 16,
+            "match_s": 99.0637641723356,
+            "r": 0.9957716260606426
+          },
+          {
+            "preview_start_s": 21,
+            "match_s": 104.0637641723356,
+            "r": 0.9975372212253413
+          }
+        ]
+      },
+      "venue": {
+        "duration_s": 365.76,
+        "official_preview_windows": [
+          {
+            "preview_start_s": 1,
+            "match_s": 83.91845804988662,
+            "r": 0.43030470623830336
+          },
+          {
+            "preview_start_s": 6,
+            "match_s": 88.91845804988662,
+            "r": 0.4872943937675771
+          },
+          {
+            "preview_start_s": 11,
+            "match_s": 93.91854875283447,
+            "r": 0.4000765786735017
+          },
+          {
+            "preview_start_s": 16,
+            "match_s": 98.9049433106576,
+            "r": 0.4100099107316935
+          },
+          {
+            "preview_start_s": 21,
+            "match_s": 103.9253514739229,
+            "r": 0.6053925933134955
+          }
+        ]
+      },
+      "medley": {
+        "duration_s": 754.56,
+        "official_preview_windows": [
+          {
+            "preview_start_s": 1,
+            "match_s": 84.10675736961451,
+            "r": 0.4332331288260255
+          },
+          {
+            "preview_start_s": 6,
+            "match_s": 89.10675736961451,
+            "r": 0.48711214200963415
+          },
+          {
+            "preview_start_s": 11,
+            "match_s": 94.10684807256236,
+            "r": 0.40005774436763325
+          },
+          {
+            "preview_start_s": 16,
+            "match_s": 99.10448979591837,
+            "r": 0.4101025992508163
+          },
+          {
+            "preview_start_s": 21,
+            "match_s": 104.11365079365079,
+            "r": 0.6051895707025706
+          }
+        ]
+      }
+    }
+  },
+  "unverified_alternate": {
+    "url": "https://www.bilibili.com/video/BV14XsMzjEGz/?p=2",
+    "uploader_label": "未补录",
+    "comparison_status": "Full-track and passage-restricted searches return strong time compression. The analysis did not establish a comparable fixed clock for P2.",
+    "initial_chroma_fits": [
+      {
+        "ai_window_s": [
+          25,
+          70
+        ],
+        "candidate_window_s": [
+          196.76744599434025,
+          221.255347435055
+        ],
+        "alignment": {
+          "method": "one affine fit to mix-chroma DTW anchors, applied unchanged to vocal features",
+          "slope": 0.5441755875714386,
+          "source_offset_s": 183.16305630505428,
+          "chroma_ai_shift_semitones": -6,
+          "chroma_cost": 0.11175024042917256,
+          "chroma_runner_up_cost": 0.1237490938227617,
+          "chroma_frame_ms": 46.439909297052154,
+          "source_search_range_s": null,
+          "central_path_rms_ms": 1243.8713058580795,
+          "central_path_anchor_count": 1098,
+          "central_path_total": 1098
+        }
+      },
+      {
+        "ai_window_s": [
+          105,
+          180
+        ],
+        "candidate_window_s": [
+          132.68800462079867,
+          166.03809539834202
+        ],
+        "alignment": {
+          "method": "one affine fit to mix-chroma DTW anchors, applied unchanged to vocal features",
+          "slope": 0.4446678770339112,
+          "source_offset_s": 85.997877532238,
+          "chroma_ai_shift_semitones": -1,
+          "chroma_cost": 0.12465558972808374,
+          "chroma_runner_up_cost": 0.13347934703482733,
+          "chroma_frame_ms": 46.439909297052154,
+          "source_search_range_s": null,
+          "central_path_rms_ms": 1939.362453253044,
+          "central_path_anchor_count": 1705,
+          "central_path_total": 1705
+        }
+      }
+    ],
+    "raw_m4a_sha256": "b15b34ab7a5293d97229df7f9d208b5fc75f83dac39e837baf8317d97d16676c",
+    "passage_restricted_chroma_fits": [
+      {
+        "ai_window_s": [
+          25,
+          70
+        ],
+        "candidate_window_s": [
+          196.76744599434025,
+          221.255347435055
+        ],
+        "alignment": {
+          "method": "Re-fit mix-chroma only around the same approximate passages identified in the verified live edition (±12 s at the ends); global P2 search selected noncomparable passages.",
+          "slope": 0.5441755875714386,
+          "source_offset_s": 183.16305630505428,
+          "chroma_ai_shift_semitones": -6,
+          "chroma_cost": 0.11175024042917256,
+          "chroma_runner_up_cost": 0.12776245493821942,
+          "chroma_frame_ms": 46.439909297052154,
+          "source_search_range_s": [
+            182.49521033728666,
+            251.54360253541424
+          ],
+          "central_path_rms_ms": 1243.8713058580795,
+          "central_path_anchor_count": 1098,
+          "central_path_total": 1098
+        }
+      },
+      {
+        "ai_window_s": [
+          105,
+          180
+        ],
+        "candidate_window_s": [
+          325.3527330444286,
+          346.2395688019697
+        ],
+        "alignment": {
+          "method": "Re-fit mix-chroma only around the same approximate passages identified in the verified live edition (±12 s at the ends); global P2 search selected noncomparable passages.",
+          "slope": 0.27849114343388176,
+          "source_offset_s": 296.111162983871,
+          "chroma_ai_shift_semitones": -1,
+          "chroma_cost": 0.13518686341754887,
+          "chroma_runner_up_cost": 0.13549606282606463,
+          "chroma_frame_ms": 46.439909297052154,
+          "source_search_range_s": [
+            262.5324158896126,
+            361.5225332719597
+          ],
+          "central_path_rms_ms": 689.6199145895049,
+          "central_path_anchor_count": 1567,
+          "central_path_total": 1567
+        }
+      }
+    ]
+  }
+}
