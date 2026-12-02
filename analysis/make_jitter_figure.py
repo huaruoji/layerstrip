@@ -45,7 +45,7 @@ ax[0].set_title("Same performance, same singer, only the model differs", fontsiz
 ax[0].legend(frameon=False, fontsize=7.6, loc="upper right")
 
 # right: effect sizes with p
-labels = ["Self-conversion\n(n=14)", "Our model Y vs S\n(n=12)", "Different singers\n(B vs S, control)"]
+labels = ["Self-conversion\n(n=14)", "Our dry-stem model Y\n(n=12)", "Wild shifted mix\n(B vs S)"]
 vals = [rows["jitter"]["median_delta_pct"], pairs["Y_vs_S"]["jitter_delta_pct"], pairs["B_vs_S"]["jitter_delta_pct"]]
 ps = [rows["jitter"]["p_wilcoxon"], pairs["Y_vs_S"]["jitter_p"], pairs["B_vs_S"]["jitter_p"]]
 colors = [RUST, TEAL, MUTED]

@@ -230,16 +230,15 @@ a:focus-visible { outline: 3px solid #d5845f; outline-offset: 5px; }
 .period:last-child::after { background: var(--rust); }
 .period h3 { font: 400 80px/.97 var(--display); color: var(--green); letter-spacing: -.045em; margin-bottom: 23px; }
 .period:last-child h3 { color: var(--rust); }
-.period-media { position: relative; height: 332px; display: grid; align-content: center; }
-.archive-record::before { position: absolute; width: 292px; height: 292px; left: calc(50% - 63px); top: 20px; border-radius: 50%; content: ''; background: radial-gradient(circle, var(--paper) 0 5px, var(--rust) 6px 53px, #242a26 54px 62px, transparent 63px), repeating-radial-gradient(circle, #202822 0 2px, #313d34 3px 4px, #222e26 5px 7px); box-shadow: 0 8px 22px #322d2540; }
-.archive-record img { position: absolute; top: 19px; left: calc(50% - 207px); width: 287px; height: 287px; object-fit: cover; transform: rotate(-5deg); border: 7px solid #fff9ef; box-shadow: 0 9px 25px #322d2540; }
+.period-media { position: relative; height: 310px; display: grid; align-content: center; }
+.archive-record::before { position: absolute; width: 292px; height: 292px; left: calc(50% - 63px); top: 9px; border-radius: 50%; content: ''; background: radial-gradient(circle, var(--paper) 0 5px, var(--rust) 6px 53px, #242a26 54px 62px, transparent 63px), repeating-radial-gradient(circle, #202822 0 2px, #313d34 3px 4px, #222e26 5px 7px); box-shadow: 0 8px 22px #322d2540; }
+.archive-record img { position: absolute; top: 8px; left: calc(50% - 207px); width: 287px; height: 287px; object-fit: cover; transform: rotate(-5deg); border: 7px solid #fff9ef; box-shadow: 0 9px 25px #322d2540; }
 .blog-shot { width: 100%; height: 100%; box-shadow: 0 10px 24px #44372418; }
 .blog-shot img { object-fit: contain; background: white; }
 .receipt { padding: 0; justify-items: start; }
 .receipt .capture { box-shadow: 0 10px 24px #44372424; }
 .receipt .capture img { height: auto; }
-.receipt figcaption { margin-top: 14px; font: 400 22px/1.2 var(--body); color: #514d43; max-width: 440px; }
-.period > p { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 23px; font-size: 31px; line-height: 1.26; }
+.period > p { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 19px; font-size: 31px; line-height: 1.26; }
 
 /* === SCREEN 3: SEARCH EVIDENCE VS THE CONTROLLED SIGNAL ROUTE === */
 .study-grid { position: absolute; left: var(--g); right: var(--g); top: 241px; display: grid; grid-template-columns: 958px 1fr; gap: 44px; }
@@ -268,60 +267,77 @@ a:focus-visible { outline: 3px solid #d5845f; outline-offset: 5px; }
 .track.range-arm { border-left: 4px solid var(--teal); background: var(--panel); }
 .track.range-arm h4 span { white-space: nowrap; }
 
-/* === SCREEN 4: UNEQUAL PLOT WIDTHS, ALIGNED EVIDENCE === */
-.pitch-spread { position: absolute; left: var(--g); right: var(--g); top: 232px; display: grid; grid-template-columns: 951px 1fr; gap: 32px; }
+/* === SCREEN 4: TWO PLOT PANELS AND A SHARED A/B STRIP === */
+.pitch-layout { position: absolute; left: var(--g); right: var(--g); top: 232px; display: grid; gap: 15px; }
+.pitch-spread { display: grid; grid-template-columns: 890px 1fr; gap: 32px; }
 .pitch-spread > div { min-width: 0; background: var(--panel); border: 1px solid var(--line); }
-.pitch-spread .chart { height: 394px; border: 0; border-bottom: 1px solid var(--line); background: transparent; padding: 7px 10px; }
+.pitch-spread .chart { height: 330px; border: 0; border-bottom: 1px solid var(--line); background: transparent; padding: 7px 10px; }
 .chart img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.pitch-caption { padding: 21px 27px 25px; }
+.pitch-caption { padding: 21px 27px 24px; }
 .pitch-caption .finding h3 { color: var(--forest); }
+.pitch-caption .finding p { font-size: 29px; }
 .pitch-caption .finding.shift h3 { color: var(--rust); }
-.pitch-caption .finding .chroma-note { font-size: 21px; line-height: 1.18; color: #4d564e; }
-.patchwork { position: absolute; top: 841px; left: var(--g); right: var(--g); min-height: 135px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 33px; align-items: center; padding: 24px 27px; background: #e3ebe0; border-top: 3px solid var(--forest); }
+.patchwork { min-height: 135px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 30px; align-items: center; padding: 22px 27px; background: #e3ebe0; border-top: 3px solid var(--forest); }
 .patchwork .finding p { font-size: 27px; }
 .patchwork .audio-button { padding-inline: 16px; font-size: 24px; }
 .patchwork .play-row { gap: 11px; }
 
-/* === SCREEN 5: TWO ANONYMOUS RECORDS IN THE LISTENING BOOTH === */
+/* === SCREEN 5: BLIND LISTENING AND THE TWO RECORD IDENTITIES === */
 .listening .head { text-align: center; top: 100px; }
 .listening .head h2 { color: var(--mint); }
-.poll { position: absolute; top: 237px; left: var(--g); right: var(--g); }
+.poll { position: absolute; top: 228px; left: var(--g); right: var(--g); }
 .poll h3 { max-width: 1420px; margin: 0 auto; font: 400 44px/1.13 var(--display); letter-spacing: -.027em; text-align: center; }
 .poll h3 span { display: block; margin-top: 5px; }
-.listen-pair { display: flex; justify-content: center; gap: 355px; margin-top: 101px; }
-.listening .hero-play, .listening .hero-play:hover, .listening .hero-play[aria-pressed='true'] { display: flex; flex-direction: column; gap: 15px; color: var(--paper); background: transparent; border: 0; padding: 0 6px; }
-.hero-play::before { position: absolute; inset: auto; top: 75px; left: 50%; width: 418px; height: 418px; transform: translate(-50%, -50%); border-radius: 50%; opacity: .77; pointer-events: none; background: repeating-radial-gradient(circle, transparent 0 12px, #c8e2cf32 13px 14px, transparent 15px 23px); mask-image: radial-gradient(circle, #000 33%, #0009 64%, transparent 73%); }
-.hero-play .play-symbol { flex: none; width: 150px; height: 150px; border-radius: 50%; clip-path: none; display: grid; place-items: center; background: var(--rust); border: 1px solid #f1c4a266; box-shadow: 0 0 0 9px #112f25, 0 0 0 10px #adceaa65, 0 0 0 19px #112f25ba; transition: transform .22s ease, background .22s ease; }
-.hero-play .play-symbol::after { content: ''; width: 52px; height: 52px; background: var(--paper); clip-path: polygon(18% 5%, 90% 50%, 18% 95%); }
+.listen-pair { display: flex; justify-content: center; gap: 116px; margin-top: 41px; }
+.record-card { position: relative; isolation: isolate; width: 480px; height: 405px; border: 2px solid #aac9b366; background: #123026; box-shadow: 0 13px 30px #0b1f1880; transition: transform .5s cubic-bezier(.2,.8,.3,1), background .42s ease, border-color .42s ease, box-shadow .42s ease; }
+.record-card::before { position: absolute; z-index: -1; inset: 4px; content: ''; background: repeating-radial-gradient(circle at 50% 40%, transparent 0 12px, #c8e2cf23 13px 14px, transparent 15px 22px); mask-image: radial-gradient(circle at 50% 40%, #000 25%, #0009 62%, transparent 88%); }
+.listening .hero-play, .listening .hero-play:hover, .listening .hero-play[aria-pressed='true'] { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; height: 100%; padding: 40px 0 57px; color: var(--paper); background: transparent; border: 0; }
+.hero-play::before { content: none; }
+.hero-play .play-symbol { flex: none; width: 137px; height: 137px; border-radius: 50%; clip-path: none; display: grid; place-items: center; background: var(--rust); border: 1px solid #f1c4a288; box-shadow: 0 0 0 8px #112f25, 0 0 0 9px #adceaa65, 0 0 0 16px #112f25b0; transition: transform .22s ease, background .22s ease; }
+.hero-play .play-symbol::after { content: ''; width: 46px; height: 46px; background: var(--paper); clip-path: polygon(18% 5%, 90% 50%, 18% 95%); }
 .hero-play[aria-pressed='true'] .play-symbol::after { clip-path: polygon(16% 9%, 39% 9%, 39% 91%, 16% 91%, 16% 9%, 61% 9%, 84% 9%, 84% 91%, 61% 91%, 61% 9%); }
-.hero-play:hover .play-symbol { transform: scale(1.045); background: #9d3d27; }
-.hero-play > span:last-child { position: relative; margin-top: 7px; padding: 7px 14px; background: #18362d; }
-.hero-play > span:last-child::after { content: ''; position: absolute; inset: auto 0 0; height: 3px; background: var(--mint); transform: scaleX(var(--playhead, 0)); transform-origin: left; }
-.research-note { position: absolute; left: var(--g); right: var(--g); top: 790px; display: grid; grid-template-columns: 156px 1fr; gap: 26px; align-items: start; }
+.hero-play:hover .play-symbol { transform: scale(1.052); background: #9d3d27; }
+.hero-play .track-label { margin-top: 4px; padding: 9px 14px; background: #18362d; }
+.clip-wave { position: relative; display: grid; place-items: center; width: 344px; height: 64px; color: #b9d4bf; border-bottom: 1px solid #b9d4bf60; background: #112c24d9; }
+.clip-wave svg { display: block; width: 328px; height: 64px; }
+.clip-wave::after { position: absolute; inset: auto 0 -1px; height: 3px; content: ''; background: var(--mint); transform: scaleX(var(--playhead, 0)); transform-origin: left; }
+.record-identity { position: absolute; pointer-events: none; left: 50%; bottom: 18px; padding: 8px 15px; background: #2b4b3b; color: var(--paper); font: 600 23px/1.15 var(--body); white-space: nowrap; opacity: 0; visibility: hidden; transform: translate(-50%, 11px) scale(.9); transition: transform .38s cubic-bezier(.2,.86,.34,1.24), opacity .26s, visibility 0s .38s; }
+.record-ai .record-identity { background: #a24632; }
+.answer-shown .record-ai { transform: scale(1.075); border-color: #d27658; background: #1b3328; box-shadow: 0 0 0 3px #b34a3255, 0 12px 40px #0b1f18bb; }
+.answer-shown .record-real { transform: scale(.91); background: #0e261e; border-color: #a0b9a743; box-shadow: 0 5px 15px #0b1f1850; }
+.answer-shown .record-real .play-symbol { background: #773c2d; }
+.answer-shown .record-real .track-label, .answer-shown .record-real .clip-wave { color: #c9c9b6; }
+.answer-shown .record-identity { opacity: 1; visibility: visible; transform: translate(-50%, 0) scale(1); transition-delay: .12s, .12s, 0s; }
+.research-note { position: absolute; left: var(--g); right: var(--g); top: 844px; display: grid; grid-template-columns: 156px 1fr; gap: 26px; align-items: start; }
 .reveal-note { display: flex; justify-content: space-between; align-items: center; height: 59px; padding: 0 17px; color: var(--paper); border: 1px solid #a1c3ad; background: #1e4334; font: 600 25px/1 var(--body); }
 .reveal-note .fold { width: 19px; height: 19px; transition: transform .25s ease; }
 .reveal-note[aria-expanded='true'] .fold { transform: rotate(180deg); }
 .reveal-note:hover, .reveal-note[aria-expanded='true'] { color: var(--forest); background: var(--mint); }
-.research-copy { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .34s ease, opacity .22s ease, visibility 0s .34s; }
-.research-copy[aria-hidden='false'] { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition-delay: 0s; }
+.research-copy { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transform: translateY(16px); transition: grid-template-rows .43s ease, opacity .28s ease, transform .43s ease, visibility 0s .43s; }
+.research-copy[aria-hidden='false'] { grid-template-rows: 1fr; opacity: 1; visibility: visible; transform: none; transition-delay: .14s, .19s, .14s, 0s; }
 .research-copy > div { min-height: 0; overflow: hidden; }
-.research-copy p { border-left: 3px solid #cca68a; padding: 7px 20px; background: #122d24; font: 400 27px/1.28 var(--body); }
+.research-copy p { border-left: 3px solid #cca68a; padding: 10px 20px 12px; background: #122d24; font: 400 27px/1.25 var(--body); }
+.research-copy strong { display: block; color: var(--mint); margin-bottom: 4px; }
 
-/* === SCREEN 6: JITTER EVIDENCE AND THE RANGE PLOT === */
-.limits-grid { position: absolute; top: 231px; left: var(--g); right: var(--g); display: grid; grid-template-columns: 950px 1fr; gap: 32px; align-items: stretch; }
-.limits-left, .limits-right { min-width: 0; background: var(--panel); padding: 26px 26px 24px; border: 1px solid var(--line); border-top: 4px solid var(--forest); }
-.limits-left { border-top-color: var(--rust); }
+/* === SCREENS 6 AND 7: EVIDENCE ON THE LEFT, INTERPRETATION ON THE RIGHT === */
+.limits-grid { position: absolute; top: 231px; left: var(--g); right: var(--g); display: grid; grid-template-columns: minmax(0, 956px) minmax(0, 1fr); gap: 32px; }
+.limits-left, .limits-right { min-width: 0; min-height: 690px; background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--forest); }
+.limits-left { position: relative; display: flex; border-top-color: var(--rust); }
+.limits-right { display: flex; flex-direction: column; justify-content: center; padding: 29px 27px; }
 .limits-grid .finding h3 { color: var(--forest); }
-.limits-grid .finding p { font-size: 28px; }
-.limits-grid .jitter-finding { margin-top: 23px; padding-top: 20px; border-top: 1px solid var(--line); }
-.limits-grid .jitter-finding h3 { color: var(--rust); }
-.limits-grid .chart { margin-top: 20px; background: transparent; border-width: 1px 0; }
-.limits-left .chart { height: 320px; }
-.limits-right .chart { height: 328px; }
-.limits-right .play-row { gap: 10px; margin-top: 17px; }
-.limits-right .audio-button { padding-inline: 13px; gap: 7px; font-size: 23px; }
+.limits-grid .finding p { font-size: 30px; line-height: 1.27; }
+.limits-grid .finding + .finding { margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--line); }
+.limits-grid .jitter-finding h3, .range-slide .limits-right .finding:first-child h3 { color: var(--rust); }
+.limits-grid .chart { flex: 1 1 auto; min-width: 0; min-height: 0; align-self: stretch; padding: 16px 12px; background: transparent; border: 0; }
+.limits-grid .chart img { position: absolute; inset: 16px 12px; width: calc(100% - 24px); height: calc(100% - 32px); }
+.limits-grid .chart .zoom-mark { bottom: 15px; right: 15px; }
+.range-slide .limits-grid { grid-template-columns: minmax(0, 840px) minmax(0, 1fr); }
+.range-slide .limits-right { padding-inline: 22px; }
+.range-slide .limits-right .play-row { margin-top: 25px; gap: 10px; flex-wrap: wrap; }
+.range-slide .audio-button { padding-inline: 11px; gap: 7px; font-size: 22px; }
+.range-slide .limits-left { border-top-color: var(--teal); }
 
-/* === SCREEN 7: SPLIT SLEEVE POSTERS === */
+/* === SCREEN 8: SPLIT SLEEVE POSTERS === */
 .poster-pair { position: absolute; left: var(--g); right: var(--g); top: 235px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
 .poster { position: relative; min-width: 0; height: 724px; overflow: hidden; padding: 33px 37px; border: 1px solid #1b433250; background: #fcf6e8; }
 .poster.converted { background: var(--forest); color: var(--paper); border-color: var(--forest); }
@@ -342,29 +358,41 @@ a:focus-visible { outline: 3px solid #d5845f; outline-offset: 5px; }
 .poster dd { margin-top: 7px; font: 400 35px/1.25 var(--body); }
 .poster mark { white-space: nowrap; padding: 0 .1em; background: var(--rust); color: #fffaf0; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 
-/* === SCREEN 8: LINER NOTES AND A LAST LOOK AT THE ORIGINAL SLEEVE === */
-.outro-grid { position: absolute; left: var(--g); right: var(--g); top: 266px; display: grid; grid-template-columns: 915px 1fr; gap: 70px; }
+/* === SCREEN 9: AN ARCHIVE QUOTE AND THE CLOSING LINER NOTES === */
+.outro-grid { position: absolute; left: var(--g); right: var(--g); top: 247px; display: grid; grid-template-columns: 710px minmax(0, 1fr); gap: 58px; align-items: start; }
 .outro .head h2 { font-size: 108px; }
-.thesis { position: relative; font: 400 47px/1.17 var(--display); letter-spacing: -.019em; padding-top: 23px; border-top: 4px solid #a3c7ad; }
-.thesis em { font-style: normal; color: var(--mint); }
-.outro-field h3 { font: 700 35px/1.09 var(--body); margin: 0 0 13px; }
-.outro-field p { font: 400 29px/1.24 var(--body); }
+.quote-card { background: var(--paper); color: var(--forest); border: 1px solid #b5bb9e; border-top: 5px solid var(--rust); padding: 26px 31px 24px; box-shadow: 0 14px 34px #0b201a99; }
+.quote-card h3 { font: 700 27px/1.2 var(--body); }
+.quote-card blockquote { margin: 18px 0 14px; font: italic 43px/1.13 var(--display); letter-spacing: -.019em; }
+.translation { font: 400 21px/1.24 var(--body); color: #4d564e; }
+.quote-shot { height: 252px; margin-top: 22px; }
+.quote-shot img { object-fit: contain; background: #fff; }
+.thesis { position: relative; font: 400 34px/1.22 var(--display); letter-spacing: -.015em; padding-top: 20px; border-top: 4px solid #a3c7ad; }
+.outro-field h3 { font: 700 30px/1.1 var(--body); margin: 0 0 10px; }
 .outro-field a { color: inherit; text-decoration-color: #dd9a7b; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .outro-field a:hover { color: var(--mint); }
-.outro-field { padding: 22px 0 0; border-top: 1px solid #bcdbbf70; }
-.outro-field + .outro-field { margin-top: 33px; }
+.outro-field { margin-top: 22px; padding-top: 19px; border-top: 1px solid #bcdbbf70; }
 .refs { padding: 0; list-style: none; }
-.refs li { display: grid; grid-template-columns: 36px 1fr; font: 400 28px/1.23 var(--body); gap: 10px; margin-top: 17px; }
-.refs .ref-num { color: #ecc0a2; font: 400 23px/1.5 var(--mono); }
+.refs li { display: grid; grid-template-columns: 32px 1fr; font: 400 24px/1.22 var(--body); gap: 6px; margin-top: 10px; }
+.refs .ref-num { color: #ecc0a2; font: 400 20px/1.45 var(--mono); }
 .outro-grooves { position: absolute; width: 950px; height: 950px; top: 480px; left: -242px; border-radius: 50%; z-index: 0; background: repeating-radial-gradient(circle, transparent 0 13px, #a3c7ad22 14px 15px, transparent 16px 26px); mask-image: linear-gradient(to bottom, transparent, #000 39%); pointer-events: none; }
-.closing-art { position: relative; margin: 25px 0 0 28px; width: 231px; height: 196px; }
-.closing-art span { position: absolute; top: 14px; left: 98px; width: 146px; height: 146px; border-radius: 50%; background: radial-gradient(circle, var(--paper) 0 2px, var(--rust) 3px 24px, transparent 25px), repeating-radial-gradient(circle, #101a17 0 2px, #263e32 3px 4px, #15231c 5px 7px); border: 1px solid #93b99b6b; }
-.closing-art img { position: absolute; width: 134px; transform: rotate(-7deg); border: 5px solid var(--paper); box-shadow: 0 8px 20px #0c2219bb; }
+
+/* === COLLAPSED SOURCES IN THE BOTTOM CHROME === */
+.sources-drawer { position: absolute; left: var(--g); bottom: 24px; z-index: 7; color: var(--forest); }
+.sources-drawer summary { display: flex; align-items: center; gap: 14px; width: max-content; height: 43px; padding-inline: 12px; list-style: none; font: 600 20px/1 var(--body); border: 1px solid currentColor; background: var(--panel); }
+.sources-drawer summary::-webkit-details-marker { display: none; }
+.sources-drawer .fold { width: 16px; height: 16px; transition: transform .22s ease; }
+.sources-drawer[open] .fold { transform: rotate(180deg); }
+.deck-stage[data-dark] .sources-drawer summary { color: var(--mint); background: #17382c; }
+.sources-inner { position: absolute; bottom: 53px; left: 0; width: 1220px; padding: 25px 32px 27px; border: 1px solid var(--line); border-top: 4px solid var(--rust); background: var(--panel); color: var(--ink); box-shadow: 0 12px 40px #0b201a66; }
+.sources-inner h2 { margin-bottom: 6px; font: 700 28px/1.14 var(--body); color: var(--forest); }
+.sources-inner p { font: 400 25px/1.28 var(--body); overflow-wrap: anywhere; }
+.sources-inner section + section { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 13px; }
 
 /* === SLIDE CHROME AND LARGE-FORMAT FIGURE VIEW === */
 .deck-controls { position: absolute; z-index: 5; bottom: 24px; right: var(--g); left: auto; transform: none; display: flex; gap: 20px; align-items: center; color: #4b584e; }
 .deck-stage[data-dark] .deck-controls { color: var(--mint); }
-.page-progress { display: grid; grid-template-columns: repeat(8, 10px); gap: 4px; margin-right: 4px; }
+.page-progress { display: grid; grid-template-columns: repeat(9, 10px); gap: 4px; margin-right: 4px; }
 .page-progress b { height: 4px; background: currentColor; opacity: .23; }
 .page-progress b[aria-current] { opacity: 1; }
 .page-count { font: 400 22px/1 var(--mono); font-variant-numeric: tabular-nums; }
@@ -376,7 +404,7 @@ a:focus-visible { outline: 3px solid #d5845f; outline-offset: 5px; }
 .chart-zoom img { width: 1696px; max-height: 819px; padding: 15px; object-fit: contain; background: var(--panel); }
 .chart-zoom button { position: absolute; top: 54px; right: 108px; width: 65px; height: 65px; display: grid; place-items: center; color: #f4ede0; border: 1px solid currentColor; background: transparent; }
 .chart-zoom button svg { width: 27px; height: 27px; }
-@media print { .reveal { animation: none !important; } .chart-zoom { display: none !important; } }
+@media print { .reveal { animation: none !important; } .chart-zoom, .sources-drawer { display: none !important; } }
 @media (prefers-reduced-motion: reduce) {
   .deck-stage, .deck-stage *, .deck-stage *::before, .deck-stage *::after { transition: none !important; }
   .slide.active .reveal { animation: none; }
@@ -397,9 +425,9 @@ a:focus-visible { outline: 3px solid #d5845f; outline-offset: 5px; }
   </div>
   <div class="hero-copy">
     <h1 class="reveal" id="title-1"><span>Splitting Voice</span> <span>from Performance</span> <span><i>in East Asian AI Covers</i></span></h1>
-    <p class="reveal" style="--delay:130ms">An acoustic audit of Jay Chou (2005) and AI Stefanie Sun (2023, 3.84M views on Bilibili)</p>
+    <p class="reveal" style="--delay:130ms">An acoustic audit of Hair Like Snow across Jay Chou (2005) and AI Stefanie Sun (2023, 3.84M views)</p>
     <p class="presenters reveal" style="--delay:155ms">Yunuo Wang · Siming Huang</p>
-    <div class="play-row reveal" style="--delay:195ms"><button type="button" class="audio-button" data-audio="assets/s1_B_mix_10s.wav" aria-pressed="false"><span class="play-symbol" aria-hidden="true"></span><span>[ Play B, AI Stefanie Sun ]</span></button> <button type="button" class="audio-button" data-audio="assets/s1_S_mix_10s.wav" aria-pressed="false"><span class="play-symbol" aria-hidden="true"></span><span>[ Play S, Jay Chou Original ]</span></button></div>
+    <div class="play-row reveal" style="--delay:195ms"><button type="button" class="audio-button" data-audio="assets/s1_B_mix_10s.wav" aria-pressed="false"><span class="play-symbol" aria-hidden="true"></span><span>[ Play AI Cover, 2023 ]</span></button> <button type="button" class="audio-button" data-audio="assets/s1_S_mix_10s.wav" aria-pressed="false"><span class="play-symbol" aria-hidden="true"></span><span>[ Play Original, 2005 ]</span></button></div>
   </div>
 </section>
 
@@ -415,13 +443,13 @@ a:focus-visible { outline: 3px solid #d5845f; outline-offset: 5px; }
     </article>
     <article class="period reveal" style="--delay:120ms">
       <h3>2023</h3>
-      <div class="period-media"><button type="button" class="capture blog-shot" data-enlarge aria-label="Enlarge: Stefanie Sun’s My AI blog post"><img src="assets/blog.png" alt="Stefanie Sun’s My AI blog post" draggable="false"><span class="zoom-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button></div>
+      <div class="period-media"><button type="button" class="capture blog-shot" data-enlarge aria-label="Enlarge Stefanie Sun’s My AI blog post"><img src="assets/blog.png" alt="Stefanie Sun’s My AI blog post" draggable="false"><span class="zoom-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button></div>
       <p>AI Stefanie Sun goes viral on Bilibili. Stefanie Sun responds in her essay My AI.</p>
     </article>
     <article class="period reveal" style="--delay:180ms">
       <h3>2026</h3>
-      <figure class="period-media receipt"><button type="button" class="capture" data-enlarge aria-label="Enlarge: Suno upload rejection"><img src="assets/suno_block.png" alt="Suno upload rejection" draggable="false"><span class="zoom-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button><figcaption>Our own upload attempt on Suno, rejected by copyright filter</figcaption></figure>
-      <p>Commercial platforms like Suno block copyrighted uploads with audio fingerprinting. Open source tools like So-VITS move around that wall.</p>
+      <figure class="period-media receipt"><button type="button" class="capture" data-enlarge aria-label="Enlarge Suno upload rejection"><img src="assets/suno_block.png" alt="Suno upload rejection" draggable="false"><span class="zoom-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button></figure>
+      <p>Commercial platforms like Suno block copyrighted tracks with audio fingerprinting. Open-source models like So-VITS bypass that wall by separating timbre from the underlying track.</p>
     </article>
   </div>
 </section>
@@ -433,7 +461,7 @@ a:focus-visible { outline: 3px solid #d5845f; outline-offset: 5px; }
   <div class="study-grid">
     <div class="search-sheet reveal" style="--delay:70ms">
       <h3>Bilibili Search for AI Stefanie Sun</h3>
-      <button type="button" class="capture search-shot" data-enlarge aria-label="Enlarge: Bilibili search results for AI Stefanie Sun singing Yu Jian"><img src="assets/bili_search.png" alt="Bilibili search results for AI Stefanie Sun singing Yu Jian" draggable="false"><span class="zoom-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button>
+      <button type="button" class="capture search-shot" data-enlarge aria-label="Enlarge Bilibili search results for AI Stefanie Sun singing Yu Jian"><img src="assets/bili_search.png" alt="Bilibili search results for AI Stefanie Sun singing Yu Jian" draggable="false"><span class="zoom-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button>
       <table class="search-table" aria-label="Bilibili upload comparison"><tbody>
         <tr><th scope="row">Her own hits (Yu Jian, Tian Hei Hei)</th> <td class="arrow" aria-hidden="true">→</td> <td class="value">a handful of uploads</td></tr>
         <tr><th scope="row">Other artists (Jay Chou, Teresa Teng, Faye Wong)</th> <td class="arrow" aria-hidden="true">→</td> <td class="value">hundreds of uploads</td></tr>
@@ -443,14 +471,14 @@ a:focus-visible { outline: 3px solid #d5845f; outline-offset: 5px; }
     <div class="study-tracks" aria-labelledby="arms-title">
       <h3 id="arms-title" class="reveal" style="--delay:85ms">Three Experimental Arms</h3>
       <article class="track wild reveal" style="--delay:120ms">
-        <h4>Cross-singer mashup (B)</h4><p>AI Stefanie Sun singing Jay Chou's Hair Like Snow (3.84M views). Tests performance mismatch across singers.</p>
+        <h4>Wild cross-singer mashup (B)</h4><p>Bilibili AI Stefanie Sun singing Jay Chou's Hair Like Snow (3.84M views). Tests performance mismatch across singers.</p>
         <button type="button" class="capture video-shot" data-enlarge aria-label="Enlarge Bilibili video page for the AI Stefanie Sun recording"><img src="assets/bili_video.png" alt="Bilibili video page for the AI Stefanie Sun recording" draggable="false"><span class="zoom-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button>
       </article>
       <article class="track controlled self-arm reveal" style="--delay:150ms">
-        <h4>Controlled self-conversion (Yu Jian)</h4><p>AI Stefanie Sun singing her own 2003 vocal take (292K views). Same song and same singer, isolating the model.</p>
+        <h4>Controlled self-conversion (Yu Jian)</h4><p>Bilibili AI Stefanie Sun singing her own 2003 vocal take (292K views). Same song and same singer, isolating the model.</p>
       </article>
       <article class="track controlled range-arm reveal" style="--delay:175ms">
-        <h4>White-box range control <span>(Y0, Y minus 4, Y minus 7)</span></h4><p>Our own So-VITS model trained on 6.3 minutes of voice, shifted down 4 and 7 semitones to test range limits.</p>
+        <h4>White-box range control <span>(Y0, Y minus 4, Y minus 7)</span></h4><p>Because commercial tools block copyrighted stems, we trained our own So-VITS model on 6.3 minutes of a male teammate's voice (mostly below 226 Hz) and fed it Jay Chou's dry vocal.</p>
       </article>
     </div>
   </div>
@@ -460,17 +488,22 @@ a:focus-visible { outline: 3px solid #d5845f; outline-offset: 5px; }
 <section class="slide pitch-slide" aria-labelledby="title-4" aria-hidden="true" inert>
   <div class="rule-top" aria-hidden="true"></div>
   <header class="head reveal"><h2 id="title-4">Timing and Pitch</h2></header>
-  <div class="pitch-spread">
-    <div class="pitch-main reveal" style="--delay:60ms">
-      <button type="button" class="chart" data-enlarge aria-label="Enlarge: Pitch tracks of the recordings"><img src="assets/fig_pitch.png" alt="Pitch tracks of the recordings" draggable="false"><span class="zoom-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button>
-      <div class="pitch-caption"><div class="finding "><h3>Locked trajectory</h3><p>Our model Y follows Jay Chou's pitch curve with a median error of just 3 cents (r = 0.938).</p></div></div>
+  <div class="pitch-layout">
+    <div class="pitch-spread">
+      <div class="pitch-main reveal" style="--delay:60ms">
+        <button type="button" class="chart" data-enlarge aria-label="Enlarge Pitch tracks of the recordings"><img src="assets/fig_pitch.png" alt="Pitch tracks of the recordings" draggable="false"><span class="zoom-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button>
+        <div class="pitch-caption"><article class="finding"><h3>Locked performance trajectory</h3><p>Our model Y follows Jay Chou's pitch curve with a median error of just 3 cents (r = 0.938).</p></article></div>
+      </div>
+      <div class="pitch-side reveal" style="--delay:115ms">
+        <button type="button" class="chart" data-enlarge aria-label="Enlarge Pitch shift across matched windows"><img src="assets/fig_transposition.png" alt="Pitch shift across matched windows" draggable="false"><span class="zoom-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button>
+        <div class="pitch-caption"><article class="finding shift"><h3>Fixed production key shift</h3><p>B sits 210 cents above S across 11 windows with only 10 cents of variation. Harmonic pitch-class alignment confirms the same 2 semitone upward shift (r = 0.872), reflecting a fixed software setting rather than a musical choice.</p></article></div>
+      </div>
     </div>
-    <div class="pitch-side reveal" style="--delay:115ms">
-      <button type="button" class="chart" data-enlarge aria-label="Enlarge: Pitch shift across matched windows"><img src="assets/fig_transposition.png" alt="Pitch shift across matched windows" draggable="false"><span class="zoom-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button>
-      <div class="pitch-caption"><div class="finding shift"><h3>Constant pitch shift</h3><p>B sits 210 cents above S across 11 windows, with only 10 cents of variation.</p><p class="chroma-note">A 10 semitone chroma rotation is equivalent to minus 2 semitones, which matches the 210 cent shift (r = 0.872).</p></div></div>
+    <div class="patchwork reveal" style="--delay:160ms">
+      <article class="finding"><h3>B is a remixed patchwork</h3><p>The vocal locks onto Jay Chou's 2005 album performance (r = 0.87) while the uploader pairs it with a remade backing track at the same 117.2 BPM.</p></article>
+      <div class="play-row"><button type="button" class="audio-button clip-s" data-audio="assets/s4_S_8s.wav" aria-pressed="false"><span class="play-symbol" aria-hidden="true"></span><span class="track-label">[ Play S Vocal ]</span></button> <button type="button" class="audio-button clip-b" data-audio="assets/s4_B_8s.wav" aria-pressed="false"><span class="play-symbol" aria-hidden="true"></span><span class="track-label">[ Play B Vocal ]</span></button> <button type="button" class="audio-button clip-y" data-audio="assets/s4_Y_8s.wav" aria-pressed="false"><span class="play-symbol" aria-hidden="true"></span><span class="track-label">[ Play Y Vocal ]</span></button></div>
     </div>
   </div>
-  <div class="patchwork reveal" style="--delay:160ms"><div class="finding "><h3>B is a patchwork</h3><p>Vocals lock onto Jay Chou's album track (r = 0.87), while the backing track is swapped out (waveform correlation 0.13).</p></div><div class="play-row"><button type="button" class="audio-button clip-s" data-audio="assets/s4_S_8s.wav" aria-pressed="false"><span class="play-symbol" aria-hidden="true"></span><span>[ Play S Vocal ]</span></button> <button type="button" class="audio-button clip-b" data-audio="assets/s4_B_8s.wav" aria-pressed="false"><span class="play-symbol" aria-hidden="true"></span><span>[ Play B Vocal ]</span></button> <button type="button" class="audio-button clip-y" data-audio="assets/s4_Y_8s.wav" aria-pressed="false"><span class="play-symbol" aria-hidden="true"></span><span>[ Play Y Vocal ]</span></button></div></div>
 </section>
 
 <!-- Screen 5 -->
@@ -480,38 +513,53 @@ a:focus-visible { outline: 3px solid #d5845f; outline-offset: 5px; }
   <div class="poll reveal" style="--delay:65ms">
     <h3>Same song, same backing track, same 2003 vocal take. <span>Which clip was converted by AI?</span></h3>
     <div class="listen-pair">
-      <button type="button" class="audio-button hero-play" data-audio="assets/s5_yujian_ai_12s.wav" aria-pressed="false"><span class="play-symbol" aria-hidden="true"></span><span>[ Play Clip 1 (12 sec) ]</span></button>
-      <button type="button" class="audio-button hero-play" data-audio="assets/s5_yujian_real_12s.wav" aria-pressed="false"><span class="play-symbol" aria-hidden="true"></span><span>[ Play Clip 2 (12 sec) ]</span></button>
+      <article class="record-card record-ai">
+        <button type="button" class="audio-button hero-play" data-audio="assets/s5_yujian_ai_12s.wav" aria-pressed="false"><span class="play-symbol" aria-hidden="true"></span><span class="track-label">[ Play Clip 1, 12 sec ]</span><span class="clip-wave" aria-hidden="true"><svg viewBox="0 0 328 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 32v8 M8 33v6 M14 29v14 M20 26v20 M26 28v16 M32 22v28 M38 19v34 M44 12v48 M50 22v28 M56 24v24 M62 21v30 M68 28v16 M74 31v10 M80 22v28 M86 16v40 M92 6v60 M98 14v44 M104 17v38 M110 12v48 M116 21v30 M122 18v36 M128 25v22 M134 25v22 M140 32v8 M146 31v10 M152 22v28 M158 16v40 M164 4v64 M170 10v52 M176 24v24 M182 18v36 M188 24v24 M194 13v46 M200 11v50 M206 20v32 M212 28v16 M218 24v24 M224 20v32 M230 25v22 M236 32v8 M242 27v18 M248 22v28 M254 16v40 M260 20v32 M266 13v46 M272 11v50 M278 7v58 M284 16v40 M290 24v24 M296 21v30 M302 18v36 M308 24v24 M314 26v20 M320 29v14 M326 32v8"/></svg></span></button>
+        <p class="record-identity" aria-hidden="true">AI Conversion · 292K views</p>
+      </article>
+      <article class="record-card record-real">
+        <button type="button" class="audio-button hero-play" data-audio="assets/s5_yujian_real_12s.wav" aria-pressed="false"><span class="play-symbol" aria-hidden="true"></span><span class="track-label">[ Play Clip 2, 12 sec ]</span><span class="clip-wave" aria-hidden="true"><svg viewBox="0 0 328 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 32v8 M8 33v6 M14 29v14 M20 26v20 M26 28v16 M32 22v28 M38 19v34 M44 12v48 M50 22v28 M56 24v24 M62 21v30 M68 28v16 M74 31v10 M80 22v28 M86 16v40 M92 6v60 M98 14v44 M104 17v38 M110 12v48 M116 21v30 M122 18v36 M128 25v22 M134 25v22 M140 32v8 M146 31v10 M152 22v28 M158 16v40 M164 4v64 M170 10v52 M176 24v24 M182 18v36 M188 24v24 M194 13v46 M200 11v50 M206 20v32 M212 28v16 M218 24v24 M224 20v32 M230 25v22 M236 32v8 M242 27v18 M248 22v28 M254 16v40 M260 20v32 M266 13v46 M272 11v50 M278 7v58 M284 16v40 M290 24v24 M296 21v30 M302 18v36 M308 24v24 M314 26v20 M320 29v14 M326 32v8"/></svg></span></button>
+        <p class="record-identity" aria-hidden="true">2003 Original Studio Take</p>
+      </article>
     </div>
   </div>
   <div class="research-note reveal" style="--delay:150ms">
     <button type="button" class="reveal-note" aria-expanded="false" aria-controls="research-copy">Reveal <svg viewBox="0 0 24 24" class="fold" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 9 8 8 8-8"/></svg></button>
-    <div id="research-copy" class="research-copy" aria-hidden="true"><div><p>Clip 1 is the Bilibili AI conversion (BV1hL411Y7Uq). Even when singer and song match, paired testing shows the model quietly strips away tiny human pitch fluctuations.</p></div></div>
+    <div id="research-copy" class="research-copy" aria-hidden="true" aria-live="polite"><div><p><strong>Clip 1 is the Bilibili AI conversion</strong> Even when singer, song, and backing track stay identical, paired acoustic measurement reveals a subtle loss of human pitch micro-variation.</p></div></div>
   </div>
 </section>
 
 <!-- Screen 6 -->
-<section class="slide limits" aria-labelledby="title-6" aria-hidden="true" inert>
+<section class="slide limits jitter-slide" aria-labelledby="title-6" aria-hidden="true" inert>
   <div class="rule-top" aria-hidden="true"></div>
   <header class="head reveal"><h2 id="title-6">What Actually Changes in Conversion</h2></header>
   <div class="limits-grid">
-    <div class="limits-left reveal" style="--delay:65ms">
-      <div class="finding"><h3>No added darkness or noise</h3><p>In self-conversion on Yu Jian, harmonic-to-noise ratio and high-frequency brightness show no significant change (p = 0.068). Earlier gaps came from recording and platform compression.</p></div>
-      <div class="finding jitter-finding"><h3>Smoothed pitch micro-jitter</h3><p>Frame-to-frame pitch jitter drops by 12.1 percent on Yu Jian (p = 0.003) and 32.3 percent in our model Y (p = 0.006), while an unmatched cross-singer pair shows no effect (p = 0.62). The machine removes small human instability.</p></div>
-      <button type="button" class="chart" data-enlarge aria-label="Enlarge Paired pitch jitter in Yu Jian and comparison across models"><img src="assets/fig_jitter.png" alt="Paired pitch jitter in Yu Jian and comparison across models" draggable="false"><span class="zoom-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button>
-    </div>
+    <div class="limits-left reveal" style="--delay:65ms"><button type="button" class="chart" data-enlarge aria-label="Enlarge Paired pitch jitter in Yu Jian and comparison across models"><img src="assets/v4/fig_jitter.png" alt="Paired pitch jitter in Yu Jian and comparison across models" draggable="false"><span class="zoom-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button></div>
     <div class="limits-right reveal" style="--delay:125ms">
-      <div class="finding"><h3>Why High Notes Break</h3><p>Training data p99 sits at 226 Hz, while target output sits at 251 Hz. Shifting our model down 4 and 7 semitones brings F0 back inside the training range and moves the first vowel formant from 383 Hz down to 351 Hz, closer to the speaker's own 270 to 290 Hz range.</p></div>
-      <button type="button" class="chart" data-enlarge aria-label="Enlarge Pitch coverage of training and output"><img src="assets/fig_coverage.png" alt="Pitch coverage of training and output" draggable="false"><span class="zoom-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button>
-      <div class="play-row" role="group" aria-label="Range control clips"><button type="button" class="audio-button clip-y" data-audio="assets/s6_Y0_8s.wav" aria-pressed="false"><span class="play-symbol" aria-hidden="true"></span><span>[ Play Y0 ]</span></button> <button type="button" class="audio-button clip-y" data-audio="assets/s6_Yminus4_8s.wav" aria-pressed="false"><span class="play-symbol" aria-hidden="true"></span><span>[ Play Y minus 4 ]</span></button> <button type="button" class="audio-button clip-y" data-audio="assets/s6_Yminus7_8s.wav" aria-pressed="false"><span class="play-symbol" aria-hidden="true"></span><span>[ Play Y minus 7 ]</span></button></div>
+      <article class="finding"><h3>Brightness and noise remain inconclusive</h3><p>Across 14 paired windows on Yu Jian, HNR and high-frequency brightness do not significantly reproduce the drop seen in B (p = 0.068). Those earlier gaps appear sensitive to recording and mixing conditions.</p></article>
+      <article class="finding jitter-finding"><h3>Smoothed pitch micro-jitter</h3><p>Frame-to-frame pitch jitter drops by 12.1 percent on Yu Jian (p = 0.003) and by 32.3 percent in our clean dry-stem model Y (p = 0.006). In the heavily shifted and remixed wild track B, external processing noise masks this smoothing (p = 0.622). Across controlled pairs, the model consistently removes tiny human pitch instabilities.</p></article>
     </div>
   </div>
 </section>
 
 <!-- Screen 7 -->
-<section class="slide posters" aria-labelledby="title-7" aria-hidden="true" inert>
+<section class="slide limits range-slide" aria-labelledby="title-7" aria-hidden="true" inert>
   <div class="rule-top" aria-hidden="true"></div>
-  <header class="head reveal"><h2 id="title-7">What Did the Machine Add?</h2></header>
+  <header class="head reveal"><h2 id="title-7">Why High Notes Break in Open Source VC</h2></header>
+  <div class="limits-grid">
+    <div class="limits-left reveal" style="--delay:65ms"><button type="button" class="chart" data-enlarge aria-label="Enlarge Pitch coverage of training and output"><img src="assets/fig_coverage.png" alt="Pitch coverage of training and output" draggable="false"><span class="zoom-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button></div>
+    <div class="limits-right reveal" style="--delay:125ms">
+      <article class="finding"><h3>The cost of bypassing the border</h3><p>Large commercial models like Suno draw on massive vocal datasets to sing smoothly across registers, yet they block copyrighted covers. Open source tools like So-VITS move around that wall with only minutes of audio, and the price of that shortcut is range breakdown.</p></article>
+      <article class="finding range-finding"><h3>Testing the range hypothesis</h3><p>Our male teammate's training data sits mostly below 226 Hz while Jay Chou's chorus centers around 251 Hz. Shifting our model down 4 and 7 semitones brings F0 back inside the training distribution and moves the first vowel formant from 383 Hz down to 351 Hz, closer to the speaker's natural 270 to 290 Hz range.</p></article>
+      <div class="play-row" role="group" aria-label="Range control clips"><button type="button" class="audio-button clip-y" data-audio="assets/s6_Y0_8s.wav" aria-pressed="false"><span class="play-symbol" aria-hidden="true"></span><span class="track-label">[ Play Y0, Original Key ]</span></button> <button type="button" class="audio-button clip-y" data-audio="assets/s6_Yminus4_8s.wav" aria-pressed="false"><span class="play-symbol" aria-hidden="true"></span><span class="track-label">[ Play Y minus 4 ]</span></button> <button type="button" class="audio-button clip-y" data-audio="assets/s6_Yminus7_8s.wav" aria-pressed="false"><span class="play-symbol" aria-hidden="true"></span><span class="track-label">[ Play Y minus 7 ]</span></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- Screen 8 -->
+<section class="slide posters" aria-labelledby="title-8" aria-hidden="true" inert>
+  <div class="rule-top" aria-hidden="true"></div>
+  <header class="head reveal"><h2 id="title-8">What Did the Machine Add?</h2></header>
   <div class="poster-pair">
     <article class="poster human reveal" style="--delay:70ms">
       <div class="poster-photos"><img class="poster-portrait" src="assets/priscilla_chan_portrait.jpg" alt="Priscilla Chan" draggable="false"><img class="mini-print" src="assets/priscilla_chan_album.jpg" alt="Priscilla Chan’s Forever Your Friend album cover" draggable="false"></div>
@@ -525,22 +573,28 @@ a:focus-visible { outline: 3px solid #d5845f; outline-offset: 5px; }
       <h3>2023 to 2026 Voice Conversion</h3>
       <dl><div><dt>What gets replaced.</dt><dd>Timbre layer only.</dd></div>
         <div><dt>Who owns the timing.</dt><dd>The original source singer.</dd></div>
-        <div><dt>Unasked machine artifacts.</dt><dd><mark>Constant 210 cent pitch shift</mark>, <mark>smoothed pitch jitter</mark>, <mark>out-of-range timbre breaks</mark>.</dd></div></dl>
+        <div><dt>Unasked machine artifacts.</dt><dd><mark>Smoothed pitch micro-jitter</mark> and <mark>out-of-range timbre breaks</mark>.</dd></div></dl>
     </article>
   </div>
 </section>
 
-<!-- Screen 8 -->
-<section class="slide dark outro" aria-labelledby="title-8" aria-hidden="true" inert>
+<!-- Screen 9 -->
+<section class="slide dark outro" aria-labelledby="title-9" aria-hidden="true" inert>
   <div class="rule-top" aria-hidden="true"></div>
-  <header class="head reveal"><h2 id="title-8">Why This Matters</h2></header>
+  <header class="head reveal"><h2 id="title-9">Why This Matters</h2></header>
   <div class="outro-grooves" aria-hidden="true"></div>
   <div class="outro-grid">
-    <div class="closing"><p class="thesis reveal" style="--delay:70ms">Public debates about AI covers usually focus on whether a voice sounds like a specific celebrity. Our acoustic audit points to a different mechanism. Voice conversion borrows <em>the physical timing and phrasing</em> of the original singer, while smoothing out the microscopic pitch instabilities that make a vocal sound human.</p>
-    <div class="closing-art reveal" style="--delay:150ms" aria-hidden="true"><span></span><img src="assets/jay_chopin_album.jpg" alt="" draggable="false"></div></div>
-    <div class="reveal" style="--delay:140ms">
-      <section class="outro-field"><h3>Project Tool and Data.</h3> <p><a href="../../layerstrip/web/index.html" target="_blank" rel="noopener">Interactive web comparator</a> and <a href="../../layerstrip/analysis/" target="_blank" rel="noopener">Python audit scripts</a> available in our submission package.</p></section>
-      <section class="outro-field"><h3>Key References</h3> <ol class="refs"><li><span class="ref-num" aria-hidden="true">1.</span> <span>Huang et al., Singing Voice Conversion Challenge 2023 (SVCC 2023), arXiv 2310.05118</span></li> <li><span class="ref-num" aria-hidden="true">2.</span> <span>ROCLING 2019, Perception of Singer Identity in Singing Voice Conversion</span></li> <li><span class="ref-num" aria-hidden="true">3.</span> <span>University of Amsterdam 2025 Thesis, Acoustic Analysis of Mandarin Cloned Songs</span></li> <li><span class="ref-num" aria-hidden="true">4.</span> <span>Diagnostic Evaluation Framework for AI Generated Cover Songs, arXiv 2607.19688</span></li></ol></section>
+    <div class="quote-card reveal" style="--delay:70ms">
+      <h3>Stefanie Sun, My AI (22 May 2023)</h3>
+      <blockquote><p>"You might argue that you can still tell the difference, that it has no emotion, no tiny variations, or whatever technical term you can think of."</p></blockquote>
+      <p class="translation">Translation of her 22 May 2023 post, our translation</p>
+      <button type="button" class="capture quote-shot" data-enlarge aria-label="Enlarge Stefanie Sun’s My AI blog post"><img src="assets/blog.png" alt="Stefanie Sun’s My AI blog post" draggable="false"><span class="zoom-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button>
+    </div>
+    <div class="closing reveal" style="--delay:125ms">
+      <p class="thesis">What Stefanie Sun intuited as a listener in 2023 shows up directly in our measurements. Voice conversion borrows the physical timing and phrasing of the original singer while smoothing away those tiny vocal variations. Public debates often focus on whether a model sounds like a celebrity, yet the deeper shift happens when a singer's performance is detached from their own voice.</p>
+      <section class="outro-field"><h3><a href="../../layerstrip/web/index.html" target="_blank" rel="noopener">Project Tool</a> and Key References</h3>
+        <ol class="refs"><li><span class="ref-num" aria-hidden="true">1.</span> <span>Huang et al., Singing Voice Conversion Challenge 2023 (SVCC 2023), arXiv 2310.05118</span></li> <li><span class="ref-num" aria-hidden="true">2.</span> <span>ROCLING 2019, Perception of Singer Identity in Singing Voice Conversion</span></li> <li><span class="ref-num" aria-hidden="true">3.</span> <span>University of Amsterdam 2025 Thesis, Acoustic Analysis of Mandarin Cloned Songs</span></li> <li><span class="ref-num" aria-hidden="true">4.</span> <span>Diagnostic Evaluation Framework for AI Generated Cover Songs, arXiv 2607.19688</span></li></ol>
+      </section>
     </div>
   </div>
 </section>
@@ -548,11 +602,19 @@ a:focus-visible { outline: 3px solid #d5845f; outline-offset: 5px; }
 
 <!-- Navigation chrome and optional figure inspection, not additional slides -->
 <nav class="deck-controls" aria-label="Slide navigation">
-  <span class="page-progress" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span>
-  <output class="page-count" aria-live="polite">01 / 08</output>
+  <span class="page-progress" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span>
+  <output class="page-count" aria-live="polite">01 / 09</output>
   <button class="deck-arrow" type="button" data-nav="-1" aria-label="Previous slide" disabled><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="round"><path d="m15 4-8 8 8 8"/></svg></button>
   <button class="deck-arrow" type="button" data-nav="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="round"><path d="m9 4 8 8-8 8"/></svg></button>
 </nav>
+<details class="sources-drawer">
+  <summary>Sources and Audio Credits <svg viewBox="0 0 24 24" class="fold" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 9 8 8 8-8"/></svg></summary>
+  <div class="sources-inner">
+    <section><h2>Audio and timestamps</h2><p>Jay Chou, Hair Like Snow (2005, November's Chopin), 0:59 to 1:13；AI Stefanie Sun (BV1yv4y1H7wz, uploader 陈墨瞳1995, 2023-04-14), 0:58 to 1:12；Stefanie Sun, Yu Jian (2003, The Moment), 1:10 to 1:22；AI Stefanie Sun, Yu Jian (BV1hL411Y7Uq), 1:05 to 1:17；Priscilla Chan, Qian Qian Que Ge (1989)。</p></section>
+    <section><h2>Primary sources</h2><p>Stefanie Sun, My AI, MAKE MUSIC, 22 May 2023；Suno audio fingerprint policy；中国《互联网信息服务深度合成管理规定》2023-01-10 施行。</p></section>
+    <section><h2>Tools and papers</h2><p>So-VITS-SVC 4.1、Demucs、SVCC 2023 (arXiv 2310.05118)、ROCLING 2019、University of Amsterdam 2025 thesis、arXiv 2607.19688。</p></section>
+  </div>
+</details>
 <div class="chart-zoom" role="dialog" aria-modal="true" aria-label="Enlarged figure" hidden>
   <img alt="">
   <button type="button" aria-label="Close enlarged figure"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
@@ -569,7 +631,7 @@ a:focus-visible { outline: 3px solid #d5845f; outline-offset: 5px; }
   <p>Fast forward to 2023, and AI voice conversion hit Bilibili. We actually tried to run a third test on Suno for this project, and you can see our screenshot on the right. Suno blocked our upload three times using copyright fingerprinting. In the terms of this class, commercial platforms have built a new digital border. That is the cut. Open source tools like So-VITS are how people smuggle voices across it.</p>
 </template>
 <template data-notes="3" data-time="1:40 – 2:30" data-speaker="1">
-  <p>We ended up with three arms. B is the viral cross-singer cover, where we hear the result but do not know the settings. The second arm is the one we did not expect to find. Someone uploaded an AI version of Yu Jian using her own original vocal take. Same song, same singer, same performance, so the model is the only variable. The third arm is ours, a So-VITS model trained on 6.3 minutes of one team member's voice, which we can transpose down to test its range.</p>
+  <p>We ended up with three arms. B is the viral cross-singer cover, where we hear the result but do not know the settings. The second arm is the one we did not expect to find. Someone uploaded an AI version of Yu Jian using her own original vocal take. Same song, same singer, same performance, so the model is the only variable. Commercial tools blocked the copyrighted stems, so our third arm is our own So-VITS model. We trained it on 6.3 minutes of a male teammate's voice, mostly below 226 hertz, and gave it Jay Chou's dry vocal.</p>
 </template>
 <template data-notes="4" data-time="2:30 – 4:00" data-speaker="1">
   <p>First, we looked at timing and pitch. By aligning the audio, we found that the Bilibili track is actually a patchwork. The uploader took Jay Chou's 2005 album vocal, paired it with a different backing track at the same 117.2 BPM, and shifted the pitch up by a flat 210 cents across the whole song. That constant offset is a software knob, not a musical choice.</p>
@@ -579,14 +641,17 @@ a:focus-visible { outline: 3px solid #d5845f; outline-offset: 5px; }
 <template data-notes="5" data-time="4:00 – 4:50" data-speaker="1">
   <p>Two clips, twelve seconds each. Same song, same backing, same original vocal take. One is her, one is the model. We will vote on a separate page, so keep this screen here. (switch to the voting page, collect votes) Back to the slides. Clip 1 is the AI conversion. Most of us cannot reliably tell, and that is the point. The difference is not in the timbre or the song. It is in how steady the pitch is.</p>
 </template>
-<template data-notes="6" data-time="4:50 – 6:40" data-speaker="2">
-  <p>We first thought the AI voice was darker and cleaner. On an identical performance that does not hold. The ratio between harmonic and noise energy does not change significantly, and high frequency brightness does not either. What does change is pitch stability. Frame to frame, her real voice moves slightly and unpredictably. The model smooths that away, by twelve percent in the Bilibili self-conversion and by thirty two percent in our own model, while a pair of different singers shows no such effect. The machine does not add noise. It removes instability. On the right, the second defect. Our model was trained almost entirely below 226 hertz, but this chorus sits around 251. When we transpose it down four and seven semitones the formants move toward the speaker's own range, which is why the low notes sound like him and the high notes do not.</p>
+<template data-notes="6" data-time="4:50 to 5:45" data-speaker="2">
+  <p>We first thought the AI voice was darker and cleaner. On an identical performance we could not reproduce the drop from the wild track. What does change is pitch stability. From frame to frame, her real voice moves slightly. Both controlled comparisons show the model smoothing these movements away. In the wild mix, other processing masks that effect.</p>
 </template>
-<template data-notes="7" data-time="6:40 – 8:00" data-speaker="2">
-  <p>In 1989 a cover meant a new performer took over the whole song. In voice conversion the performance stays frozen to the source and only the timbre is swapped. Along the way the machine adds things nobody asked for. A rigid pitch shift, unnaturally steady pitch, and a timbre that collapses whenever the melody leaves the training range.</p>
+<template data-notes="7" data-time="5:45 to 6:40" data-speaker="2">
+  <p>Here is the tradeoff from the beginning. Suno blocks copyrighted covers. An open source model can work from minutes of audio, but that leaves a narrower range. Our model was trained mostly below 226 hertz, while the chorus sits around 251. Listen to it at the original key, then four and seven semitones down. Bringing those notes back within the training range also moves the first vowel formant closer to our teammate's natural range.</p>
 </template>
-<template data-notes="8" data-time="8:00 – 9:30" data-speaker="2">
-  <p>To wrap up, most debates about AI music ask whether a model sounds too much like a particular singer. What we found is that voice conversion borrows the physical timing and phrasing of the source singer, and smooths away the small instabilities that make a voice sound alive. Everything we played is in this offline page, with the scripts, so anyone can check the numbers. Thank you.</p>
+<template data-notes="8" data-time="6:40 – 8:00" data-speaker="2">
+  <p>In 1989 a cover meant a new performer took over the whole song. In voice conversion the performance stays frozen to the source and only the timbre is swapped. We heard the model smooth the small changes in pitch and heard the timbre break when the melody moved out of the training range.</p>
+</template>
+<template data-notes="9" data-time="8:00 – 9:30" data-speaker="2">
+  <p>Back to Stefanie Sun's response. She asked whether listeners could hear the missing tiny variations. Our measurements show what that can mean. A cover can borrow the original singer's timing and phrasing and lose some of the instabilities in that same performance. The larger question is what happens when the performance can be separated from the voice. Thank you.</p>
 </template>
 <audio id="transport" preload="none" hidden></audio>
 <p id="media-status" class="sr-only" role="status"></p>
@@ -604,6 +669,7 @@ class SlidePresentation {
     this.transport = document.querySelector('#transport');
     this.status = document.querySelector('#media-status');
     this.zoom = this.stage.querySelector('.chart-zoom');
+    this.sources = this.stage.querySelector('.sources-drawer');
     this.notes = [...document.querySelectorAll('template[data-notes]')];
     this.index = -1;
     this.clip = null;
@@ -647,6 +713,11 @@ class SlidePresentation {
       if (key === 'Tab') { event.preventDefault(); this.zoom.querySelector('button').focus(); }
       return;
     }
+    if (!fromNotes && key === 'Escape' && this.sources.open) {
+      this.sources.open = false;
+      this.sources.querySelector('summary').focus();
+      return;
+    }
     if (event.repeat || (key === ' ' && event.target.closest?.('button, summary, a'))) return;
     const index = { ArrowLeft: this.index - 1, ArrowRight: this.index + 1,
       PageUp: this.index - 1, PageDown: this.index + 1,
@@ -664,7 +735,10 @@ class SlidePresentation {
     if (button.classList.contains('reveal-note')) {
       const expanded = button.getAttribute('aria-expanded') === 'true';
       button.setAttribute('aria-expanded', String(!expanded));
+      const listening = button.closest('.listening');
+      listening.classList.toggle('answer-shown', !expanded);
       document.getElementById(button.getAttribute('aria-controls')).setAttribute('aria-hidden', String(expanded));
+      listening.querySelectorAll('.record-identity').forEach((badge) => badge.setAttribute('aria-hidden', String(expanded)));
     }
   }
 
@@ -674,7 +748,7 @@ class SlidePresentation {
     let lastWheel = 0;
     let lastTurn = 0;
     this.stage.addEventListener('pointerdown', (event) => {
-      if (event.pointerType !== 'touch' || event.target.closest('button, summary, a') || !this.zoom.hidden) return;
+      if (event.pointerType !== 'touch' || event.target.closest('button, summary, a, .sources-drawer') || !this.zoom.hidden) return;
       start = { id: event.pointerId, x: event.clientX, y: event.clientY };
       this.stage.setPointerCapture(event.pointerId);
     });
@@ -687,7 +761,7 @@ class SlidePresentation {
     });
     this.stage.addEventListener('pointercancel', () => { start = null; });
     this.stage.addEventListener('wheel', (event) => {
-      if (event.ctrlKey || !this.zoom.hidden) return;
+      if (event.ctrlKey || !this.zoom.hidden || event.target.closest('.sources-drawer')) return;
       const now = performance.now();
       if (now - lastWheel > 150) wheel = 0;
       lastWheel = now;
@@ -707,6 +781,7 @@ class SlidePresentation {
     if (this.slides[this.index]?.contains(document.activeElement)) document.activeElement.blur();
     this.closeChart(false);
     this.stopAudio();
+    this.sources.open = false;
     this.index = bounded;
     this.slides.forEach((slide, i) => {
       const active = i === bounded;
@@ -769,6 +844,7 @@ class SlidePresentation {
     image.alt = original.alt;
     this.slides[this.index].inert = true;
     this.nav.inert = true;
+    this.sources.inert = true;
     this.zoom.hidden = false;
     this.zoom.querySelector('button').focus();
   }
@@ -778,6 +854,7 @@ class SlidePresentation {
     this.zoom.hidden = true;
     this.slides[this.index].inert = false;
     this.nav.inert = false;
+    this.sources.inert = false;
     if (restoreFocus) this.zoomReturn?.focus();
   }
 
@@ -811,7 +888,7 @@ class SlidePresentation {
     if (!this.notesWindow || this.notesWindow.closed) return;
     const doc = this.notesWindow.document;
     const data = this.notes[this.index];
-    doc.getElementById('meta').textContent = 'Screen ' + (this.index + 1) + ' / 8  ·  ' + data.dataset.time + '  ·  Speaker ' + data.dataset.speaker;
+    doc.getElementById('meta').textContent = 'Screen ' + (this.index + 1) + ' / ' + this.slides.length + '  ·  ' + data.dataset.time + '  ·  Speaker ' + data.dataset.speaker;
     doc.getElementById('title').textContent = this.slides[this.index].querySelector('h1, h2').textContent;
     doc.getElementById('script').replaceChildren(doc.importNode(data.content, true));
     this.notesWindow.scrollTo(0, 0);
