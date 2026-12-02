@@ -93,6 +93,8 @@ The [PDF draft](docs/report-draft.pdf) and [its Markdown source](docs/report-dra
 include the three figures and references. The authors' submission details, signed
 declaration and actual listening counts are still pending.
 
+The eight-slide classroom deck is available as an [editable PPTX](slides/ucug2603-layerstrip-deck.pptx) and [a PDF preview](slides/ucug2603-layerstrip-deck.pdf). The PPTX includes speaker notes. The classroom audio is played from the offline comparator.
+
 ## Data policy
 
 This repository is **private** and holds both code and audio. Audio is included so the team

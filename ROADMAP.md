@@ -15,7 +15,7 @@ Design: two layers — wild field (Bilibili) + controlled lab (see docs/plan-v2.
 | 6 | F0, candidate gap waveforms and spectrum figures | Yunuo | 14:00 | ready |
 | 7 | Offline S/B/Y switching, 4 kHz demo and blind vote | Yunuo | 15:00 | ready, with CSV summary script |
 | 8 | Single PDF, cover letter, results and AI declaration | team | 19:00 | draft ready, responses and signature pending |
-| 9 | Slides (8 pages) + 2 min screen recording of the page | team | 20:30 | open |
+| 9 | Slides (8 pages) + 2 min screen recording of the page | team | 20:30 | PPTX and PDF ready, screen recording pending |
 | 10 | Rehearse to 9 min 30 s; send slides to TA Wenqi | team | 22:00 | open |
 
 ## 12-03
