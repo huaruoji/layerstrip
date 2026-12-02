@@ -1,0 +1,40 @@
+{
+  "checkpoint": "G_300.pth",
+  "transposition_semitones": -4,
+  "compared_to_previous_y": {
+    "file": "audio/clips/Y_59_73_minus4.wav",
+    "duration_s": 14.0,
+    "sample_rate": 44100,
+    "peak": 0.286,
+    "envelope_lag_ms": 0,
+    "envelope_r": 0.98,
+    "source_voiced_frac": 0.786,
+    "result_voiced_frac": 0.793,
+    "joint_voiced_frames": 1093,
+    "median_signed_f0_error_cents": 0.4,
+    "median_abs_f0_error_cents": 2.0,
+    "pct_f0_within_50_cents": 99.2
+  },
+  "compared_to_source_s": {
+    "file": "audio/clips/Y_59_73_minus4.wav",
+    "duration_s": 14.0,
+    "sample_rate": 44100,
+    "peak": 0.286,
+    "envelope_lag_ms": 0,
+    "envelope_r": 0.928,
+    "source_voiced_frac": 0.784,
+    "result_voiced_frac": 0.793,
+    "joint_voiced_frames": 1067,
+    "median_signed_f0_error_cents": 0.0,
+    "median_abs_f0_error_cents": 3.1,
+    "pct_f0_within_50_cents": 93.4
+  },
+  "mix": {
+    "file": "audio/listening/Y_minus4_mix.mp3",
+    "duration_s": 14.0,
+    "sample_rate": 44100,
+    "channels": 2,
+    "backing_transposition_semitones": -4,
+    "pcm_peak_before_mp3": 0.98
+  }
+}

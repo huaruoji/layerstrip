@@ -179,15 +179,18 @@ def playback(tracks, clips):
             "highpass": export_highpass(arm, track["audio"], sr),
             "start": round(track["offset"], 6), "gain": clip["gain"], "truth": clip["truth"],
         }
-        if preview := clip.get("pitch_preview"):
-            path = preview["path"]
+        previews = []
+        for preview in clip.get("pitch_previews", []):
+            path = Path(preview["path"])
             audio, rate = sf.read(ROOT / path, dtype="float64")
             if rate != sr or audio.shape != track["audio"].shape or not np.isfinite(audio).all():
                 raise ValueError(f"Pitch preview must match the original clip's format and length: {path}")
-            entry["pitchPreview"] = {
-                "semitones": preview["semitones"], "src": f"../{path}",
-                "highpass": export_highpass(f"{arm}_preview", audio, rate),
-            }
+            previews.append({
+                "semitones": preview["semitones"], "src": f"../{path.as_posix()}",
+                "highpass": export_highpass(path.stem, audio, rate),
+            })
+        if previews:
+            entry["pitchPreviews"] = previews
         public.append(entry)
     page = ROOT / "web/index.html"
     opening = '<script type="application/json" id="classroom-clips">'

@@ -55,7 +55,7 @@ The 1989 Cantonese/Mandarin covers of *Yuuyake no Uta* remain as the **historica
 
 Open [web/index.html](web/index.html) from a local checkout. Switch S/B/Y on the
 same source clock, toggle the 4 kHz high-pass, or open the three figures. Select Y to
-switch between the original pitch and a 7-semitone-lower preview. The separate blind
+switch among the original pitch and previews lowered by 4 or 7 semitones. The separate blind
 mode shuffles the three original excerpts, reveals their labels after the final
 answer and exports an anonymous session CSV. Keep the audio, figures and web folders
 together. [Classroom runbook](docs/classroom-runbook.md)

@@ -14,15 +14,20 @@ The full conversion, trained checkpoints, derived training data and detailed run
 
 ## Pitch preview
 
-Select **Y · Voice conversion → Y pitch** in the [offline comparator](../web/index.html) to hear the original pitch or the 7-semitone-lower render at the same position in the phrase. The classroom figures and blind test use the original-pitch Y.
+Select **Y · Voice conversion → Y pitch** in the [offline comparator](../web/index.html) to switch among the original pitch and versions lowered by 4 or 7 semitones at the same position in the phrase. The classroom figures and blind test use the original-pitch Y.
 
 During inference, So-VITS-SVC multiplies the source F0 by `2 ** (semitones / 12)`. On the workstation, from `svc-setup/`, use the same checkpoint and change the signed integer passed to `--semitones`.
 
 ```sh
-ROCR_VISIBLE_DEVICES=1 .venv/bin/python render_self_voice.py --step 300 --semitones=-7
+ROCR_VISIBLE_DEVICES=1 .venv/bin/python render_self_voice.py --step 300 --semitones=-4
 ```
 
-The lower render uses the same 14-second input and checkpoint. Across 1,093 jointly voiced frames with the original Y, it is 699.4 cents lower in the median. The best energy-envelope lag is 0 ms on a 10 ms grid. The backing in the mixed preview is also shifted down seven semitones. [Dry WAV](../audio/clips/Y_59_73_minus7.wav) · [Mixed MP3](../audio/listening/Y_minus7_mix.mp3) · [Quality check](../results/y_pitch_minus7.json)
+Both previews use the same 14-second input and checkpoint. The mixes apply the same pitch shift to the backing. The measured shifts below are medians over 1,093 jointly voiced frames against the original Y. The best energy-envelope lag for both is 0 ms on a 10 ms grid.
+
+| Requested shift | Measured shift | Files |
+| --- | ---: | --- |
+| −4 semitones | −399.6 cents | [Dry WAV](../audio/clips/Y_59_73_minus4.wav) · [Mixed MP3](../audio/listening/Y_minus4_mix.mp3) · [Quality check](../results/y_pitch_minus4.json) |
+| −7 semitones | −699.4 cents | [Dry WAV](../audio/clips/Y_59_73_minus7.wav) · [Mixed MP3](../audio/listening/Y_minus7_mix.mp3) · [Quality check](../results/y_pitch_minus7.json) |
 
 ## Reproduce the S/Y measurement
 

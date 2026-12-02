@@ -54,11 +54,18 @@
     "start": 0,
     "gain": 1,
     "truth": "Project vocalist timbre (So-VITS-SVC)",
-    "pitchPreview": {
-      "semitones": -7,
-      "src": "../audio/clips/Y_59_73_minus7.wav",
-      "highpass": "../audio/listening/Y_preview_highpass.wav"
-    }
+    "pitchPreviews": [
+      {
+        "semitones": -4,
+        "src": "../audio/clips/Y_59_73_minus4.wav",
+        "highpass": "../audio/listening/Y_59_73_minus4_highpass.wav"
+      },
+      {
+        "semitones": -7,
+        "src": "../audio/clips/Y_59_73_minus7.wav",
+        "highpass": "../audio/listening/Y_59_73_minus7_highpass.wav"
+      }
+    ]
   }
 ]
 </script>
@@ -107,7 +114,7 @@ function showCompare(){
     '<p id="audio-status" class="status" role="status"></p>' +
     '<div class="row"><label><input type="checkbox" id="highpass"> 4 kHz high-pass</label></div>' +
     '<div class="row" id="pitch-row" hidden><label for="pitch">Y pitch</label>' +
-    '<select id="pitch"><option value="original">Original</option><option value="preview"></option></select>' +
+    '<select id="pitch"><option value="original">Original</option></select>' +
     '<small>Figures and blind test use Y at its original pitch.</small></div>' +
     '<details><summary>Pitch contour</summary>' +
     '<img src="../figures/layer_pitch.svg" alt="Fundamental frequency over time for the aligned clips. B is shown two semitones lower."></details>' +
@@ -122,6 +129,11 @@ function showCompare(){
   var filter = document.getElementById("highpass");
   var pitch = document.getElementById("pitch");
   var pitchRow = document.getElementById("pitch-row");
+  var pitchFormat = new Intl.NumberFormat("en", {signDisplay:"always"});
+  var y = CLIPS.find(function(clip){ return clip.id === "Y"; });
+  (y.pitchPreviews || []).forEach(function(take){
+    pitch.add(new Option(pitchFormat.format(take.semitones) + " semitones", String(take.semitones)));
+  });
   var buttons = ["source", "field", "converted"].map(function(id){
     return document.getElementById(id);
   });
@@ -132,8 +144,8 @@ function showCompare(){
 
   function select(index){
     var clip = CLIPS[index];
-    var preview = clip.pitchPreview;
-    var version = preview && pitch.value === "preview" ? preview : clip;
+    var previews = clip.pitchPreviews || [];
+    var version = previews.find(function(take){ return String(take.semitones) === pitch.value; }) || clip;
     var path = filter.checked ? version.highpass : version.src;
     if(index === selected && path === selectedPath) return;
     if(selected !== undefined && audio.readyState >= HTMLMediaElement.HAVE_METADATA){
@@ -142,10 +154,7 @@ function showCompare(){
     }
     selected = index;
     selectedPath = path;
-    pitchRow.hidden = !preview;
-    if(preview){
-      pitch.options[1].textContent = new Intl.NumberFormat("en", {signDisplay:"always"}).format(preview.semitones) + " semitones";
-    }
+    pitchRow.hidden = previews.length === 0;
     buttons.forEach(function(button, i){
       button.classList.toggle("sel", i === index);
       button.setAttribute("aria-pressed", i === index);
