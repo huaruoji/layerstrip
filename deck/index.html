@@ -289,6 +289,9 @@ a:focus-visible { outline: 3px solid #d5845f; outline-offset: 5px; }
 .poll h3 { max-width: 1420px; margin: 0 auto; font: 400 44px/1.13 var(--display); letter-spacing: -.027em; text-align: center; }
 .poll h3 span { display: block; margin-top: 5px; }
 .listen-pair { display: flex; justify-content: center; gap: 116px; margin-top: 41px; }
+.listening-album { position: absolute; top: 204px; left: 0; width: 286px; text-align: center; }
+.listening-album img { display: block; width: 225px; height: auto; margin-inline: auto; border: 5px solid var(--paper); transform: rotate(-7deg); box-shadow: 0 13px 29px #0b1f18a8; }
+.listening-album figcaption { margin-top: 22px; color: var(--mint); font: 400 19px/1.2 var(--body); white-space: nowrap; }
 .record-card { position: relative; isolation: isolate; width: 480px; height: 405px; border: 2px solid #aac9b366; background: #123026; box-shadow: 0 13px 30px #0b1f1880; transition: transform .5s cubic-bezier(.2,.8,.3,1), background .42s ease, border-color .42s ease, box-shadow .42s ease; }
 .record-card::before { position: absolute; z-index: -1; inset: 4px; content: ''; background: repeating-radial-gradient(circle at 50% 40%, transparent 0 12px, #c8e2cf23 13px 14px, transparent 15px 22px); mask-image: radial-gradient(circle at 50% 40%, #000 25%, #0009 62%, transparent 88%); }
 .listening .hero-play, .listening .hero-play:hover, .listening .hero-play[aria-pressed='true'] { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; height: 100%; padding: 40px 0 57px; color: var(--paper); background: transparent; border: 0; }
@@ -512,6 +515,10 @@ a:focus-visible { outline: 3px solid #d5845f; outline-offset: 5px; }
   <header class="head reveal"><h2 id="title-5">Blind Listening Check on Yu Jian</h2></header>
   <div class="poll reveal" style="--delay:65ms">
     <h3>Same song, same backing track, same 2003 vocal take. <span>Which clip was converted by AI?</span></h3>
+    <figure class="listening-album">
+      <img src="assets/stefanie_moment_album.jpg" width="600" height="539" alt="" draggable="false">
+      <figcaption>Stefanie Sun, The Moment (2003)</figcaption>
+    </figure>
     <div class="listen-pair">
       <article class="record-card record-ai">
         <button type="button" class="audio-button hero-play" data-audio="assets/s5_yujian_ai_12s.wav" aria-pressed="false"><span class="play-symbol" aria-hidden="true"></span><span class="track-label">[ Play Clip 1, 12 sec ]</span><span class="clip-wave" aria-hidden="true"><svg viewBox="0 0 328 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 32v8 M8 33v6 M14 29v14 M20 26v20 M26 28v16 M32 22v28 M38 19v34 M44 12v48 M50 22v28 M56 24v24 M62 21v30 M68 28v16 M74 31v10 M80 22v28 M86 16v40 M92 6v60 M98 14v44 M104 17v38 M110 12v48 M116 21v30 M122 18v36 M128 25v22 M134 25v22 M140 32v8 M146 31v10 M152 22v28 M158 16v40 M164 4v64 M170 10v52 M176 24v24 M182 18v36 M188 24v24 M194 13v46 M200 11v50 M206 20v32 M212 28v16 M218 24v24 M224 20v32 M230 25v22 M236 32v8 M242 27v18 M248 22v28 M254 16v40 M260 20v32 M266 13v46 M272 11v50 M278 7v58 M284 16v40 M290 24v24 M296 21v30 M302 18v36 M308 24v24 M314 26v20 M320 29v14 M326 32v8"/></svg></span></button>
