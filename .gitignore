@@ -4,6 +4,3 @@ out/
 work/
 .DS_Store
 .ipynb_checkpoints/
-slides/preview*.png
-slides/preview.pdf
-slides/assets/*_raw.png
