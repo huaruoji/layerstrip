@@ -1,0 +1,30 @@
+{
+ "key_shift": {
+  "rotation_semitones": 10,
+  "r": 0.8718165010019949
+ },
+ "B_vs_S": {
+  "tag": "B vs S",
+  "n": 12,
+  "jitter_real": 22.45798449721609,
+  "jitter_conv": 20.264961417420793,
+  "jitter_delta_pct": -9.765003979173398,
+  "jitter_p": 0.6220703125,
+  "glide_real": 20.65565230585638,
+  "glide_conv": 20.524365407155504,
+  "glide_delta_pct": -0.6355979310498552,
+  "glide_p": 0.4697265625
+ },
+ "Y_vs_S": {
+  "tag": "Y vs S",
+  "n": 12,
+  "jitter_real": 15.651210873240565,
+  "jitter_conv": 10.602479062682335,
+  "jitter_delta_pct": -32.257771308865486,
+  "jitter_p": 0.00634765625,
+  "glide_real": 10.523440195801827,
+  "glide_conv": 9.968599232966707,
+  "glide_delta_pct": -5.272429476593274,
+  "glide_p": 0.51025390625
+ }
+}

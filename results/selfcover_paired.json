@@ -1,0 +1,58 @@
+{
+ "hnr": {
+  "n": 14,
+  "real_median": 20.9897901118918,
+  "ai_median": 21.371263454042754,
+  "median_delta_pct": 1.562263206178247,
+  "p_wilcoxon": 0.067626953125
+ },
+ "hi4_8k": {
+  "n": 14,
+  "real_median": 0.13649151607119592,
+  "ai_median": 0.14536051510513984,
+  "median_delta_pct": 7.682899147768975,
+  "p_wilcoxon": 0.067626953125
+ },
+ "env_motion": {
+  "n": 14,
+  "real_median": 4.213458213536022,
+  "ai_median": 3.9028506251930337,
+  "median_delta_pct": -7.078060448586393,
+  "p_wilcoxon": 0.42626953125
+ },
+ "vibrato_rate": {
+  "n": 14,
+  "real_median": 7.0570054945054945,
+  "ai_median": 7.6923076923076925,
+  "median_delta_pct": 0.0,
+  "p_wilcoxon": 0.2845026979112075
+ },
+ "vibrato_depth": {
+  "n": 14,
+  "real_median": 53.01964069336897,
+  "ai_median": 51.99591384564264,
+  "median_delta_pct": -5.914035260977234,
+  "p_wilcoxon": 0.118896484375
+ },
+ "jitter": {
+  "n": 14,
+  "real_median": 15.00656197385418,
+  "ai_median": 12.689383462921043,
+  "median_delta_pct": -12.098197911339172,
+  "p_wilcoxon": 0.0030517578125
+ },
+ "glide": {
+  "n": 14,
+  "real_median": 11.143471762179818,
+  "ai_median": 9.192724049507824,
+  "median_delta_pct": -16.857861937888067,
+  "p_wilcoxon": 0.000244140625
+ },
+ "breath_db": {
+  "n": 14,
+  "real_median": -20.56967207235433,
+  "ai_median": -19.05329894843606,
+  "median_delta_pct": 6.9345705372305115,
+  "p_wilcoxon": 0.153076171875
+ }
+}
