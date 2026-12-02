@@ -1,128 +1,57 @@
-# layerstrip — Who breathes in an AI cover?
+# layerstrip — Splitting Voice from Performance in East Asian AI Covers
 
 Course project for **UCUG2603 East Asian Popular Music** (HKUST(GZ), 2026-27 Fall).
-Final Project, 25% of the grade. Presentation: 3 December 2026.
+Final Project, 25% of the grade. Presentation 3 December 2026.
+
+Team: **Yunuo Wang, Siming Huang**.
 
 ## The question
 
-**When "AI Sun Yanzi" sings Jay Chou's *Fa Ru Xue*, whose breath is in the phrase?**
+**When AI Stefanie Sun sings Jay Chou's *Hair Like Snow*, which parts of the singing still belong to Jay Chou, which parts belong to her, and which parts belong to the machine?**
 
-Human covers can make a new recording of a shared composition. Voice conversion can
-reuse the phrasing and pitch trajectory of a specific recording while changing how
-the voice sounds. We test how closely the timing and pitch survive on one Bilibili
-cover and a controlled conversion with a known source. The blind test asks which
-identity and cue the listener reports.
+We answer it with three arms and one measurement per layer.
 
-## Why it is a course project, not a music-tech demo
+## Three arms
 
-- **W07** — in East Asian pop the cover is not a copy; it is how songs travelled and often
-  where authorship happened. This project studies the newest cover format.
-- **W04** — generation loss: each cassette dub loses a layer. A voice model does the
-  opposite: it converges to the average and *adds* a body that never breathed.
-- **W10** — nobody performed Asianness; a clock did, and the audience supplied the rest.
-  Same mechanism, one layer down: nobody sings here; a timbre does.
-- **W04 discussion prompt** — *A song can be banned. Can a sound be?* Since 2023 the
-  answer has been institutionalised: synthetic sound is labelled, and a voice is a
-  personality right (Beijing Internet Court, 23 April 2024).
+| Arm | Material | What it isolates |
+|---|---|---|
+| **B** | Bilibili AI Stefanie Sun covering *Hair Like Snow* (BV1yv4y1H7wz, 3.84M views) | performance mismatch across singers |
+| **Yu Jian** | Bilibili AI Stefanie Sun covering her own 2003 vocal (BV1hL411Y7Uq, 292K views) | the model alone, since song, singer and take are identical |
+| **Y** | our own So-VITS model, trained on 6.3 minutes of a male teammate's voice, fed Jay Chou's dry vocal | a white box we can transpose and re-measure |
 
-## Method
+## What we found
 
-The classroom set uses three 14-second vocal excerpts, with B representing online
-circulation and Y a controlled conversion of the same S excerpt.
+1. **The cover is a patchwork.** Its vocal locks onto Jay Chou's 2005 album take (r = 0.87) while the uploader pairs it with a remade backing at the same 117.2 BPM. It is a cut edit, 100.1 s shorter than the original.
+2. **Pitch and timing are inherited, not re-performed.** Our model Y tracks Jay Chou's pitch curve within 3 cents (r = 0.938); the wild cover sits a constant 210 ± 10 cents above the source across 11 windows, a fixed software setting rather than a musical choice.
+3. **The machine’s stable signature is steadier pitch, not darker timbre.** On the identical-performance Yu Jian pair, frame-to-frame pitch jitter drops 12.1% (p = 0.003) and 32.3% in our clean model Y (p = 0.006), while brightness and harmonic-to-noise ratio show no significant change (p = 0.068).
+4. **Out-of-range conversion breaks the timbre.** Training data sits mostly below 226 Hz while the chorus centres near 251 Hz; shifting the model down 4 and 7 semitones returns F0 to the training range and moves the first vowel formant from 383 Hz to 351 Hz, closer to the speaker's own 270-290 Hz.
 
-| Arm | Object | Body time (breaths, timing) | Timbre | Role |
-|---|---|---|---|---|
-| S | Jay Chou, *Fa Ru Xue* | Jay Chou | Jay Chou | baseline |
-| B | AI Sun Yanzi (Bilibili BV1yv4y1H7wz) | Studio match in two windows | Labeled AI Sun Yanzi | wild field |
-| Y | So-VITS-SVC conversion of the same 14-second S vocal | **Jay Chou** (source conditioning) | Model fine-tuned on the lead's recordings | controlled arm |
-
-The two longer Bilibili windows align to different parts of the studio recording. The
-fixed-axis pYIN correlations are **0.888** and **0.791** on MIDI pitch. On the classroom
-excerpt, the median B–S pitch shift is **+2.01 semitones**, while Y differs from S by a
-median absolute **3.0 cents**. [Long windows](results/source_windows.json) ·
-[Classroom metrics](results/classroom_layers.json) · [2007 live candidate comparison](docs/live-2007.md)
-
-The 1989 Cantonese/Mandarin covers of *Yuuyake no Uta* remain as the **historical chapter**
-(W07), not as a measured arm: a different song cannot be compared acoustically (r = 0.017).
-
-| Layer | Classroom figure |
-|---|---|
-| Timing | [Waveforms and candidate unvoiced gaps on the source clock](figures/layer_timing.svg) |
-| Pitch | [Fixed-axis F0 contours](figures/layer_pitch.svg) |
-| Timbre | [4–8 kHz power share, spectral flatness and harmonicity](figures/layer_timbre.svg) |
-
-## Listen and compare
-
-Open [web/index.html](web/index.html) from a local checkout. Switch S/B/Y on the
-same source clock, toggle the 4 kHz high-pass, or open the three figures. Select Y to
-switch among the original pitch and previews lowered by 4 or 7 semitones. The separate blind
-mode shuffles the three original excerpts, reveals their labels after the final
-answer and exports an anonymous session CSV. Keep the audio, figures and web folders
-together. [Classroom runbook](docs/classroom-runbook.md)
-
-The [Y arm notes](docs/own-voice-svc.md) record the source excerpt, model settings and
-how to regenerate the S/Y plot and metrics from the WAVs in this repository.
-
-## Repository map
+## Repository layout
 
 ```
-analysis/     feature extraction and comparison
-  strip.py    one audio file -> timing / pitch / timbre features (JSON)
-  compare.py  two files -> alignment, F0 correlation, figure
-web/          single-file listening comparator and blind-test form
-docs/         proposal, method notes, division of labour, AI tool log
-figures/      generated figures (committed)
-audio/        private team reference takes and classroom excerpts
-scripts/      helper scripts (audio fetch, export)
+deck/            final nine-screen HTML presentation, static PDF, Sources drawer, vote page
+audio/raw/       the full takes used for analysis (short excerpts only, never redistributed)
+audio/deck/      the ten clips embedded in the presentation, all at -20 dBFS RMS
+voice/           the teammate's own recordings used to train arm Y
+analysis/        measurement scripts (pitch, timing, timbre, jitter, range)
+results/         every number quoted above, as JSON
+figures/         figures used in the presentation and the report
+docs/            method notes, findings, the AI tool log, and the spoken script
+web/             the interactive comparator used during the talk
 ```
 
-## Reproduce and prepare the submission
+## Key documents
 
-```sh
-uv venv -p 3.11 .venv
-. .venv/bin/activate
-uv pip install -r requirements.txt
-python analysis/classroom_report.py
-# After collecting complete listening sessions
-python scripts/summarize_listening.py out/listening/*.csv --out out/listening-summary.json
-# With Pandoc and Google Chrome installed
-bash scripts/build_report.sh
-```
+- `docs/ai-ness-revised.md` — the paired statistical result that replaced our first hypothesis
+- `docs/selfcover-comparison.md` — the three-way comparison and why brightness is inconclusive
+- `docs/pitch-shift-analysis.md` — evidence that the -4/-7 clips are model transpositions, not audio pitch shifts
+- `docs/ai-tool-log.md` — every AI tool used, by whom, and for what
+- `presentation/final/SCRIPT-v5.md` — the spoken script, 862 words, about 7 min 50 s of speech
 
-[report.ipynb](report.ipynb) reruns the classroom analysis from the packaged WAVs.
-The [PDF draft](docs/report-draft.pdf) and [its Markdown source](docs/report-draft.md)
-include the three figures and references. The authors' submission details, signed
-declaration and actual listening counts are still pending.
+## Audio and data policy
 
-The eight-slide classroom deck is available as an [editable PPTX](slides/ucug2603-layerstrip-deck.pptx) and [a PDF preview](slides/ucug2603-layerstrip-deck.pdf). The PPTX includes speaker notes. The classroom audio is played from the offline comparator.
+Short excerpts only, with track and timestamps cited in the report. The repository is private; full takes are never redistributed. AI-generated audio used in the project is declared in the tool log.
 
-## Data policy
+## AI declaration
 
-This repository is **private** and holds both code and audio. Audio is included so the team
-can work from the same files:
-
-- `audio/raw/` — the three full takes (source, human reference, AI cover), as fetched
-- `audio/clips/` — the 14-second S, B and Y classroom excerpts, including the S/Y control
-- `work/` — regenerable derived audio (demucs stems, ~140 MB), **not** committed
-
-`data/manifest.json` records track, version, timestamps and source URL for each take.
-Short excerpts are used for analysis and classroom demonstration only, with timestamps
-cited in the submitted report. AI-generated audio in the project is declared in
-`docs/ai-tool-log.md`.
-
-Full tracks are not redistributed outside the team; the repo stays private for that reason.
-Access for the course instructor/TA is granted by invite on request.
-
-## AI use
-
-Generative tools are used as instruments and as analysis helpers. Every use is recorded
-in ```docs/ai-tool-log.md```. Submitted text is written by the team.
-
-## Team
-
-- Yunuo Wang (lead) — measurement pipeline, web comparator, analysis
-- (teammates to be added)
-
-## Status
-
-See ```ROADMAP.md```. Work in progress; figures and results appear as they land.
+We did knowingly use generative AI tools in preparing this project. So-VITS-SVC produced arm Y, and language models helped with code, measurement review and slide scaffolding. All analysis decisions, measurements and final wording were checked by the team. Full detail in `docs/ai-tool-log.md`.

@@ -623,35 +623,64 @@ a:focus-visible { outline: 3px solid #d5845f; outline-offset: 5px; }
 </div>
 
 <!-- Templates never render in the presentation window. N opens the private view. -->
-<template data-notes="1" data-time="0:00 – 0:40" data-speaker="1">
-  <p>We start with the same line sung twice. First the 2023 Bilibili upload tagged as AI Stefanie Sun. (play 10 s) Now Jay Chou's 2005 album track. (play 10 s) Stefanie Sun never recorded this song and Jay Chou does not sound like that. So the question is simple. In an AI cover like this, which parts of the singing still belong to the original performer, and which parts were replaced.</p>
+<template data-notes="1" data-time="0:00 - 1:04" data-speaker="1">
+  <p>Hi everyone. I am Yunuo, and this is Siming. For our final project, we built an acoustic audit and interactive web tool to test how AI voice conversion works in East Asian pop. Let us start with two clips from Hair Like Snow. First, the 2023 AI Stefanie Sun cover on Bilibili.</p>
+  <p><em>(play AI Cover about 10 seconds)</em></p>
+  <p>Now, Jay Chou's 2005 original.</p>
+  <p><em>(play Original about 10 seconds)</em></p>
+  <p>That AI video got 3.84 million views, yet Stefanie Sun never recorded it. Today we measure how the model splits voice from performance.</p>
 </template>
-<template data-notes="2" data-time="0:40 – 1:40" data-speaker="1">
-  <p>In East Asian pop, covering a song is nothing new. Back in 1989, Priscilla Chan took Masahiko Kondo's melody and turned it into Qian Qian Que Ge. That meant a new language, a new arrangement, and a completely new performance.</p>
-  <p>Fast forward to 2023, and AI voice conversion hit Bilibili. We actually tried to run a third test on Suno for this project, and you can see our screenshot on the right. Suno blocked our upload three times using copyright fingerprinting. In the terms of this class, commercial platforms have built a new digital border. That is the cut. Open source tools like So-VITS are how people smuggle voices across it.</p>
+<template data-notes="2" data-time="1:04 - 1:53" data-speaker="1">
+  <p>Covers have always shaped East Asian pop. Starting on the left, in 1989, Priscilla Chan covered Masahiko Kondo in Qian Qian Que Ge. She brought new lyrics, a new arrangement, and her own performance.</p>
+  <p>In the center, by 2023, AI Stefanie Sun went viral, and she replied in her essay My AI.</p>
+  <p>On the right is our own upload attempt on Suno. Its copyright filter blocked us. Commercial platforms built a border. Open source tools like So-VITS bypass that wall by splitting timbre from the track.</p>
 </template>
-<template data-notes="3" data-time="1:40 – 2:30" data-speaker="1">
-  <p>We ended up with three arms. B is the viral cross-singer cover, where we hear the result but do not know the settings. The second arm is the one we did not expect to find. Someone uploaded an AI version of Yu Jian using her own original vocal take. Same song, same singer, same performance, so the model is the only variable. Commercial tools blocked the copyrighted stems, so our third arm is our own So-VITS model. We trained it on 6.3 minutes of a male teammate's voice, mostly below 226 hertz, and gave it Jay Chou's dry vocal.</p>
+<template data-notes="3" data-time="1:53 - 2:47" data-speaker="1">
+  <p>On the left is our Bilibili search. AI Stefanie Sun singing her own hits like Yu Jian gives only a handful of uploads. Covering other artists runs into the hundreds. Listeners want the mismatch.</p>
+  <p>To test this, we used three arms on the right. First, the viral Hair Like Snow cover, called B. Second, that rare AI cover of her own 2003 hit Yu Jian. Same song and same singer isolate the model. Third, our white box model Y. We trained So-VITS on 6.3 minutes of a male teammate's voice and fed it Jay Chou's dry vocal.</p>
 </template>
-<template data-notes="4" data-time="2:30 – 4:00" data-speaker="1">
-  <p>First, we looked at timing and pitch. By aligning the audio, we found that the Bilibili track is actually a patchwork. The uploader took Jay Chou's 2005 album vocal, paired it with a different backing track at the same 117.2 BPM, and shifted the pitch up by a flat 210 cents across the whole song. That constant offset is a software knob, not a musical choice.</p>
-  <p>You can see the same thing in our controlled model Y on the left chart. Even though the voice belongs to our team member, the pitch curve stays locked onto Jay Chou with a median error of just 3 cents. Every slide, vibrato, and pause still belongs to Jay Chou.</p>
-  <p>Two independent measures agree on the same shift, pitch tracking and chroma.</p>
+<template data-notes="4" data-time="2:47 - 4:01" data-speaker="1">
+  <p>Next, we measured timing and pitch. In the pitch chart on the left, dark green is Jay Chou, red is AI Stefanie Sun, and the dashed line is our model Y. All three curves sit right on top of each other. Model Y tracks Jay Chou within 3 cents.</p>
+  <p>Beside it on the right, B stays a flat 210 cents above Jay Chou across 11 windows. That is a fixed two semitone software shift, not a musical choice.</p>
+  <p>Let us hear the dry vocals. First Jay Chou, then AI Stefanie Sun, then Y.</p>
+  <p><em>(play S, then B, then Y, about 6 seconds each)</em></p>
+  <p>Every slide and pause belongs to Jay Chou. Now Siming will test your ears.</p>
 </template>
-<template data-notes="5" data-time="4:00 – 4:50" data-speaker="1">
-  <p>Two clips, twelve seconds each. Same song, same backing, same original vocal take. One is her, one is the model. We will vote on a separate page, so keep this screen here. (switch to the voting page, collect votes) Back to the slides. Clip 1 is the AI conversion. Most of us cannot reliably tell, and that is the point. The difference is not in the timbre or the song. It is in how steady the pitch is.</p>
+<template data-notes="5" data-time="4:01 - 5:20" data-speaker="2">
+  <p>Thanks Yunuo. Let us try a quick blind listening test on Stefanie Sun's 2003 hit Yu Jian. Both 12 second clips share the exact same song, backing track, and vocal take. Only one went through an AI model. Here is Clip 1.</p>
+  <p><em>(play Clip 1, full 12 seconds)</em></p>
+  <p>Now here is Clip 2.</p>
+  <p><em>(play Clip 2, full 12 seconds)</em></p>
+  <p>Quick show of hands. Who thinks Clip 1 is AI?</p>
+  <p><em>(pause 3 seconds)</em></p>
+  <p>Who thinks Clip 2 is AI?</p>
+  <p><em>(pause 3 seconds)</em></p>
+  <p>Let us reveal the answer.</p>
+  <p><em>(click Reveal, pause 2 seconds)</em></p>
+  <p>Even when singer and song match, something subtle changed. Let us see what the numbers show.</p>
 </template>
-<template data-notes="6" data-time="4:50 to 5:45" data-speaker="2">
-  <p>We first thought the AI voice was darker and cleaner. On an identical performance we could not reproduce the drop from the wild track. What does change is pitch stability. From frame to frame, her real voice moves slightly. Both controlled comparisons show the model smoothing these movements away. In the wild mix, other processing masks that effect.</p>
+<template data-notes="6" data-time="5:20 - 6:21" data-speaker="2">
+  <p>At first, we thought AI made vocals darker or cleaner. Across 14 paired windows on Yu Jian, brightness and noise ratios showed no significant shift, with p at 0.068. Recording and mixing heavily affect those numbers.</p>
+  <p>What really changes appears on the left. We measured pitch micro jitter, the tiny frame to frame shifts in a human voice. Notice how almost every red AI dot sits below the dark green real recording.</p>
+  <p>On the right bar chart, jitter drops by 12.1 percent on Yu Jian, and by 32.3 percent in our clean model Y. Processing noise hides this in wild track B, yet in clean pairs, the model consistently removes tiny human instability.</p>
 </template>
-<template data-notes="7" data-time="5:45 to 6:40" data-speaker="2">
-  <p>Here is the tradeoff from the beginning. Suno blocks copyrighted covers. An open source model can work from minutes of audio, but that leaves a narrower range. Our model was trained mostly below 226 hertz, while the chorus sits around 251. Listen to it at the original key, then four and seven semitones down. Bringing those notes back within the training range also moves the first vowel formant closer to our teammate's natural range.</p>
+<template data-notes="7" data-time="6:21 - 7:36" data-speaker="2">
+  <p>Next, why do high notes break in open source voice conversion? Large models like Suno train on massive datasets, so they sing high notes smoothly, yet they block copyrighted covers. So-VITS bypasses that wall with just minutes of audio, and the price is range breakdown.</p>
+  <p>In the density plot on the left, grey is our male teammate's training voice, mostly below 226 Hertz. Red is Jay Chou's chorus around 251 Hertz. Up there, the model runs out of training examples.</p>
+  <p>Listen as we shift our model down. First the original key, then minus 4, then minus 7 semitones.</p>
+  <p><em>(play Y0, Y minus 4, Y minus 7, about 5 seconds each)</em></p>
+  <p>Once the pitch enters the grey zone, his natural timbre comes back.</p>
 </template>
-<template data-notes="8" data-time="6:40 – 8:00" data-speaker="2">
-  <p>In 1989 a cover meant a new performer took over the whole song. In voice conversion the performance stays frozen to the source and only the timbre is swapped. We heard the model smooth the small changes in pitch and heard the timbre break when the melody moved out of the training range.</p>
+<template data-notes="8" data-time="7:36 - 8:19" data-speaker="2">
+  <p>Returning to our course question. What did the machine add that nobody asked for?</p>
+  <p>Compare these two cards. On the left, a 1989 human cover like Qian Qian Que Ge replaces the lyrics, arrangement, and performer. The new singer owns the timing, and the studio adds analog color.</p>
+  <p>On the right, voice conversion swaps only the timbre layer. The original singer keeps the timing. Meanwhile, the machine adds smoothed pitch jitter and out of range timbre breaks.</p>
 </template>
-<template data-notes="9" data-time="8:00 – 9:30" data-speaker="2">
-  <p>Back to Stefanie Sun's response. She asked whether listeners could hear the missing tiny variations. Our measurements show what that can mean. A cover can borrow the original singer's timing and phrasing and lose some of the instabilities in that same performance. The larger question is what happens when the performance can be separated from the voice. Thank you.</p>
+<template data-notes="9" data-time="8:19 - 9:16" data-speaker="2">
+  <p>To wrap up, we come back to Stefanie Sun's 2023 blog quote on the left. She wrote that listeners might still tell the difference, saying the AI has no emotion and no tiny variations.</p>
+  <p>What she intuited shows up directly in our measurements. Voice conversion borrows the physical timing of the original singer while smoothing away those tiny vocal variations.</p>
+  <p>Public debates usually ask if AI sounds like a celebrity. Our audit points to a deeper shift. Voice conversion detaches a singer's performance from their own voice.</p>
+  <p>Our web tool and scripts are in the submission package. Thank you, and we welcome your questions.</p>
 </template>
 <audio id="transport" preload="none" hidden></audio>
 <p id="media-status" class="sr-only" role="status"></p>
