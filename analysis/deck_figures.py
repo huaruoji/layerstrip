@@ -81,27 +81,27 @@ def fig_transposition():
 
 
 def fig_coverage():
-    train = []
+    reference = []
     for fn in sorted(os.listdir("voice/raw")):
         if fn.endswith(".m4a"):
-            train.append(f0("voice/raw/" + fn))
-    train = np.concatenate(train)
+            reference.append(f0("voice/raw/" + fn))
+    reference = np.concatenate(reference)
     y = f0("audio/clips/Y_59_73.wav")
-    train = train[(train > 60) & (train < 420)]; y = y[(y > 60) & (y < 420)]
+    reference = reference[(reference > 60) & (reference < 420)]; y = y[(y > 60) & (y < 420)]
     fig, ax = plt.subplots(figsize=(7.4, 3.6), dpi=220)
     fig.patch.set_alpha(0); ax.set_facecolor("none")
     bins = np.arange(60, 420, 8)
-    ax.hist(train, bins=bins, density=True, color=GREEN, alpha=0.55, label="Training data (10 takes)")
-    ax.hist(y, bins=bins, density=True, color=RUST, alpha=0.55, label="Y output")
-    ax.axvline(np.percentile(train, 99), color=GREEN, ls="--", lw=1.0)
-    ax.text(np.percentile(train, 99) - 6, ax.get_ylim()[1] * 0.9, "training p99 = %.0f Hz" % np.percentile(train, 99),
+    ax.hist(reference, bins=bins, density=True, color=GREEN, alpha=0.55, label="Speaker reference (10 takes)")
+    ax.hist(y, bins=bins, density=True, color=RUST, alpha=0.55, label="Y, original key")
+    ax.axvline(np.percentile(reference, 99), color=GREEN, ls="--", lw=1.0)
+    ax.text(np.percentile(reference, 99) - 6, ax.get_ylim()[1] * 0.9, "reference p99 = %.0f Hz" % np.percentile(reference, 99),
             fontsize=7.4, color=GREEN, ha="right")
     ax.axvline(np.median(y), color=RUST, ls="--", lw=1.0)
     ax.text(np.median(y) + 4, ax.get_ylim()[1] * 0.75, "Y median = %.0f Hz" % np.median(y),
             fontsize=7.4, color=RUST)
     ax.set_xlabel("Fundamental frequency (Hz)", fontsize=9, color=MUTED)
     ax.set_ylabel("Density", fontsize=9, color=MUTED)
-    ax.set_title("Output sits outside the training range", fontsize=10, color=INK, loc="left", pad=10)
+    ax.set_title("Y sits above most reference pitches", fontsize=10, color=INK, loc="left", pad=10)
     ax.legend(frameon=False, fontsize=7.6, loc="upper right")
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
