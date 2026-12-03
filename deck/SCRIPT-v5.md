@@ -12,7 +12,7 @@
 | 4 时间与音高层 | Yunuo | 102 | 56 s | ~18 s | 74 s |
 | 5 遇见盲听投票 | Siming | 86 | 47 s | ~32 s | 79 s |
 | 6 音高微抖动平滑 | Siming | 112 | 61 s | — | 61 s |
-| 7 音域断层与降调 | Siming | 111 | 60 s | ~15 s | 75 s |
+| 7 降调与音域 | Siming | 111 | 60 s | ~15 s | 75 s |
 | 8 机器改了什么 | Siming | 79 | 43 s | — | 43 s |
 | 9 博客呼应收尾 | Siming | 104 | 57 s | — | 57 s |
 
@@ -61,17 +61,17 @@
 
 ## Slide 6 · 音高微抖动平滑
 
-> At first, we thought AI made vocals darker or cleaner. Across 14 paired windows on Yu Jian, brightness and noise ratios showed no significant shift, with p at 0.068. Recording and mixing heavily affect those numbers.
-> What really changes appears on the left. We measured pitch micro jitter, the tiny frame to frame shifts in a human voice. Notice how almost every red AI dot sits below the dark green real recording.
-> On the right bar chart, jitter drops by 12.1 percent on Yu Jian, and by 32.3 percent in our clean model Y. Processing noise hides this in wild track B, yet in clean pairs, the model consistently removes tiny human instability.
+> Across 14 paired windows of Yu Jian, we found no clear change in high-frequency energy or the harmonic-to-noise ratio. Both tests gave a p value of 0.068.
+> The left panel shows how much pitch changes between adjacent frames. We call this pitch jitter. Most of the converted windows show smaller changes than their matching originals.
+> The bar chart summarizes the change. Jitter fell by 12.1 percent in Yu Jian and by 32.3 percent in model Y. The result for track B was inconclusive. The comparison leaves the effect of remixing unresolved.
 
-## Slide 7 · 为什么开源声音转换在高音区断层
+## Slide 7 · 降调改变了什么
 
-> Next, why do high notes break in open source voice conversion? Large models like Suno train on massive datasets, so they sing high notes smoothly, yet they block copyrighted covers. So-VITS bypasses that wall with just minutes of audio, and the price is range breakdown.
-> In the density plot on the left, grey is our male teammate's training voice, mostly below 226 Hertz. Red is Jay Chou's chorus around 251 Hertz. Up there, the model runs out of training examples.
-> Listen as we shift our model down. First the original key, then minus 4, then minus 7 semitones.
+> Suno blocked our upload. We ran the conversion locally using a So-VITS model trained on a few minutes of our teammate’s singing. The high notes at the original pitch sounded strained.
+> In green are our teammate’s ten reference recordings. Ninety-nine percent of the measured pitches are at or below 226 Hertz. In red is Y at the original key, with a median pitch around 251 Hertz.
+> Let’s hear the original key, then four and seven semitones lower.
 > *(play Y0, Y minus 4, Y minus 7, about 5 seconds each)*
-> Once the pitch enters the grey zone, his natural timbre comes back.
+> The median pitches drop to 200 and 168 Hertz. At minus seven, the first formant moves from 383 to 351 Hertz, closer to the 270 to 290 Hertz medians in our teammate’s reference recordings.
 
 ## Slide 8 · 回到课程核心问题
 

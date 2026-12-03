@@ -334,8 +334,19 @@ a:focus-visible { outline: 3px solid #d5845f; outline-offset: 5px; }
 .limits-grid .chart { flex: 1 1 auto; min-width: 0; min-height: 0; align-self: stretch; padding: 16px 12px; background: transparent; border: 0; }
 .limits-grid .chart img { position: absolute; inset: 16px 12px; width: calc(100% - 24px); height: calc(100% - 32px); }
 .limits-grid .chart .zoom-mark { bottom: 15px; right: 15px; }
+.jitter-slide .limits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; }
+.jitter-slide .limits-left { grid-column: 1 / -1; min-height: 510px; }
+.jitter-slide .limits-grid > .finding {
+  display: grid; align-content: center; min-width: 0; min-height: 184px;
+  margin: 0; padding: 20px 28px; text-align: center;
+  background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--forest);
+}
+.jitter-slide .limits-grid > .jitter-finding { border-top-color: var(--rust); }
 .range-slide .limits-grid { grid-template-columns: minmax(0, 840px) minmax(0, 1fr); }
 .range-slide .limits-right { padding-inline: 22px; }
+.range-slide .range-points { display: grid; gap: 13px; margin-top: 14px; font-size: 27px; line-height: 1.25; }
+.range-slide .range-points > div { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 18px; }
+.range-slide .range-points dt { font-size: 24px; font-weight: 700; white-space: nowrap; }
 .range-slide .limits-right .play-row { margin-top: 25px; gap: 10px; flex-wrap: wrap; }
 .range-slide .audio-button { padding-inline: 11px; gap: 7px; font-size: 22px; }
 .range-slide .limits-left { border-top-color: var(--teal); }
@@ -542,22 +553,32 @@ a:focus-visible { outline: 3px solid #d5845f; outline-offset: 5px; }
   <header class="head reveal"><h2 id="title-6">What Actually Changes in Conversion</h2></header>
   <div class="limits-grid">
     <div class="limits-left reveal" style="--delay:65ms"><button type="button" class="chart" data-enlarge aria-label="Enlarge Paired pitch jitter in Yu Jian and comparison across models"><img src="assets/v4/fig_jitter.png" alt="Paired pitch jitter in Yu Jian and comparison across models" draggable="false"><span class="zoom-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button></div>
-    <div class="limits-right reveal" style="--delay:125ms">
-      <article class="finding"><h3>Brightness and noise remain inconclusive</h3><p>Across 14 paired windows on Yu Jian, HNR and high-frequency brightness do not significantly reproduce the drop seen in B (p = 0.068). Those earlier gaps appear sensitive to recording and mixing conditions.</p></article>
-      <article class="finding jitter-finding"><h3>Smoothed pitch micro-jitter</h3><p>Frame-to-frame pitch jitter drops by 12.1 percent on Yu Jian (p = 0.003) and by 32.3 percent in our clean dry-stem model Y (p = 0.006). In the heavily shifted and remixed wild track B, external processing noise masks this smoothing (p = 0.622). Across controlled pairs, the model consistently removes tiny human pitch instabilities.</p></article>
-    </div>
+    <article class="finding reveal" style="--delay:125ms"><h3>Brightness and noise</h3><p>Yu Jian showed no clear change in brightness or HNR (both p = 0.068).</p></article>
+    <article class="finding jitter-finding reveal" style="--delay:155ms"><h3>Less pitch jitter</h3><p>Frame-to-frame pitch variation fell 12.1% in Yu Jian and 32.3% in model Y. Track B was inconclusive.</p></article>
   </div>
 </section>
 
 <!-- Screen 7 -->
 <section class="slide limits range-slide" aria-labelledby="title-7" aria-hidden="true" inert>
   <div class="rule-top" aria-hidden="true"></div>
-  <header class="head reveal"><h2 id="title-7">Why High Notes Break in Open Source VC</h2></header>
+  <header class="head reveal"><h2 id="title-7">What Lowering the Pitch Changed</h2></header>
   <div class="limits-grid">
-    <div class="limits-left reveal" style="--delay:65ms"><button type="button" class="chart" data-enlarge aria-label="Enlarge Pitch coverage of training and output"><img src="assets/fig_coverage.png" alt="Pitch coverage of training and output" draggable="false"><span class="zoom-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button></div>
+    <div class="limits-left reveal" style="--delay:65ms"><button type="button" class="chart" data-enlarge aria-label="Enlarge Pitch coverage of speaker recordings and model Y"><img src="assets/fig_coverage.png" alt="Pitch distributions for the speaker’s reference recordings and model Y at the original key" draggable="false"><span class="zoom-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button></div>
     <div class="limits-right reveal" style="--delay:125ms">
-      <article class="finding"><h3>The cost of bypassing the border</h3><p>Large commercial models like Suno draw on massive vocal datasets to sing smoothly across registers, yet they block copyrighted covers. Open source tools like So-VITS move around that wall with only minutes of audio, and the price of that shortcut is range breakdown.</p></article>
-      <article class="finding range-finding"><h3>Testing the range hypothesis</h3><p>Our male teammate's training data sits mostly below 226 Hz while Jay Chou's chorus centers around 251 Hz. Shifting our model down 4 and 7 semitones brings F0 back inside the training distribution and moves the first vowel formant from 383 Hz down to 351 Hz, closer to the speaker's natural 270 to 290 Hz range.</p></article>
+      <article class="finding">
+        <h3>The open-source trade-off</h3>
+        <dl class="range-points">
+          <div><dt>Commercial (Suno)</dt><dd>Blocked our cover upload.</dd></div>
+          <div><dt>Open-source (So-VITS)</dt><dd>Used a few minutes of training audio. The original high notes sounded strained.</dd></div>
+        </dl>
+      </article>
+      <article class="finding range-finding">
+        <h3>Testing the range hypothesis</h3>
+        <dl class="range-points">
+          <div><dt>Pitch gap</dt><dd>Y’s original median was 251 Hz. The reference p99 was 226 Hz.</dd></div>
+          <div><dt>Pitch shifts (−4 / −7)</dt><dd>Median F0 fell to 200 / 168 Hz. At −7, F1 fell from 383 to 351 Hz, closer to the speaker’s reference medians (≈270–290 Hz).</dd></div>
+        </dl>
+      </article>
       <div class="play-row" role="group" aria-label="Range control clips"><button type="button" class="audio-button clip-y" data-audio="assets/s6_Y0_8s.wav" aria-pressed="false"><span class="play-symbol" aria-hidden="true"></span><span class="track-label">[ Play Y0, Original Key ]</span></button> <button type="button" class="audio-button clip-y" data-audio="assets/s6_Yminus4_8s.wav" aria-pressed="false"><span class="play-symbol" aria-hidden="true"></span><span class="track-label">[ Play Y minus 4 ]</span></button> <button type="button" class="audio-button clip-y" data-audio="assets/s6_Yminus7_8s.wav" aria-pressed="false"><span class="play-symbol" aria-hidden="true"></span><span class="track-label">[ Play Y minus 7 ]</span></button></div>
     </div>
   </div>
@@ -620,6 +641,7 @@ a:focus-visible { outline: 3px solid #d5845f; outline-offset: 5px; }
     <section><h2>Audio and timestamps</h2><p>Jay Chou, Hair Like Snow (2005, November's Chopin), 0:59 to 1:13；AI Stefanie Sun (BV1yv4y1H7wz, uploader 陈墨瞳1995, 2023-04-14), 0:58 to 1:12；Stefanie Sun, Yu Jian (2003, The Moment), 1:10 to 1:22；AI Stefanie Sun, Yu Jian (BV1hL411Y7Uq), 1:05 to 1:17；Priscilla Chan, Qian Qian Que Ge (1989)。</p></section>
     <section><h2>Primary sources</h2><p>Stefanie Sun, My AI, MAKE MUSIC, 22 May 2023；Suno audio fingerprint policy；中国《互联网信息服务深度合成管理规定》2023-01-10 施行。</p></section>
     <section><h2>Tools and papers</h2><p>So-VITS-SVC 4.1、Demucs、SVCC 2023 (arXiv 2310.05118)、ROCLING 2019、University of Amsterdam 2025 thesis、arXiv 2607.19688。</p></section>
+    <section><h2>Supplementary spectral-envelope control</h2><p>On 27 matched 400 ms voiced regions from Leslie Cheung’s <i>Feng Ji Xu Chui</i>, median changes from the 1983 studio version were −4.3% (1996 reissue), −1.8% (1988 live), and −3.1% (2000 live). In two held-out recordings, the median paired changes after original-key So-VITS-SVC self-conversion were −35.7% and −42.7% (21 of 22 regions lower). <a href="assets/spectral_motion_controls.png" target="_blank" rel="noopener">View paired regions</a>.</p></section>
   </div>
 </details>
 <div class="chart-zoom" role="dialog" aria-modal="true" aria-label="Enlarged figure" hidden>
@@ -667,16 +689,19 @@ a:focus-visible { outline: 3px solid #d5845f; outline-offset: 5px; }
   <p>Even when singer and song match, something subtle changed. Let us see what the numbers show.</p>
 </template>
 <template data-notes="6" data-time="5:20 - 6:21" data-speaker="2">
-  <p>At first, we thought AI made vocals darker or cleaner. Across 14 paired windows on Yu Jian, brightness and noise ratios showed no significant shift, with p at 0.068. Recording and mixing heavily affect those numbers.</p>
-  <p>What really changes appears on the left. We measured pitch micro jitter, the tiny frame to frame shifts in a human voice. Notice how almost every red AI dot sits below the dark green real recording.</p>
-  <p>On the right bar chart, jitter drops by 12.1 percent on Yu Jian, and by 32.3 percent in our clean model Y. Processing noise hides this in wild track B, yet in clean pairs, the model consistently removes tiny human instability.</p>
+  <p>Across 14 paired windows of Yu Jian, we found no clear change in high-frequency energy or the harmonic-to-noise ratio. Both tests gave a p value of 0.068.</p>
+  <p>The left panel shows how much pitch changes between adjacent frames. We call this pitch jitter. Most of the converted windows show smaller changes than their matching originals.</p>
+  <p>The bar chart summarizes the change. Jitter fell by 12.1 percent in Yu Jian and by 32.3 percent in model Y. The result for track B was inconclusive. The comparison leaves the effect of remixing unresolved.</p>
+  <details><summary>Q&amp;A · Spectral-envelope movement</summary>
+    <p>This check measured 10–30 Hz spectral-envelope modulation power inside matched 400 ms voiced regions. The median paired changes for two held-out self-recordings were −35.7% and −42.7% after original-key self-conversion. Three release and concert comparisons of Leslie Cheung’s <i>Feng Ji Xu Chui</i> had median changes between −4.3% and −1.8%. These descriptive controls cover one archive song and two self-recordings. Results for B varied by passage and alignment.</p>
+  </details>
 </template>
 <template data-notes="7" data-time="6:21 - 7:36" data-speaker="2">
-  <p>Next, why do high notes break in open source voice conversion? Large models like Suno train on massive datasets, so they sing high notes smoothly, yet they block copyrighted covers. So-VITS bypasses that wall with just minutes of audio, and the price is range breakdown.</p>
-  <p>In the density plot on the left, grey is our male teammate's training voice, mostly below 226 Hertz. Red is Jay Chou's chorus around 251 Hertz. Up there, the model runs out of training examples.</p>
-  <p>Listen as we shift our model down. First the original key, then minus 4, then minus 7 semitones.</p>
+  <p>Suno blocked our upload. We ran the conversion locally using a So-VITS model trained on a few minutes of our teammate’s singing. The high notes at the original pitch sounded strained.</p>
+  <p>In green are our teammate’s ten reference recordings. Ninety-nine percent of the measured pitches are at or below 226 Hertz. In red is Y at the original key, with a median pitch around 251 Hertz.</p>
+  <p>Let’s hear the original key, then four and seven semitones lower.</p>
   <p><em>(play Y0, Y minus 4, Y minus 7, about 5 seconds each)</em></p>
-  <p>Once the pitch enters the grey zone, his natural timbre comes back.</p>
+  <p>The median pitches drop to 200 and 168 Hertz. At minus seven, the first formant moves from 383 to 351 Hertz, closer to the 270 to 290 Hertz medians in our teammate’s reference recordings.</p>
 </template>
 <template data-notes="8" data-time="7:36 - 8:19" data-speaker="2">
   <p>Returning to our course question. What did the machine add that nobody asked for?</p>
