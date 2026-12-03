@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splitting Voice from Performance in East Asian AI Covers</title>
+<meta name="author" content="Yunuo Wang and Siming Huang">
+<style>
+@page { size: A4; margin: 0 }
+:root{--green:#1B4332;--rust:#B34A32;--ink:#222;--mute:#666;--paper:#FAF8F3;--line:#dbded6;--sage:#eef3ee;--serif:Georgia,"Noto Serif","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}
+body{margin:0;background:#e6e9e4;color:var(--ink);font:10.5pt/1.55 Inter,Helvetica,"Noto Sans","Noto Sans CJK SC",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-variant-numeric:tabular-nums}
+.page{width:210mm;height:297mm;position:relative;display:flow-root;margin:6mm auto;padding:22mm 23mm 24mm;background:#fff;overflow:hidden}
+@media print{body{background:#fff}.page{margin:0;break-after:page}.page:last-child{break-after:auto}}
+@media screen{.page{box-shadow:0 2mm 5mm #22332223}}
+.running,.footer{position:absolute;left:23mm;right:23mm;display:flex;justify-content:space-between;align-items:baseline;color:var(--mute);font-size:8pt;line-height:1.3}
+.running{top:11mm;padding-bottom:2.3mm;border-bottom:.25mm solid var(--line);text-transform:uppercase;letter-spacing:.13em}
+.footer{bottom:10mm;padding-top:2.5mm;border-top:.28mm solid var(--rust)}
+.footer strong{color:var(--green);font-weight:700;font-size:9pt}
+a{color:var(--rust);text-decoration-thickness:.065em;text-underline-offset:.15em} h1,h2,h3,p,figure,blockquote{margin:0} p+p{margin-top:2.6mm}
+h1,h2,h3{font-family:var(--serif);color:var(--green);line-height:1.16} h1{font-size:34pt;font-weight:700;letter-spacing:-.045em} h2{font-size:25pt;letter-spacing:-.033em} h3{font-size:14pt;letter-spacing:-.02em;margin-bottom:1.2mm} .minihead{font-size:11.2pt}
+.eyebrow{display:block;color:var(--rust);font-size:8pt;font-weight:700;text-transform:uppercase;letter-spacing:.16em;line-height:1.35;margin-bottom:2mm}
+.section-lede{color:var(--mute);margin-top:2mm;font-size:10.5pt;line-height:1.45} .intro{margin-bottom:6mm} .space{margin-top:4.5mm} .tight{margin-top:3mm} .small{font-size:9pt;line-height:1.42;color:var(--mute)} .note{font-size:8.2pt;line-height:1.4;color:var(--mute)}
+.cite{font-size:.77em;font-weight:600;text-decoration:none;white-space:nowrap;vertical-align:.12em;margin-left:.16em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm}
+img{display:block;width:100%;height:auto} figcaption{color:var(--mute);font-size:8.7pt;line-height:1.38;margin-top:1.6mm} figcaption b{color:var(--green)}
+.callout{background:var(--paper);border-left:1mm solid var(--rust);padding:3.2mm 4mm}.callout p{line-height:1.43}.accent{color:var(--rust);font-weight:700}.nowrap{white-space:nowrap}
+.cover{padding-top:36mm}.cover-band{position:absolute;inset:0 0 auto;height:21mm;background:var(--green);color:#fff;padding:0 23mm;display:flex;align-items:center;justify-content:space-between;letter-spacing:.14em;text-transform:uppercase;font-size:8.5pt;border-bottom:1mm solid var(--rust)}
+.cover-band svg{width:46mm;height:12mm}.cover .eyebrow{margin-bottom:4mm}.subtitle{margin-top:4mm;color:var(--rust);font-family:var(--serif);font-size:16pt;line-height:1.3}.byline{display:flex;gap:10mm;margin-top:7mm;border-top:.25mm solid var(--line);padding-top:3mm}.byline b{color:var(--green)}.byline span{color:var(--mute);margin-left:1.6mm;font-size:9pt}
+.desk{background:var(--paper);border:.25mm solid #eee5d9;border-radius:3.5mm;padding:4mm 5mm;margin:8mm 0 7mm}.desk .eyebrow{margin-bottom:2.3mm}.desk .grid3{gap:3mm}.button{display:block;background:var(--rust);color:#fff;text-decoration:none;border-radius:1.5mm;padding:2.8mm 1mm;font-size:8.7pt;font-weight:700;text-align:center;line-height:1.13;white-space:nowrap}.link-desc{font-size:8pt;line-height:1.35;margin-top:1.5mm;text-align:center;color:var(--mute)}.cover .letter{font-size:11pt;line-height:1.55}.letter p+p{margin-top:3mm}
+.timeline{position:relative;border-top:.42mm solid var(--green);padding-top:3mm}.timeline article{padding:0 2.3mm}.timeline time{font-size:15pt;font-family:var(--serif);color:var(--rust);font-weight:700;display:block;line-height:1.15;margin-bottom:1.8mm}.timeline p{font-size:9pt;line-height:1.45}.portrait{height:23mm;object-fit:cover;object-position:center 31%;border-radius:1.4mm;margin-bottom:2mm}.portrait.sun{object-position:center 28%}.portrait.chan{object-position:center 25%}.portrait.jay{object-position:center 41%}.layer-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2mm}.layer-grid div{background:var(--sage);padding:2.5mm 2.7mm;border-top:.55mm solid var(--green);font-size:8.7pt;line-height:1.38}.layer-grid div:last-child{background:var(--paper);border-top-color:var(--rust)}.layer-grid b{display:block;color:var(--green);font-size:10pt;margin-bottom:.9mm}
+table{width:100%;border-collapse:collapse;font-size:9.5pt;line-height:1.39} th,td{text-align:left;vertical-align:top;padding:2mm 2.5mm;border-bottom:.22mm solid var(--line)} th[scope=col]{background:var(--green);color:#fff;font-size:8.5pt;letter-spacing:.03em} tbody th{color:var(--green);font-weight:650} tbody tr:nth-child(even){background:#f6f8f5}.compact td,.compact th{padding:1.35mm 2mm}.compact{font-size:9.1pt}.hi td,.hi th{background:#f4ece6;color:#7d331f}
+.arms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2mm}.arms div{background:var(--sage);color:var(--green);padding:2mm 2.4mm;font-size:8.4pt;line-height:1.4;border-radius:1mm}.arms strong{display:inline-block;color:#fff;background:var(--green);width:5mm;text-align:center;border-radius:.8mm;margin-right:1mm}.arms div:nth-child(2) strong{background:var(--rust)}
+.chart{border:.23mm solid var(--line);border-radius:1.5mm;padding:1.4mm;background:#fff}.pitch{max-width:153mm;margin-inline:auto}.trans{max-width:116mm;margin-inline:auto}.jitter{max-width:163mm;margin-inline:auto}.compfig{display:grid;grid-template-columns:113mm 1fr;gap:5mm;align-items:start}.albums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm}.album{display:grid;grid-template-columns:17mm 1fr;gap:2.3mm;align-items:center}.album img{width:17mm;height:17mm;object-fit:contain;background:#fff}.album figcaption{margin:0}.record-label{font-size:8pt;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--rust)}
+.press-panel{display:grid;grid-template-columns:61mm 1fr;gap:6mm;align-items:center;border-top:.25mm solid var(--line);padding-top:3mm}.press-panel .albums{gap:2.8mm}.press-panel .album{display:block}.press-panel .album img{width:23mm;height:23mm;margin-bottom:1.4mm}.press-panel .record-label{font-size:7.1pt;letter-spacing:.06em}.press-panel .shot{max-height:29mm;object-fit:contain;background:var(--paper)}.shot-strip{border:.24mm solid var(--line);background:var(--paper);display:block;max-height:31mm;object-fit:contain}.shot{border:.24mm solid var(--line);border-radius:1.2mm}.wide-shot{display:grid;grid-template-columns:68mm 1fr;gap:5mm;align-items:center}.wide-shot .shot{border-color:#d1d4cd}.wide-shot figcaption{margin-top:0}
+.visual-note{font-size:9pt;line-height:1.43;color:var(--mute);padding:3.2mm;background:var(--paper);border-top:.5mm solid var(--rust)} .visual-note strong{display:block;font:700 16pt/1.2 var(--serif);color:var(--rust);margin-bottom:1.5mm}
+.blog-quote{display:grid;grid-template-columns:1.6fr 1fr;gap:4mm;align-items:center;background:var(--paper);border-left:1mm solid var(--rust);padding:4mm}.blog-quote blockquote{font-family:var(--serif);font-size:15pt;line-height:1.31;color:var(--green)}.blog-quote cite{display:block;font-style:normal;margin-top:1.8mm;font-size:8.5pt;line-height:1.35;color:var(--mute)}
+.refpage .intro{margin-bottom:3mm}.refpage h2{font-size:22pt}.refs{display:grid;grid-template-columns:1fr 1fr;gap:5mm}.refs h3{font-size:11.5pt;margin-bottom:1.3mm}.refs ol{list-style:none;padding:0;margin:0;font-size:8.6pt;line-height:1.36}.refs li{position:relative;margin:0 0 1.65mm;padding-left:6.1mm;overflow-wrap:anywhere}.refno{position:absolute;left:0;top:.12mm;color:var(--rust);font-size:8pt;font-weight:700}.wide{grid-column:1/-1}.declaration{margin-top:3.2mm;border-top:.36mm solid var(--rust);padding-top:3.2mm}.declaration h2{font-size:18pt;margin-bottom:1mm}.declaration-statement{font-weight:650;font-size:9.4pt;margin-bottom:2mm}.tools{table-layout:fixed;font-size:8pt;line-height:1.27}.tools td,.tools th{padding:1.15mm 1.5mm;overflow-wrap:anywhere}.tools th[scope=col]{font-size:7.8pt}.signatures{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:3mm}.signatures div{border-top:.25mm solid var(--line);padding-top:1.5mm;font-size:8.5pt;color:var(--mute)}.signatures b{color:var(--green)}
+</style>
+</head>
+<body>
+
+<div class="page cover" id="report">
+  <div class="cover-band"><span>UCUG2603 &nbsp; / &nbsp; Final project</span><svg viewBox="0 0 200 50" aria-hidden="true"><path d="M0 12h200M0 25h200M0 38h200" stroke="#b0c9b9" opacity=".35" fill="none"/><path d="M1 31h17l5-6 7 7 7-15 9 18 8-22 6 13 9 1 5 7 6-18 8 12 7-3 8 8 10-20 9 18 7-14 7 7 7-10 9 19 9-9h13l8 4h19" stroke="#fff" stroke-width="1.7" fill="none"/></svg></div>
+  <span class="eyebrow">East Asian Popular Music · HKUST(GZ)</span>
+  <h1>Splitting Voice from<br>Performance in<br>East Asian AI Covers</h1>
+  <p class="subtitle"><span lang="zh-Hans">《发如雪》</span> Hair Like Snow and the question of who sings</p>
+  <div class="byline"><div><b>Yunuo Wang</b><span>50027606</span></div><div><b>Siming Huang</b><span>50027280</span></div></div>
+  <nav class="desk" aria-label="Project links"><span class="eyebrow">Project desk</span>
+    <div class="grid3">
+      <div><a class="button" href="https://huaruoji.github.io/ucug2603-layerstrip/deck/">Live interactive deck</a><p class="link-desc">Ten audio clips. Locally, open <code>deck/index.html</code>.</p></div>
+      <div><a class="button" href="https://github.com/huaruoji/ucug2603-layerstrip">Source code &amp; data</a><p class="link-desc">Analysis scripts, figures, and project notes.</p></div>
+      <div><a class="button" href="#question">This document</a><p class="link-desc">Read the report. Static slides follow in the appendix.</p></div>
+    </div>
+  </nav>
+  <div class="letter">
+    <p>Dear UCUG2603 teaching team,</p>
+    <p id="cover-intro">An AI cover of Jay Chou’s <i>Hair Like Snow</i> credits Stefanie Sun in its title. Who, then, is responsible for the breath before a line or the way a note slides into place? We paired a Bilibili cross-singer cover with a self-conversion of Sun’s <i>Encounter</i> and a small conversion model we trained on one teammate’s voice. The comparisons suggest that voice conversion can keep the timing and pitch contour of a performance while changing the timbre a listener associates with a singer. The interactive deck lets you hear the clips before reading what our measurements can and cannot establish.</p>
+    <p class="small">This report is our written explanation for a creative/practical project.</p>
+    <p>Yunuo Wang · Siming Huang</p>
+    <p class="small">Pages 2–3 introduce the question and method. Pages 4–7 give the findings and limits. Page 8 contains the references and AI declaration.</p>
+  </div>
+  <footer class="footer"><span>Project cover letter</span><strong>1 / 8</strong></footer>
+</div>
+
+<div class="page" id="question">
+  <header class="running"><span>UCUG2603 · Final project</span><span>Framing</span></header>
+  <div class="intro"><span class="eyebrow">01 / Framing</span><h2>The question</h2><p class="section-lede">When the name on the upload changes, whose breath are we hearing?</p></div>
+  <p>We started with a breath because it is easy to hear and hard to assign. A singer decides when to leave space before a line. A model can keep that gap yet change the sound around it, and a platform can put someone else’s name above it. Asking “Does it sound like Stefanie Sun?” can miss the question of whose performance the upload actually retains.</p>
+  <h3 class="space">Three ways a cover reaches listeners</h3>
+  <div class="timeline grid3">
+    <article><time datetime="1989">1989</time><img class="portrait chan" src="fig/priscilla_chan_portrait.jpg" alt="Priscilla Chan"><h3 class="minihead">A new performance</h3><p>Priscilla Chan’s <i>Thousands of Songs</i> remade a Japanese song in Cantonese with new lyrics, arrangement, and singing.<a class="cite" href="#r11">[11]</a> In the course’s 1992 RTHK Top Ten Chinese Gold Songs example, seven of ten were Cantonese covers.</p></article>
+    <article><time datetime="2023">2023</time><img class="portrait sun" src="fig/stefanie_sun_portrait.jpg" alt="Stefanie Sun"><h3 class="minihead">A new name on a take</h3><p>Bilibili let the unofficial “AI Sun Yanzi” <i>Hair Like Snow</i> upload circulate. The artist named in the title did not make a new recording of that performance.<a class="cite" href="#r8">[8]</a><a class="cite" href="#r6">[6]</a></p></article>
+    <article><time datetime="2026">2026</time><img class="portrait jay" src="fig/jay_chou_portrait.jpg" alt="Jay Chou"><h3 class="minihead">An upload blocked</h3><p>When we tried to upload Jay Chou’s original to Suno to make a cover on the platform, it recognised the recording and refused it. The rejection is shown on page 6.</p></article>
+  </div>
+  <p class="space">“No cover, no circulation,” the course’s shorthand, helps explain why this is not just a question about sound. In the course’s CUT / SMUGGLE terms, the fingerprint check cuts off the upload route we tried. Unofficial model weights and a host that let the result circulate had made the 2023 example possible. That route was closed in our Suno test, which does not establish that all platforms now block covers.</p>
+  <h3 class="space">Four layers of attribution</h3>
+  <div class="layer-grid" aria-label="Attribution framework"><div><b>Timing</b>Who placed the breath, syllable, and pause?</div><div><b>Pitch</b>Whose note contour or key is retained?</div><div><b>Timbre</b>Whose apparent vocal colour do we hear?</div><div><b>Naming</b>Who does the title tell us is singing?</div></div>
+  <p class="space">The interactive deck lets listeners compare the same phrase and try an unlabeled pair. The scripts make the alignment and feature measurements inspectable. In print we explain why those two pieces belong together: listening raises the attribution question, and the comparisons test a specific answer.</p>
+  <footer class="footer"><span>Splitting voice from performance</span><strong>2 / 8</strong></footer>
+</div>
+
+<div class="page" id="method">
+  <header class="running"><span>UCUG2603 · Final project</span><span>Design</span></header>
+  <div class="intro"><span class="eyebrow">02 / Design</span><h2>Method, three arms</h2><p class="section-lede">We use four attribution layers across three comparisons, each with different controls.</p></div>
+  <div class="arms" aria-label="Three-arm comparison diagram">
+    <div><strong>1</strong> Studio take S → wild cover B</div><div><strong>2</strong> Sun’s studio take → AI self-cover</div><div><strong>3</strong> Studio take S → local model Y</div>
+  </div>
+  <table class="tight" aria-label="Three arm study design"><thead><tr><th scope="col">Arm</th><th scope="col">What we compare</th><th scope="col">What it can test</th></tr></thead><tbody>
+    <tr><th scope="row">1 · Cross-singer</th><td><i>Hair Like Snow</i>, Chou’s 2005 studio take S vs the 2023 Bilibili cover B.<a class="cite" href="#r7">[7]</a><a class="cite" href="#r8">[8]</a></td><td>Which recorded performance better matches B, and does its backing match the master?</td></tr>
+    <tr><th scope="row">2 · Self-conversion</th><td><i>Encounter</i>, Sun’s 2003 studio take vs a Bilibili upload labeled AI Sun.<a class="cite" href="#r9">[9]</a><a class="cite" href="#r10">[10]</a></td><td>What changes in matched windows when the song and apparent source take stay fixed?</td></tr>
+    <tr><th scope="row">3 · White-box probe</th><td>S vs our So-VITS-SVC conversion Y.<a class="cite" href="#r14">[14]</a> We know the input, training audio, checkpoint, and pitch settings.</td><td>Does micro-jitter drop again, and what happens when we lower the model’s target F0?</td></tr>
+  </tbody></table>
+  <p class="space">We built a lightweight audit workflow using off-the-shelf open-source tools: Demucs for source separation and So-VITS-SVC for a small-scale vocal probe.<a class="cite" href="#r13">[13]</a><a class="cite" href="#r14">[14]</a> We used Parselmouth/Praat for voice measures and librosa for F0 and chroma, the energy distribution across pitch classes.<a class="cite" href="#r15">[15]</a><a class="cite" href="#r16">[16]</a> F0 is the fundamental frequency. We compared phrase-matched windows, checked timing and pitch independently, then used the paired Wilcoxon signed-rank test on acoustic features.</p>
+  <figure class="space pitch"><img class="chart" src="fig/fig_pitch.png" alt="F0 traces for the original, aligned key-corrected wild cover, and local conversion follow the same phrase"><figcaption><b>Fig. 1.</b> F0 overlay for <i>Hair Like Snow</i>. The plot aligns the phrase and corrects B for key before comparing the contour with S and Y. Overlap is evidence about pitch shape, not about the identity of the voice.</figcaption></figure>
+  <p class="small tight">The SVCC benchmark and a team’s system paper describe different parts of the same challenge.<a class="cite" href="#r1">[1]</a><a class="cite" href="#r2">[2]</a> We treat perceived identity and naturalness separately from local acoustic deviations.<a class="cite" href="#r3">[3]</a><a class="cite" href="#r4">[4]</a><a class="cite" href="#r5">[5]</a></p>
+  <footer class="footer"><span>Splitting voice from performance</span><strong>3 / 8</strong></footer>
+</div>
+
+<div class="page" id="arm1">
+  <header class="running"><span>UCUG2603 · Final project</span><span>Arm 1</span></header>
+  <div class="intro"><span class="eyebrow">03 / Cross-singer cover</span><h2>Arm 1: A borrowed performance</h2><p class="section-lede"><i>Hair Like Snow</i> · 2005 album vs 2023 Bilibili upload · both at 117.2 BPM</p></div>
+  <p><b>Timing.</b> We compared the 2005 studio version at <b>0:59–1:13</b> with the AI cover at <b>0:58–1:12</b> (BV1yv4y1H7wz, uploaded April 14, 2023 by <span lang="zh-Hans">陈墨瞳1995</span>).<a class="cite" href="#r7">[7]</a><a class="cite" href="#r8">[8]</a> B was roughly 100 s shorter (reported as 100.1 s in the project summary, with source files listed at 301.0 s and 201.1 s). At zero offset F0 tracking gave <i>r</i> = 0.70. A rigid time scan peaked at <i>r</i> = 0.75 at 59.5 s on B’s axis with a half-width of about 1.5 s. In the matched audio, a rigid time shift fits without phrase-by-phrase warping. That does not imply a single clock for the whole, shorter upload.</p>
+  <div class="compfig space"><figure><img class="chart" src="fig/fig_transposition.png" alt="Eleven transposition estimates cluster around 210 cents"><figcaption><b>Fig. 2.</b> Vocal transposition in 11 windows at 18–114 s on the AI timeline.</figcaption></figure><div class="visual-note"><strong>+210.3 ± 10.0 cents</strong>A near-constant pitch offset across the eleven matched windows. It is about two semitones up, consistent with moving a male original toward a female range. Chroma rotation by 10 semitones (equivalent to −2) independently supports the shift (<i>r</i> = 0.872).</div></div>
+  <p class="space"><b>Which take?</b> At B 0:25–1:10 and 1:45–3:00, the separated vocal matched the 2005 album more closely (<i>r</i> = 0.874 / 0.776) than Chou’s released 2007 live version (0.620 / 0.461). The album take also matched 42/60 and 62/86 vocal onsets. This favours the album take in those windows over the tested live candidate.<a class="cite" href="#r7">[7]</a><a class="cite" href="#r12">[12]</a></p>
+  <div class="callout tight"><p><b>Countercheck: the backing is not the album master.</b> Waveform correlations on the accompaniment were only <b>0.13–0.18</b>, or <b>0.16–0.17</b> after a −2.1-semitone correction. The same master should approach 1.0. B uses a different backing track, while the vocal still points to the 2005 take.</p></div>
+  <div class="press-panel space"><figure><img class="shot" src="fig/bili_video.png" alt="Bilibili video page for the AI Sun Yanzi cover of Hair Like Snow"><figcaption>2023 Bilibili upload: the title assigns Sun’s name to the voice.<a class="cite" href="#r8">[8]</a></figcaption></figure><div class="albums" aria-label="Album artwork for the recordings discussed"><figure class="album"><img src="fig/jay_chopin_album.jpg" alt="November’s Chopin cover"><figcaption><span class="record-label">Source</span><br><i>November’s Chopin</i></figcaption></figure><figure class="album"><img src="fig/stefanie_moment_album.jpg" alt="The Moment cover"><figcaption><span class="record-label">Self-cover reference</span><br><i>The Moment</i></figcaption></figure><figure class="album"><img src="fig/priscilla_chan_album.jpg" alt="Priscilla Chan album cover"><figcaption><span class="record-label">Historical context</span><br>Priscilla Chan, 1989</figcaption></figure></div></div>
+  <footer class="footer"><span>Splitting voice from performance</span><strong>4 / 8</strong></footer>
+</div>
+
+<div class="page" id="arm2">
+  <header class="running"><span>UCUG2603 · Final project</span><span>Arm 2</span></header>
+  <div class="intro"><span class="eyebrow">04 / Self-conversion</span><h2>Arm 2: Sun singing Sun</h2><p class="section-lede"><i>Encounter</i> (<i>Yu Jian</i>) · 2003 album vs Bilibili BV1hL411Y7Uq</p></div>
+  <p>At a global offset of <b>−5.0 s</b> (AI time relative to the studio recording), the four F0 correlations were <b>0.966 / 0.959 / 0.927 / 0.789</b>. This points to reuse of Sun’s own 2003 take. The blind-listening pair uses <b>70–82 s</b> of the original and <b>65–77 s</b> of the AI upload. The matched excerpt gave <i>r</i> = 0.966 and median F0 of 300 vs 305 Hz.<a class="cite" href="#r9">[9]</a><a class="cite" href="#r10">[10]</a></p>
+  <table class="compact space" aria-label="Paired Wilcoxon signed-rank results for 14 matched ten-second windows"><thead><tr><th scope="col">Feature</th><th scope="col">Median real → AI / paired change</th><th scope="col">Wilcoxon <i>p</i></th></tr></thead><tbody>
+    <tr class="hi"><th scope="row">Pitch micro-jitter (cents)</th><td>15.01 → 12.69 (−12.1%)</td><td>0.0031</td></tr>
+    <tr class="hi"><th scope="row">Glide (cents)</th><td>11.14 → 9.19 (−16.9%)</td><td>0.0002</td></tr>
+    <tr><th scope="row">HNR</th><td>+1.6% (not significant)</td><td>0.068</td></tr>
+    <tr><th scope="row">4–8 kHz energy</th><td>+7.7% (not significant)</td><td>0.068</td></tr>
+    <tr><th scope="row">Envelope motion</th><td>−7.1%</td><td>0.43</td></tr>
+    <tr><th scope="row">Vibrato rate / depth</th><td>No reliable difference</td><td>0.28 / 0.12</td></tr>
+    <tr><th scope="row">Breath measure</th><td>No reliable difference</td><td>0.15</td></tr>
+  </tbody></table>
+  <p class="note tight">Paired Wilcoxon signed-rank tests on 14 matched 10 s windows. HNR is the harmonics-to-noise ratio. Our jitter and glide measures use the first and second differences of F0 in cents. They are distinct from slower periodic vibrato. Percent changes summarise paired differences.</p>
+  <figure class="jitter tight"><img class="chart" src="fig/fig_jitter.png" alt="Paired jitter values on Encounter and changes in all three comparisons"><figcaption><b>Fig. 3.</b> Paired micro-jitter in <i>Encounter</i> (left) and comparison across arms (right). “Wild shifted mix” is not evidence for smoothing.</figcaption></figure>
+  <div class="wide-shot space"><figure><img class="shot-strip" src="fig/bili_search.png" alt="Bilibili search results for AI Sun Yanzi and Encounter"><figcaption>Bilibili search for AI Sun Yanzi and <i>Encounter</i>.</figcaption></figure><div><h3 class="minihead">What we changed our minds about</h3><p class="small">Our early “darker and cleaner” impression did not survive the matched test. Stem separation and lossy encoding can distort high frequencies and HNR. Glide dropped here, but only micro-jitter also dropped reliably in Y.</p></div></div>
+  <footer class="footer"><span>Splitting voice from performance</span><strong>5 / 8</strong></footer>
+</div>
+
+<div class="page" id="arm3">
+  <header class="running"><span>UCUG2603 · Final project</span><span>Arm 3</span></header>
+  <div class="intro"><span class="eyebrow">05 / White-box control</span><h2>Arm 3: Outside the training range</h2><p class="section-lede">Model Y · So-VITS-SVC 4.1 · checkpoint <code>G_300.pth</code> at 300 steps</p></div>
+  <p>We trained on ten self-recorded dry clips of one male voice, totalling <b>378.0 s (6.3 minutes)</b>.<a class="cite" href="#r14">[14]</a> Training F0 was p50 = 131 Hz, p95 = 195 Hz, and p99 = 226 Hz. Only 0.1% of frames exceeded 250 Hz. Output p50 = 251 Hz and p95 = 365 Hz put much of the output beyond the examples the model had heard.</p>
+  <div class="compfig tight"><figure><img class="chart" src="fig/fig_coverage.png" alt="Model Y’s output pitch distribution extends beyond its training distribution"><figcaption><b>Fig. 4.</b> Training F0 (green) and model output F0 (rust). The output has two prominent high-range peaks.</figcaption></figure><div class="visual-note"><strong>3.0–3.1 cents</strong>F0 error, with <i>r</i> = 0.938. Amplitude-envelope <i>r</i> = 0.931 across 68 segments (335.8 s).</div></div>
+  <table class="compact tight" aria-label="Model-internal transposition comparisons"><thead><tr><th scope="col">Metric</th><th scope="col">Y0</th><th scope="col">Y−4</th><th scope="col">Y−7</th></tr></thead><tbody>
+    <tr><th scope="row">First formant F1 (Hz)</th><td>383</td><td>376</td><td>351</td></tr><tr><th scope="row">F1 ratio to Y0</th><td>1.000</td><td>0.980</td><td>0.915</td></tr><tr><th scope="row">Ratio under rigid shifting</th><td>1.000</td><td>0.794</td><td>0.667</td></tr><tr><th scope="row">HNR (dB)</th><td>22.9</td><td>21.6</td><td>20.1</td></tr><tr><th scope="row">4–8 kHz energy fraction</th><td>0.102</td><td>0.092</td><td>0.085</td></tr><tr><th scope="row">Spectral-envelope motion</th><td>1.24</td><td>1.24</td><td>1.37</td></tr>
+  </tbody></table>
+  <p class="tight">F1 did not scale with a rigid shift. These are model-internal shifts, not pitch shifts applied to the rendered audio. F1, HNR, and high-band energy each fell, while spectral-envelope motion stayed well below the human lead’s <b>4.32</b>, even at the lower pitches.</p>
+  <p class="tight">Across 12 overlapping windows on the 0:59–1:13 source excerpt and its Y render, jitter fell <b>32.3%</b> (<i>p</i> = 0.006). The “Wild shifted mix” B vs S fell 9.8% (<i>p</i> = 0.62, small <i>n</i>). We do not count it as corroboration.</p>
+  <figure class="wide-shot space"><img class="shot" src="fig/suno_block.png" alt="Suno displays the message that the uploaded audio matches an existing recording"><figcaption><b>Fig. 5. CUT / SMUGGLE.</b> Suno rejected our original recording upload as a fingerprint match on Dec. 2, 2026. Y is a local probe, not a way to infer what Suno would have generated.</figcaption></figure>
+  <footer class="footer"><span>Splitting voice from performance</span><strong>6 / 8</strong></footer>
+</div>
+
+<div class="page" id="limits">
+  <header class="running"><span>UCUG2603 · Final project</span><span>Interpretation</span></header>
+  <div class="intro"><span class="eyebrow">06 / Interpretation</span><h2>Limits and reflection</h2><p class="section-lede">What the measurements support, and what they do not.</p></div>
+  <h3>Limits of the probe</h3>
+  <p id="limitations">Our white-box model saw just 6.3 minutes of one male voice and was trained for 300 steps. Its larger jitter reduction (−32.3%) and the break near the top of its range show the limits of this low-resource open-source setup. They are not evidence about a commercial model such as Suno. Demucs separation and Bilibili’s lossy encoding can affect high-frequency energy and HNR. The matched comparison made us withdraw our initial claim that AI vocals sound darker and cleaner. Our blind listening was a classroom show of hands plus a web module, not a large psychoacoustic experiment. Finally, the 14 and 12 paired windows come from one song and one source singer per comparison. Each set is drawn from two corresponding tracks. The Y windows overlap, so the tests are exploratory rather than independent replications. The results cannot establish how all AI covers behave.</p>
+  <div class="grid2 space">
+    <div><h3>W07 · Cover as method</h3><p>Priscilla Chan’s cover made room for a different singer’s phrasing and for new Cantonese lyrics.<a class="cite" href="#r11">[11]</a> In B, a new voice and name can circulate without a new rendition of each phrase. Comparing the layers shows where a cover makes a new performance and where it reuses one.</p></div>
+    <div><h3>W10 · Stable machine time</h3><p>With YMO’s Roland MC-8, the sequencer stabilises note placement. In our probe, the model mostly retains a singer’s timing but smooths some pitch fluctuation. The comparison is about what the machine makes regular, not a claim that a sequencer and a voice model do the same thing.</p></div>
+  </div>
+  <div class="blog-quote space"><div><blockquote>“You might argue that you can still tell the difference, that it has no emotion, no tiny variations, or whatever technical term you can think of.”</blockquote><cite>Stefanie Sun, <i>My AI</i>, May 22, 2023. English translation by the authors.<a class="cite" href="#r6">[6]</a></cite></div><figure><img class="shot" src="fig/blog.png" alt="Stefanie Sun’s May 22, 2023 blog post My AI in Chinese"><figcaption>Source screenshot · Make / Music</figcaption></figure></div>
+  <div class="callout space"><h3>What changed, in these examples</h3><p>The AI did not rewrite <i>Hair Like Snow</i>. It kept the performance’s timing and relative pitch contour while altering the voice’s texture. Timbre and naming shifted more than timing and pitch. A drop in pitch micro-jitter was the only statistically supported change we observed in both the self-conversion and our own model. It does not measure emotion or identify an AI cover on its own.</p></div>
+  <footer class="footer"><span>Splitting voice from performance</span><strong>7 / 8</strong></footer>
+</div>
+
+<div class="page refpage" id="references">
+  <header class="running"><span>UCUG2603 · Final project</span><span>Sources and declaration</span></header>
+  <div class="intro"><span class="eyebrow">07 / Credits</span><h2>References &amp; credits</h2></div>
+  <div class="refs">
+    <div><h3>Recordings and primary material</h3><ol>
+      <li id="r7"><span class="refno">[7]</span> Jay Chou <span lang="zh-Hans">周杰伦</span>. (2005). <span lang="zh-Hans">发如雪</span> [Hair Like Snow]. On <span lang="zh-Hans">十一月的萧邦</span> [<i>November’s Chopin</i>]. Alfa Music. <a href="https://www.bilibili.com/video/BV1isUwB9EaF">Album transfer</a>, 0:59–1:13.</li>
+      <li id="r8"><span class="refno">[8]</span> <span lang="zh-Hans">陈墨瞳1995</span>. (2023, April 14). <span lang="zh-Hans">【AI孙燕姿】发如雪</span> [AI Sun Yanzi cover of Hair Like Snow] [Video]. Bilibili. <a href="https://www.bilibili.com/video/BV1yv4y1H7wz">BV1yv4y1H7wz</a>, 0:58–1:12.</li>
+      <li id="r9"><span class="refno">[9]</span> Stefanie Sun <span lang="zh-Hans">孙燕姿</span>. (2003). <span lang="zh-Hans">遇见</span> [Encounter]. On <i>The Moment</i>. Warner Music. <a href="https://www.bilibili.com/video/BV1TA411d7hX">Album transfer</a>, 70–82 s (blind clip) and 14 matched 10 s windows.</li>
+      <li id="r10"><span class="refno">[10]</span> AI Sun Yanzi cover. (2023). <span lang="zh-Hans">遇见</span> [Encounter] [Video]. Bilibili. <a href="https://www.bilibili.com/video/BV1hL411Y7Uq">BV1hL411Y7Uq</a>, 65–77 s and 14 matched 10 s windows (−5.0 s vs 2003 original).</li>
+      <li id="r11"><span class="refno">[11]</span> Priscilla Chan <span lang="zh-Hans">陈慧娴</span>. (1989). <span lang="zh-Hans">千千阙歌</span> [Thousands of Songs]. Polydor. <a href="https://www.bilibili.com/video/BV1Em411m7Sh">Recording</a> (context only).</li>
+      <li id="r12"><span class="refno">[12]</span> Jay Chou. (2007 tour). <i>Hair Like Snow</i> [Released live recording]. JVR Music. <a href="https://www.bilibili.com/video/BV1Jr4y1U7xA">Live transfer</a>, 194.50–239.54 s and 274.53–349.52 s.</li>
+      <li id="r6"><span class="refno">[6]</span> Sun, Y. (2023, May 22). <a href="https://www.makemusic.sg/new-blog/wodeai"><span lang="zh-Hans">我的 AI</span> [My AI]</a> [Blog post]. Make / Music. Retrieved 2026-12-02. English quotations are our own translation.</li>
+      <li><span class="refno">•</span> Suno upload test (<code>deck/assets/suno_block.png</code>) and Bilibili search results page (<code>bili_search.png</code>). Screenshots captured 2026-12-02.</li>
+    </ol></div>
+    <div><h3>Research from the deck</h3><ol>
+      <li id="r1"><span class="refno">[1]</span> Huang, W.-C., Violeta, L. P., Liu, S., Shi, J., &amp; Toda, T. (2023). <i>The Singing Voice Conversion Challenge 2023</i>. <a href="https://arxiv.org/abs/2306.14422">arXiv:2306.14422</a>.</li>
+      <li id="r2"><span class="refno">[2]</span> Zhou, Y., Chen, M., Lei, Y., Zhu, J., &amp; Zhao, W. (2023). <i>VITS-based Singing Voice Conversion System with DSPGAN post-processing for SVCC2023</i>. <a href="https://arxiv.org/abs/2310.05118">arXiv:2310.05118</a> (the system paper ID listed in the deck).</li>
+      <li id="r3"><span class="refno">[3]</span> Kang, K.-Y., Liu, Y.-W., &amp; Wang, H.-M. (2019). <i>Influences of Prosodic Feature Replacement on the Perceived Singing Voice Identity</i>. <a href="https://aclanthology.org/2019.rocling-1.28">ROCLING</a>, 296–309.</li>
+      <li id="r4"><span class="refno">[4]</span> Xu, Yundi. (2025). <a href="https://www.fon.hum.uva.nl/archive/2025/2025-MA-YundiXu.pdf"><i>Naturalness of Mandarin Cloned Songs</i></a> [Master’s thesis, University of Amsterdam].</li>
+      <li id="r5"><span class="refno">[5]</span> Liang, Y. (2026). <i>A Diagnostic Evaluation Framework for AI-Generated Cover Songs Using Music-Theoretic and Acoustic Features</i>. <a href="https://arxiv.org/abs/2607.19688">arXiv:2607.19688</a>.</li>
+      <li><span class="refno">•</span> UCUG2603. (2026). W07 and W10 lecture materials. HKUST(GZ). Charts by the authors. Portraits, album artwork, and Bilibili capture reproduced from the project deck for context.</li>
+    </ol><h3 class="tight">Analysis software</h3><ol>
+      <li><span class="refno" id="r13">[13]</span> Défossez et al. <a href="https://github.com/facebookresearch/demucs">Demucs</a> (Facebook Research). <a id="r14" href="https://github.com/svc-develop-team/so-vits-svc/tree/4.1-Stable">[14] So-VITS-SVC 4.1</a>.</li>
+      <li><span class="refno" id="r15">[15]</span> Jadoul et al. <a href="https://parselmouth.readthedocs.io">Parselmouth</a> (Praat in Python). <span id="r16">[16]</span> McFee et al. <a href="https://librosa.org">librosa</a>.</li>
+    </ol></div>
+  </div>
+  <section class="declaration" id="declaration">
+    <h2>8. AI declaration &amp; tool log</h2>
+    <p class="declaration-statement">We did knowingly use generative AI tools in preparing this project.</p>
+    <table class="tools" aria-label="AI declaration and associated analysis tools"><colgroup><col style="width:22%"><col style="width:11%"><col style="width:23%"><col style="width:17%"><col style="width:27%"></colgroup><thead><tr><th scope="col">Tool &amp; URL</th><th scope="col">Member</th><th scope="col">Used for</th><th scope="col">Why</th><th scope="col">Verification</th></tr></thead><tbody>
+      <tr><th scope="row"><a href="https://github.com/svc-develop-team/so-vits-svc/tree/4.1-Stable">So-VITS-SVC 4.1</a></th><td>Yunuo</td><td>Train Y and render pitch controls</td><td>Known input and settings</td><td>Checkpoint, output audio, F0 and F1 checks</td></tr>
+      <tr><th scope="row"><a href="https://suno.com/">Suno</a></th><td>Project team</td><td>Copyright fingerprint test</td><td>Check the upload boundary</td><td>Rejection screenshot. No audio generated.</td></tr>
+      <tr><th scope="row"><a href="https://chatgpt.com/">ChatGPT</a>, <a href="https://claude.ai/">Claude</a>, <a href="https://gemini.google.com/">Gemini</a></th><td>Project team</td><td>Outline, Python plots and statistics, English editing, deck HTML</td><td>Draft and revise practical materials</td><td>Checked numbers against results and tested the deck and clips.</td></tr>
+      <tr><th scope="row"><a href="https://chatgpt.com/codex">Codex</a> / <a href="https://github.com/deepseek-ai">DeepSeek Harness</a></th><td>Yunuo / team</td><td>Source checks, scripts, report and deck assembly</td><td>Support build and analysis</td><td>Reviewed files and outputs against project records.</td></tr>
+      <tr><th scope="row"><a href="#r13">Demucs</a>, <a href="#r15">Parselmouth</a>, <a href="#r16">librosa</a></th><td>Yunuo</td><td>Separation and acoustic features</td><td>Analysis toolchain (not generative AI)</td><td>Stem checks and matched-window comparisons.</td></tr>
+    </tbody></table>
+    <div class="signatures" aria-label="Printed signatures"><div><b>Yunuo Wang</b> · 50027606</div><div><b>Siming Huang</b> · 50027280</div></div>
+    <p class="note tight">All prompts and responses have been retained locally for review, and we take full responsibility for the accuracy and originality of the final analysis.</p>
+  </section>
+  <footer class="footer"><span>Splitting voice from performance</span><strong>8 / 8</strong></footer>
+</div>
+</body>
+</html>
