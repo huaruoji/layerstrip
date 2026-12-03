@@ -58,9 +58,9 @@ table{width:100%;border-collapse:collapse;font-size:9.5pt;line-height:1.39} th,t
     <p id="cover-intro">An AI cover of Jay Chou’s <i>Hair Like Snow</i> credits Stefanie Sun in its title. Who, then, is responsible for the breath before a line or the way a note slides into place? We paired a Bilibili cross-singer cover with a self-conversion of Sun’s <i>Encounter</i> and a small conversion model we trained on one teammate’s voice. The comparisons suggest that voice conversion can keep the timing and pitch contour of a performance while changing the timbre a listener associates with a singer. The interactive deck lets you hear the clips before reading what our measurements can and cannot establish.</p>
     <p class="small">This report is our written explanation for a creative/practical project.</p>
     <p>Yunuo Wang · Siming Huang</p>
-    <p class="small">Pages 2–3 introduce the question and method. Pages 4–7 give the findings and limits. Page 8 contains the references and AI declaration.</p>
+    <p class="small">Pages 2–3 introduce the question and method. Pages 4–6 give the three arms. Page 7 explains why one listening test could not discriminate. Page 8 sets the limits. Page 9 contains the references and the declaration.</p>
   </div>
-  <footer class="footer"><span>Project cover letter</span><strong>1 / 8</strong></footer>
+  <footer class="footer"><span>Project cover letter</span><strong>1 / 9</strong></footer>
 </div>
 
 <div class="page" id="question">
@@ -77,7 +77,7 @@ table{width:100%;border-collapse:collapse;font-size:9.5pt;line-height:1.39} th,t
   <h3 class="space">Four layers of attribution</h3>
   <div class="layer-grid" aria-label="Attribution framework"><div><b>Timing</b>Who placed the breath, syllable, and pause?</div><div><b>Pitch</b>Whose note contour or key is retained?</div><div><b>Timbre</b>Whose apparent vocal colour do we hear?</div><div><b>Naming</b>Who does the title tell us is singing?</div></div>
   <p class="space">The interactive deck lets listeners compare the same phrase and try an unlabeled pair. The scripts make the alignment and feature measurements inspectable. In print we explain why those two pieces belong together: listening raises the attribution question, and the comparisons test a specific answer.</p>
-  <footer class="footer"><span>Splitting voice from performance</span><strong>2 / 8</strong></footer>
+  <footer class="footer"><span>Splitting voice from performance</span><strong>2 / 9</strong></footer>
 </div>
 
 <div class="page" id="method">
@@ -94,7 +94,7 @@ table{width:100%;border-collapse:collapse;font-size:9.5pt;line-height:1.39} th,t
   <p class="space">We built a lightweight audit workflow using off-the-shelf open-source tools: Demucs for source separation and So-VITS-SVC for a small-scale vocal probe.<a class="cite" href="#r13">[13]</a><a class="cite" href="#r14">[14]</a> We used Parselmouth/Praat for voice measures and librosa for F0 and chroma, the energy distribution across pitch classes.<a class="cite" href="#r15">[15]</a><a class="cite" href="#r16">[16]</a> F0 is the fundamental frequency. We compared phrase-matched windows, checked timing and pitch independently, then used the paired Wilcoxon signed-rank test on acoustic features.</p>
   <figure class="space pitch"><img class="chart" src="fig/fig_pitch.png" alt="F0 traces for the original, aligned key-corrected wild cover, and local conversion follow the same phrase"><figcaption><b>Fig. 1.</b> F0 overlay for <i>Hair Like Snow</i>. The plot aligns the phrase and corrects B for key before comparing the contour with S and Y. Overlap is evidence about pitch shape, not about the identity of the voice.</figcaption></figure>
   <p class="small tight">The SVCC benchmark and a team’s system paper describe different parts of the same challenge.<a class="cite" href="#r1">[1]</a><a class="cite" href="#r2">[2]</a> We treat perceived identity and naturalness separately from local acoustic deviations.<a class="cite" href="#r3">[3]</a><a class="cite" href="#r4">[4]</a><a class="cite" href="#r5">[5]</a></p>
-  <footer class="footer"><span>Splitting voice from performance</span><strong>3 / 8</strong></footer>
+  <footer class="footer"><span>Splitting voice from performance</span><strong>3 / 9</strong></footer>
 </div>
 
 <div class="page" id="arm1">
@@ -105,7 +105,7 @@ table{width:100%;border-collapse:collapse;font-size:9.5pt;line-height:1.39} th,t
   <p class="space"><b>Which take?</b> At B 0:25–1:10 and 1:45–3:00, the separated vocal matched the 2005 album more closely (<i>r</i> = 0.874 / 0.776) than Chou’s released 2007 live version (0.620 / 0.461). The album take also matched 42/60 and 62/86 vocal onsets. This favours the album take in those windows over the tested live candidate.<a class="cite" href="#r7">[7]</a><a class="cite" href="#r12">[12]</a></p>
   <div class="callout tight"><p><b>Countercheck: the backing is not the album master.</b> Waveform correlations on the accompaniment were only <b>0.13–0.18</b>, or <b>0.16–0.17</b> after a −2.1-semitone correction. The same master should approach 1.0. B uses a different backing track, while the vocal still points to the 2005 take.</p></div>
   <div class="press-panel space"><figure><img class="shot" src="fig/bili_video.png" alt="Bilibili video page for the AI Sun Yanzi cover of Hair Like Snow"><figcaption>2023 Bilibili upload: the title assigns Sun’s name to the voice.<a class="cite" href="#r8">[8]</a></figcaption></figure><div class="albums" aria-label="Album artwork for the recordings discussed"><figure class="album"><img src="fig/jay_chopin_album.jpg" alt="November’s Chopin cover"><figcaption><span class="record-label">Source</span><br><i>November’s Chopin</i></figcaption></figure><figure class="album"><img src="fig/stefanie_moment_album.jpg" alt="The Moment cover"><figcaption><span class="record-label">Self-cover reference</span><br><i>The Moment</i></figcaption></figure><figure class="album"><img src="fig/priscilla_chan_album.jpg" alt="Priscilla Chan album cover"><figcaption><span class="record-label">Historical context</span><br>Priscilla Chan, 1989</figcaption></figure></div></div>
-  <footer class="footer"><span>Splitting voice from performance</span><strong>4 / 8</strong></footer>
+  <footer class="footer"><span>Splitting voice from performance</span><strong>4 / 9</strong></footer>
 </div>
 
 <div class="page" id="arm2">
@@ -124,7 +124,7 @@ table{width:100%;border-collapse:collapse;font-size:9.5pt;line-height:1.39} th,t
   <p class="note tight">Paired Wilcoxon signed-rank tests on 14 matched 10 s windows. HNR is the harmonics-to-noise ratio. Our jitter and glide measures use the first and second differences of F0 in cents. They are distinct from slower periodic vibrato. Percent changes summarise paired differences.</p>
   <figure class="jitter tight"><img class="chart" src="fig/fig_jitter.png" alt="Paired jitter values on Encounter and changes in all three comparisons"><figcaption><b>Fig. 3.</b> Paired micro-jitter in <i>Encounter</i> (left) and comparison across arms (right). “Wild shifted mix” is not evidence for smoothing.</figcaption></figure>
   <div class="wide-shot space"><figure><img class="shot-strip" src="fig/bili_search.png" alt="Bilibili search results for AI Sun Yanzi and Encounter"><figcaption>Bilibili search for AI Sun Yanzi and <i>Encounter</i>.</figcaption></figure><div><h3 class="minihead">What we changed our minds about</h3><p class="small">Our early “darker and cleaner” impression did not survive the matched test. Stem separation and lossy encoding can distort high frequencies and HNR. Glide dropped here, but only micro-jitter also dropped reliably in Y.</p></div></div>
-  <footer class="footer"><span>Splitting voice from performance</span><strong>5 / 8</strong></footer>
+  <footer class="footer"><span>Splitting voice from performance</span><strong>5 / 9</strong></footer>
 </div>
 
 <div class="page" id="arm3">
@@ -138,12 +138,27 @@ table{width:100%;border-collapse:collapse;font-size:9.5pt;line-height:1.39} th,t
   <p class="tight">F1 did not scale with a rigid shift. These are model-internal shifts, not pitch shifts applied to the rendered audio. F1, HNR, and high-band energy each fell, while spectral-envelope motion stayed well below the human lead’s <b>4.32</b>, even at the lower pitches.</p>
   <p class="tight">Across 12 overlapping windows on the 0:59–1:13 source excerpt and its Y render, jitter fell <b>32.3%</b> (<i>p</i> = 0.006). The “Wild shifted mix” B vs S fell 9.8% (<i>p</i> = 0.62, small <i>n</i>). We do not count it as corroboration.</p>
   <figure class="wide-shot space"><img class="shot" src="fig/suno_block.png" alt="Suno displays the message that the uploaded audio matches an existing recording"><figcaption><b>Fig. 5. CUT / SMUGGLE.</b> Suno rejected our original recording upload as a fingerprint match on Dec. 2, 2026. Y is a local probe, not a way to infer what Suno would have generated.</figcaption></figure>
-  <footer class="footer"><span>Splitting voice from performance</span><strong>6 / 8</strong></footer>
+  <footer class="footer"><span>Splitting voice from performance</span><strong>6 / 9</strong></footer>
+</div>
+
+<div class="page" id="perception">
+  <header class="running"><span>UCUG2603 · Final project</span><span>06 / PERCEPTION</span></header>
+  <div class="intro"><span class="eyebrow">06 / Perception</span><h2>Why the pair was inaudible</h2><p class="section-lede">The question was whether listeners could identify the converted clip.</p></div>
+  <div class="callout" style="padding:4mm 5mm"><p style="font:700 16.5pt/1.29 var(--serif);color:var(--green)">What sounds “AI” may be a mismatch between layers, not one audible property of the voice.</p></div>
+  <p class="space">In the classroom, we played Sun’s 2003 <i>Encounter</i> at 70–82 s and the AI Sun version at 65–77 s without labels.<a class="cite" href="#r9">[9]</a><a class="cite" href="#r10">[10]</a> The global offset was −5.0 s. Once aligned, F0 contours correlated at <i>r</i> = 0.966 and median F0 was 300 vs 305 Hz. The two clips retain the same singer’s take, with nearly the same notes, phrasing, and apparent singer.</p>
+  <p>In the matched windows, the clearest changes we measured were in fine pitch motion: jitter went from <b>15.01 to 12.69 cents</b> (−12.1%) and glide from <b>11.14 to 9.19 cents</b> (−16.9%). Both reductions are about two cents. We did not measure an audibility threshold. By holding the performance and apparent singer fixed, the test leaves few cues by design.</p>
+  <table class="compact space" aria-label="Listening cues in the cross-singer and self-conversion pairs"><colgroup><col style="width:19%"><col style="width:27%"><col style="width:24%"><col style="width:30%"></colgroup><thead><tr><th scope="col">Pair</th><th scope="col">Layers held constant</th><th scope="col">Cue left</th><th scope="col">What a listener can use</th></tr></thead><tbody>
+    <tr><th scope="row">Arm B<br>Cross-singer</th><td>Song, phrase timing and relative pitch contour in the matched passage</td><td>Different apparent singer, higher key and different backing</td><td>Voice colour against familiar phrasing. Key and backing could also give away the original mix.</td></tr>
+    <tr><th scope="row">Arm YJ<br>Self-conversion</th><td>Song, take, apparent singer and overall pitch contour. Labels withheld.</td><td>Subtle changes to the same apparent voice, including finer pitch motion</td><td>Small differences within a phrase, without a clear singer-identity contrast.</td></tr>
+  </tbody></table>
+  <p class="space">In B, a voice presented as Sun’s follows Chou’s phrasing. This mismatch is largely absent in YJ. The distinction is consistent with Kang et al. treating perceived singer identity and naturalness as separate judgments.<a class="cite" href="#r3">[3]</a></p>
+  <div class="callout space"><h3>Untested prediction</h3><p>In a randomised two-choice test with levels, key and backing matched, listeners should distinguish the apparent singers in B more readily. We predict near-chance identification of the converted clip in YJ. Reliable YJ discrimination or no advantage for B under those controls would count against this account. A classroom show of hands does not establish a distribution of responses. This is a proposed mechanism, not a statistical conclusion.</p></div>
+  <footer class="footer"><span>Splitting voice from performance</span><strong>7 / 9</strong></footer>
 </div>
 
 <div class="page" id="limits">
-  <header class="running"><span>UCUG2603 · Final project</span><span>Interpretation</span></header>
-  <div class="intro"><span class="eyebrow">06 / Interpretation</span><h2>Limits and reflection</h2><p class="section-lede">What the measurements support, and what they do not.</p></div>
+  <header class="running"><span>UCUG2603 · Final project</span><span>07 / INTERPRETATION</span></header>
+  <div class="intro"><span class="eyebrow">07 / Interpretation</span><h2>Limits and reflection</h2><p class="section-lede">What the measurements support, and what they do not.</p></div>
   <h3>Limits of the probe</h3>
   <p id="limitations">Our white-box model saw just 6.3 minutes of one male voice and was trained for 300 steps. Its larger jitter reduction (−32.3%) and the break near the top of its range show the limits of this low-resource open-source setup. They are not evidence about a commercial model such as Suno. Demucs separation and Bilibili’s lossy encoding can affect high-frequency energy and HNR. The matched comparison made us withdraw our initial claim that AI vocals sound darker and cleaner. Our blind listening was a classroom show of hands plus a web module, not a large psychoacoustic experiment. Finally, the 14 and 12 paired windows come from one song and one source singer per comparison. Each set is drawn from two corresponding tracks. The Y windows overlap, so the tests are exploratory rather than independent replications. The results cannot establish how all AI covers behave.</p>
   <div class="grid2 space">
@@ -152,12 +167,12 @@ table{width:100%;border-collapse:collapse;font-size:9.5pt;line-height:1.39} th,t
   </div>
   <div class="blog-quote space"><div><blockquote>“You might argue that you can still tell the difference, that it has no emotion, no tiny variations, or whatever technical term you can think of.”</blockquote><cite>Stefanie Sun, <i>My AI</i>, May 22, 2023. English translation by the authors.<a class="cite" href="#r6">[6]</a></cite></div><figure><img class="shot" src="fig/blog.png" alt="Stefanie Sun’s May 22, 2023 blog post My AI in Chinese"><figcaption>Source screenshot · Make / Music</figcaption></figure></div>
   <div class="callout space"><h3>What changed, in these examples</h3><p>The AI did not rewrite <i>Hair Like Snow</i>. It kept the performance’s timing and relative pitch contour while altering the voice’s texture. Timbre and naming shifted more than timing and pitch. A drop in pitch micro-jitter was the only statistically supported change we observed in both the self-conversion and our own model. It does not measure emotion or identify an AI cover on its own.</p></div>
-  <footer class="footer"><span>Splitting voice from performance</span><strong>7 / 8</strong></footer>
+  <footer class="footer"><span>Splitting voice from performance</span><strong>8 / 9</strong></footer>
 </div>
 
 <div class="page refpage" id="references">
   <header class="running"><span>UCUG2603 · Final project</span><span>Sources and declaration</span></header>
-  <div class="intro"><span class="eyebrow">07 / Credits</span><h2>References &amp; credits</h2></div>
+  <div class="intro"><span class="eyebrow">08 / Credits</span><h2>References &amp; credits</h2></div>
   <div class="refs">
     <div><h3>Recordings and primary material</h3><ol>
       <li id="r7"><span class="refno">[7]</span> Jay Chou <span lang="zh-Hans">周杰伦</span>. (2005). <span lang="zh-Hans">发如雪</span> [Hair Like Snow]. On <span lang="zh-Hans">十一月的萧邦</span> [<i>November’s Chopin</i>]. Alfa Music. <a href="https://www.bilibili.com/video/BV1isUwB9EaF">Album transfer</a>, 0:59–1:13.</li>
@@ -182,7 +197,7 @@ table{width:100%;border-collapse:collapse;font-size:9.5pt;line-height:1.39} th,t
     </ol></div>
   </div>
   <section class="declaration" id="declaration">
-    <h2>8. AI declaration &amp; tool log</h2>
+    <h2>9. AI declaration &amp; tool log</h2>
     <p class="declaration-statement">We did knowingly use generative AI tools in preparing this project.</p>
     <table class="tools" aria-label="AI declaration and associated analysis tools"><colgroup><col style="width:22%"><col style="width:11%"><col style="width:23%"><col style="width:17%"><col style="width:27%"></colgroup><thead><tr><th scope="col">Tool &amp; URL</th><th scope="col">Member</th><th scope="col">Used for</th><th scope="col">Why</th><th scope="col">Verification</th></tr></thead><tbody>
       <tr><th scope="row"><a href="https://github.com/svc-develop-team/so-vits-svc/tree/4.1-Stable">So-VITS-SVC 4.1</a></th><td>Siming</td><td>Train Y and render pitch controls</td><td>Known input and settings</td><td>Checkpoint, output audio, F0 and F1 checks</td></tr>
@@ -194,7 +209,7 @@ table{width:100%;border-collapse:collapse;font-size:9.5pt;line-height:1.39} th,t
     <div class="signatures" aria-label="Printed signatures"><div><b>Yunuo Wang</b> · 50027606</div><div><b>Siming Huang</b> · 50027280</div></div>
     <p class="note tight">All prompts and responses have been retained locally for review, and we take full responsibility for the accuracy and originality of the final analysis.</p>
   </section>
-  <footer class="footer"><span>Splitting voice from performance</span><strong>8 / 8</strong></footer>
+  <footer class="footer"><span>Splitting voice from performance</span><strong>9 / 9</strong></footer>
 </div>
 </body>
 </html>

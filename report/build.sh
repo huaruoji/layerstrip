@@ -14,7 +14,7 @@ fi
 test -s "$profile/report.pdf"
 if command -v pdfinfo >/dev/null; then
   pages=$(LC_ALL=C pdfinfo "$profile/report.pdf" | awk '/^Pages:/ {print $2}')
-  [[ "$pages" == 8 ]] || { echo "Expected 8 report pages, got $pages." >&2; exit 1; }
+  [[ "$pages" == 9 ]] || { echo "Expected 9 report pages, got $pages." >&2; exit 1; }
 fi
 install -m 0644 "$profile/report.pdf" "$here/report.pdf"
 printf 'Built %s\n' "$here/report.pdf"
