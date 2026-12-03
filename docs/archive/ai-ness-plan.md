@@ -1,3 +1,7 @@
+> **Working note, superseded.** This file records an earlier stage of the project.
+> Conclusions in it were later contradicted by the paired tests in
+> results/selfcover_paired.json and are discussed as such in the final report.
+
 # 「AI 感」怎么测：维度、对照与截止今晚的计划
 
 > 2026-12-02 · 依据 gpt-sol 的审查意见 + 我们的实测

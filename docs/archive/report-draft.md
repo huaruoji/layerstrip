@@ -1,3 +1,7 @@
+> **Working note, superseded.** This file records an earlier stage of the project.
+> Conclusions in it were later contradicted by the paired tests in
+> results/selfcover_paired.json and are discussed as such in the final report.
+
 ---
 title: "谁在换气？"
 lang: zh-CN

@@ -1,3 +1,7 @@
+> **Working note, superseded.** This file records an earlier stage of the project.
+> Conclusions in it were later contradicted by the paired tests in
+> results/selfcover_paired.json and are discussed as such in the final report.
+
 # 「AI 感」的初步测量（2026-12-02）
 
 > 全部为**描述性**结果。在自转换对照跑通之前，不得把这些差异归因给模型。

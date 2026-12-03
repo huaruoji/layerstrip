@@ -1,3 +1,7 @@
+> **Working note, superseded.** This file records an earlier stage of the project.
+> Conclusions in it were later contradicted by the paired tests in
+> results/selfcover_paired.json and are discussed as such in the final report.
+
 # 待插入的一页：「五个维度，只找到一条」
 
 > 状态：图已生成（`figures/ai_ness_scorecard.png`），文字如下，等确认后插进 `slides/build_deck.py`。

@@ -1,3 +1,7 @@
+> **Working note, superseded.** This file records an earlier stage of the project.
+> Conclusions in it were later contradicted by the paired tests in
+> results/selfcover_paired.json and are discussed as such in the final report.
+
 # Preliminary results — 2026-12-01 (v2, vocal stems)
 
 All measurements below are on **demucs vocal stems**, not on the mix. Figure:

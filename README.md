@@ -5,6 +5,16 @@ Final Project, 25% of the grade. Presentation 3 December 2026.
 
 Team: **Yunuo Wang, Siming Huang**.
 
+## Start here
+
+| What | Where |
+|---|---|
+| **Interactive deck** (click any of the ten clips) | <https://huaruoji.github.io/ucug2603-layerstrip/deck/> |
+| **Submission PDF** (report, references, AI log, deck appendix) | attached to the Canvas submission |
+| **Static deck PDF** | deck/deck-v4.pdf |
+| **Every number quoted below** | results/*.json |
+| **Measurement code** | analysis/*.py |
+
 ## The question
 
 **When AI Stefanie Sun sings Jay Chou's *Hair Like Snow*, which parts of the singing still belong to Jay Chou, which parts belong to her, and which parts belong to the machine?**
@@ -55,3 +65,35 @@ Short excerpts only, with track and timestamps cited in the report. The reposito
 ## AI declaration
 
 We did knowingly use generative AI tools in preparing this project. So-VITS-SVC produced arm Y, and language models helped with code, measurement review and slide scaffolding. All analysis decisions, measurements and final wording were checked by the team. Full detail in `docs/ai-tool-log.md`.
+
+## Reproducing the measurements
+
+Python 3.11 with numpy, scipy, librosa, parselmouth, matplotlib (see requirements.txt).
+Audio is decoded through imageio-ffmpeg in analysis/audio_io.py.
+
+    python analysis/compare.py           # alignment and transposition, arm B
+    python analysis/selfcover_paired.py  # paired jitter and glide test, Yu Jian
+    python analysis/y_pitch_check.py     # pitch fidelity and range, arm Y
+    python analysis/deck_figures.py      # the four figures in the deck and the report
+
+Each script writes JSON into results/, so the outputs can be checked without the audio.
+The full takes are not redistributed. The ten excerpts in audio/deck/ are the ones the
+deck plays, normalised to -20 dBFS RMS.
+
+## Copyright and fair use
+
+This repository is coursework for UCUG2603 at HKUST(GZ). It contains ten excerpts of
+8 to 12 seconds, normalised, for classroom criticism and analysis. No full commercial
+recording is redistributed, and the long working takes stay outside version control.
+Album sleeves and photographs appear as small credited thumbnails for the same purpose.
+
+## Scope and limitations
+
+The tools are off the shelf. Demucs separates the stems, parselmouth and librosa measure
+them, So-VITS-SVC provides a small white-box probe. That probe is 6.3 minutes of one male
+voice trained for 300 steps, so its sharper smoothing and its break in the upper range
+describe the edge of a low-resource shortcut, not the behaviour of a commercial model.
+Fourteen and twelve paired windows on single songs are an exploratory sample. The claim
+we do make is narrow and replicated across two different models. Pitch micro-jitter falls
+when a performance is passed through conversion, while brightness and harmonic-to-noise
+ratio do not change significantly.

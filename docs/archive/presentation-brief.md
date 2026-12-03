@@ -1,3 +1,7 @@
+> **Working note, superseded.** This file records an earlier stage of the project.
+> Conclusions in it were later contradicted by the paired tests in
+> results/selfcover_paired.json and are discussed as such in the final report.
+
 # 演讲设计简报（给外部 AI 用）
 
 > 用途：把这份文件整段交给另一个 AI，请它设计 12 月 3 日的 10 分钟演讲结构、节奏与取舍。

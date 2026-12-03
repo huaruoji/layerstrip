@@ -1,3 +1,7 @@
+> **Working note, superseded.** This file records an earlier stage of the project.
+> Conclusions in it were later contradicted by the paired tests in
+> results/selfcover_paired.json and are discussed as such in the final report.
+
 # 双层对照方案 v2 — 定稿 2026-12-02
 
 > 合并「周杰伦 vs AI 孙燕姿（野生文化现场）」与「你自己 vs 机器（受控声学实验室）」。
