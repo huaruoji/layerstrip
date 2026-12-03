@@ -292,6 +292,10 @@ a:focus-visible { outline: 3px solid #d5845f; outline-offset: 5px; }
 .listening-album { position: absolute; top: 204px; left: 0; width: 286px; text-align: center; }
 .listening-album img { display: block; width: 225px; height: auto; margin-inline: auto; border: 5px solid var(--paper); transform: rotate(-7deg); box-shadow: 0 13px 29px #0b1f18a8; }
 .listening-album figcaption { margin-top: 22px; color: var(--mint); font: 400 19px/1.2 var(--body); white-space: nowrap; }
+.menti-vote { position: absolute; top: 194px; right: 16px; display: grid; justify-items: center; gap: 12px; width: 248px; color: var(--mint); text-align: center; text-decoration: none; font: 600 24px/1.2 var(--body); }
+.menti-vote img { display: block; width: 100%; height: auto; padding: 24px; background: #fff; }
+.menti-vote span { color: var(--paper); font-variant-numeric: tabular-nums; }
+.menti-vote:hover { text-decoration: underline; }
 .record-card { position: relative; isolation: isolate; width: 480px; height: 405px; border: 2px solid #aac9b366; background: #123026; box-shadow: 0 13px 30px #0b1f1880; transition: transform .5s cubic-bezier(.2,.8,.3,1), background .42s ease, border-color .42s ease, box-shadow .42s ease; }
 .record-card::before { position: absolute; z-index: -1; inset: 4px; content: ''; background: repeating-radial-gradient(circle at 50% 40%, transparent 0 12px, #c8e2cf23 13px 14px, transparent 15px 22px); mask-image: radial-gradient(circle at 50% 40%, #000 25%, #0009 62%, transparent 88%); }
 .listening .hero-play, .listening .hero-play:hover, .listening .hero-play[aria-pressed='true'] { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; height: 100%; padding: 40px 0 57px; color: var(--paper); background: transparent; border: 0; }
@@ -529,6 +533,10 @@ a:focus-visible { outline: 3px solid #d5845f; outline-offset: 5px; }
         <p class="record-identity" aria-hidden="true">2003 Original Studio Take</p>
       </article>
     </div>
+    <a class="menti-vote" href="https://www.menti.com/?code=16157367" target="_blank" rel="noopener">
+      <img src="assets/menti-qr.png" width="2000" height="2000" alt="">
+      <div>Vote on Mentimeter<br><span>1615 7367</span></div>
+    </a>
   </div>
   <div class="research-note reveal" style="--delay:150ms">
     <button type="button" class="reveal-note" aria-expanded="false" aria-controls="research-copy">Reveal <svg viewBox="0 0 24 24" class="fold" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 9 8 8 8-8"/></svg></button>
